@@ -1,0 +1,11 @@
+# لا ترفع أبداً هذه الملفات — تحتوي مفاتيح حساسة
+.env
+config.js
+security.log
+
+# تبعيات Node
+node_modules/
+
+# ملفات النظام
+Thumbs.db
+desktop.ini
