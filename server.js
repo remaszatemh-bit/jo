@@ -406,10 +406,10 @@ const server = http.createServer((req, res) => {
 
   securityHeaders(res);
 
-  const url = new URL(req.url, "http://localhost");
+  const pathname = (req.url || "/").split("?")[0] || "/";
 
   // ===== Rate Limit =====
-  if (url.pathname === "/api/chat" || url.pathname === "/api/routes") {
+  if (pathname === "/api/chat" || pathname === "/api/routes") {
     const r = rateStatus(ip);
     r.minute.count++;
     r.hour.count++;
@@ -453,7 +453,7 @@ const server = http.createServer((req, res) => {
     return res.end();
   }
 
-  if (url.pathname === "/api/routes" && req.method === "POST") {
+  if (pathname === "/api/routes" && req.method === "POST") {
     if (!GOOGLE_MAPS_API_KEY) {
       return sendJson(res, 503, {
         error: {
@@ -485,7 +485,7 @@ const server = http.createServer((req, res) => {
   }
 
   // نقطة النهاية الآمنة للذكاء الاصطناعي
-  if (url.pathname === "/api/chat" && req.method === "POST") {
+  if (pathname === "/api/chat" && req.method === "POST") {
     if (!GROQ_API_KEY) {
       res.writeHead(500, { "Content-Type": "application/json" });
       return res.end(
@@ -520,15 +520,15 @@ const server = http.createServer((req, res) => {
   }
 
   // منع الوصول لملفات حساسة
-  if (/\.env|security\.log|server\.js|\.git/i.test(url.pathname)) {
-    logSecurity(ip, "محاولة الوصول لملف حساس: " + url.pathname);
+  if (/\.env|security\.log|server\.js|\.git/i.test(pathname)) {
+    logSecurity(ip, "محاولة الوصول لملف حساس: " + pathname);
     res.writeHead(403);
     return res.end("Forbidden");
   }
 
   // تقديم الملفات الثابتة
   let file =
-    url.pathname === "/" ? "index.html" : url.pathname.replace(/^\/+/, "");
+    pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
   file = decodeURIComponent(file);
   if (file.includes("..") || file.includes("\\")) {
     logSecurity(ip, "محاولة Path Traversal");
@@ -550,7 +550,7 @@ setInterval(
 );
 
 server.listen(PORT, () => {
-  console.log("✅ الخادم الآمن يعمل على http://localhost:" + PORT);
+  console.log("✅ الخادم الآمن يعمل على المنفذ " + PORT);
   console.log(
     GROQ_API_KEY
       ? "✅ مفتاح Groq محمي على الخادم (Rate Limit + قائمة سماح + فلترة التجاوز مفعّلة)"

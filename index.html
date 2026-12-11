@@ -2209,7 +2209,7 @@
       >
         <img
           class="brand-image"
-          src="شعار الموقع.png"
+          src="./شعار الموقع.png"
           alt="من هون أنا"
           decoding="async"
         />
@@ -5213,7 +5213,7 @@
             msg = "المفتاح على الخادم غير صحيح أو منتهي";
           else if (res.status === 404 || res.status === 500)
             msg =
-              "الخادم الوسيط غير متاح — شغّل server.js مع مفتاح GROQ_API_KEY";
+              "الخادم الوسيط غير متاح — تحقق من إعداد GROQ_API_KEY في Vercel";
           try {
             const e = await res.json();
             msg += " — " + (e?.error?.message || "").slice(0, 100);
