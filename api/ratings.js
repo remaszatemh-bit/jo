@@ -26,6 +26,26 @@ function validPlaceKey(value) {
   );
 }
 
+function getSupabaseErrorMessage(status, responseText) {
+  let code = "";
+  try {
+    code = JSON.parse(responseText)?.code || "";
+  } catch {
+    return `تعذر الاتصال بخدمة التقييمات (HTTP ${status}).`;
+  }
+
+  if (code === "PGRST202" || code === "PGRST203") {
+    return "دوال التقييمات غير موجودة أو لم تُحدّث بعد. شغّل supabase_public_ratings.sql في Supabase.";
+  }
+  if (code === "42501") {
+    return "صلاحيات دوال التقييمات غير مكتملة. أعد تشغيل supabase_public_ratings.sql في Supabase.";
+  }
+  if (code === "PGRST301" || code === "401" || status === 401 || status === 403) {
+    return "مفتاح Supabase المستخدم في Vercel غير صالح أو لا يملك صلاحية الوصول.";
+  }
+  return `تعذر الاتصال بخدمة التقييمات (HTTP ${status}${code ? `، ${code}` : ""}).`;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -125,7 +145,11 @@ module.exports = async function handler(req, res) {
         `Supabase rating RPC ${functionName} returned HTTP ${response.status}:`,
         responseText.slice(0, 500),
       );
-      return sendError(res, 502, "تعذر الاتصال بخدمة التقييمات. حاول مرة أخرى.");
+      return sendError(
+        res,
+        502,
+        getSupabaseErrorMessage(response.status, responseText),
+      );
     }
 
     let data = null;
