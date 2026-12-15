@@ -541,22 +541,27 @@
         .nav-links {
           position: fixed;
           inset: 0 0 0 auto;
+          display: flex;
+          flex-direction: column;
+          grid-template-columns: minmax(0, 1fr);
           width: min(86vw, 340px);
           z-index: 1250;
           height: 100vh;
           height: 100dvh;
-          padding: 86px 18px 24px;
-          flex-direction: column;
+          padding: calc(72px + env(safe-area-inset-top)) 18px
+            calc(24px + env(safe-area-inset-bottom));
           flex-wrap: nowrap;
           align-items: stretch;
-          gap: 10px;
+          align-content: flex-start;
+          gap: 6px;
           overflow-y: auto;
+          overscroll-behavior: contain;
+          -webkit-overflow-scrolling: touch;
           background: #111827;
           border-left: 1px solid var(--glass-border);
           box-shadow: -18px 0 45px #0008;
           transform: translateX(110%);
           transition: transform 0.25s ease;
-          z-index: 1100;
         }
 
         html[dir="ltr"] .nav-links {
@@ -573,27 +578,29 @@
         }
 
         .nav-links .nav-btn {
+          display: flex;
           width: 100%;
+          min-height: 48px;
+          justify-content: flex-start;
           text-align: start;
-          border-radius: 22px;
-          padding: 14px 16px;
-          min-height: 46px;
+          flex-direction: row;
+          gap: 12px;
+          border: 0;
+          border-radius: 8px;
+          padding: 12px 14px;
           font-size: 1rem;
           touch-action: manipulation;
-          background: rgba(255, 255, 255, 0.08);
-          border: 1px solid rgba(255, 255, 255, 0.18);
+          background: transparent;
           color: #fff;
+          transform: none;
         }
-        /* طبقة لمس أكبر — شفافة للنقر (لا تعترض) */
-        .nav-links .nav-btn::after {
-          content: "";
-          position: absolute;
-          inset: -6px;
-          pointer-events: none;
-        }
-        .nav-links .nav-btn {
-          position: relative;
-          z-index: 2;
+
+        .nav-links .nav-btn:hover,
+        .nav-links .nav-btn.active {
+          background: rgba(0, 122, 61, 0.2);
+          border: 0;
+          border-inline-start: 3px solid var(--primary-green);
+          transform: none;
         }
 
         .nav-controls {
@@ -648,6 +655,23 @@
       }
 
       @media (max-width: 560px) {
+        .navbar {
+          display: grid;
+          grid-template-columns: 46px minmax(0, 1fr) auto;
+          gap: 8px;
+          padding: 8px 12px;
+          padding-top: calc(8px + env(safe-area-inset-top));
+        }
+
+        .brand-logo {
+          justify-content: center;
+          margin-inline-end: 0;
+        }
+
+        .nav-controls {
+          gap: 4px;
+        }
+
         .nav-controls .lang-select {
           max-width: 42px;
           padding: 8px 4px;
@@ -655,7 +679,7 @@
 
         .search-input,
         .search-input:focus {
-          width: min(42vw, 160px);
+          width: min(32vw, 136px);
         }
       }
 
@@ -1357,7 +1381,7 @@
       .jordan-map-wrap {
         position: relative;
         display: grid;
-        grid-template-columns: minmax(300px, 1fr) 280px;
+        grid-template-columns: minmax(0, 61.8fr) minmax(0, 38.2fr);
         gap: 18px;
         align-items: center;
       }
@@ -1694,6 +1718,36 @@
 
         .jordan-svg {
           max-height: 460px;
+        }
+      }
+
+      @media (max-width: 650px) {
+        .main-wrapper {
+          width: 100%;
+        }
+
+        .page-section {
+          padding: 12px;
+          border-radius: 18px;
+        }
+
+        .map-feature {
+          padding: 8px;
+        }
+
+        .jordan-map-wrap > div:first-child {
+          min-width: 0;
+        }
+
+        .jordan-map-wrap {
+          gap: 12px;
+        }
+
+        .jordan-svg {
+          display: block;
+          width: 100%;
+          height: auto;
+          max-height: none;
         }
       }
 
@@ -4402,9 +4456,7 @@
       }
 
       document.addEventListener("DOMContentLoaded", () => {
-        setupInteractiveMap();
         updateFavCount();
-        renderGovernorates("all");
         if (window.lucide) lucide.createIcons();
       });
 
