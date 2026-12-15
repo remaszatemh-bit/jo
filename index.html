@@ -1881,11 +1881,6 @@
       src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
       defer
     ></script>
-    <script src="config.js"></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
-      defer
-    ></script>
     <style>
       /* أيقونات Lucide داخل الأزرار والبطاقات */
       .icon-inline {
@@ -3934,49 +3929,34 @@
         const buttons = chip?.closest(".item-card")?.querySelectorAll(".star-btn");
         buttons?.forEach((button) => (button.disabled = true));
         try {
-          const client = getPublicRatingsClient();
-          if (!client) {
-            throw new Error("إعدادات خدمة التقييمات غير متاحة.");
-          }
-          const { error } = await client.rpc("submit_public_place_rating", {
-            p_place_key: key,
-            p_visitor_id: getRatingVisitorId(),
-            p_rating: rating,
+          const response = await fetch("/api/ratings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "submit",
+              place_key: key,
+              visitor_id: getRatingVisitorId(),
+              rating,
+            }),
           });
-          if (error) throw error;
+          const result = await response.json();
+          if (!response.ok) {
+            throw new Error(
+              result?.error?.message || `HTTP ${response.status}`,
+            );
+          }
           localStorage.setItem("rating:" + key, String(rating));
           renderCategoryItems();
         } catch (error) {
           console.error("تعذر حفظ التقييم العام:", error);
-          if (chip?.isConnected) chip.textContent = "تعذر حفظ التقييم";
+          if (chip?.isConnected) {
+            chip.textContent =
+              error.message?.slice(0, 120) || "تعذر حفظ التقييم";
+          }
           buttons?.forEach((button) => (button.disabled = false));
         }
       }
-      let publicRatingsClient = null;
       let publicRatingRequestId = 0;
-      function getPublicRatingsClient() {
-        if (publicRatingsClient) return publicRatingsClient;
-        const config = window.APP_CONFIG;
-        if (
-          !window.supabase?.createClient ||
-          !config?.SUPABASE_URL ||
-          !config?.SUPABASE_ANON_KEY
-        ) {
-          return null;
-        }
-        publicRatingsClient = window.supabase.createClient(
-          config.SUPABASE_URL,
-          config.SUPABASE_ANON_KEY,
-          {
-            auth: {
-              persistSession: false,
-              autoRefreshToken: false,
-              detectSessionInUrl: false,
-            },
-          },
-        );
-        return publicRatingsClient;
-      }
       function getRatingVisitorId() {
         const storageKey = "jordan_rating_visitor_id";
         let visitorId = localStorage.getItem(storageKey);
@@ -3999,13 +3979,6 @@
       async function renderPublicAvg(container) {
         const chips = [...container.querySelectorAll(".public-avg")];
         if (!chips.length) return;
-        const client = getPublicRatingsClient();
-        if (!client) {
-          chips.forEach((chip) => {
-            chip.textContent = "التقييمات المشتركة غير متاحة";
-          });
-          return;
-        }
         const requestId = ++publicRatingRequestId;
         chips.forEach((chip) => {
           chip.dataset.ratingRequestId = String(requestId);
@@ -4015,13 +3988,19 @@
           decodeURIComponent(chip.dataset.pkey),
         );
         try {
-          const { data, error } = await client.rpc(
-            "get_public_place_rating_stats",
-            { p_place_keys: placeKeys },
-          );
-          if (error) throw error;
+          const response = await fetch("/api/ratings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "stats", place_keys: placeKeys }),
+          });
+          const result = await response.json();
+          if (!response.ok) {
+            throw new Error(
+              result?.error?.message || `HTTP ${response.status}`,
+            );
+          }
           const stats = new Map(
-            (data || []).map((row) => [
+            (result.data || []).map((row) => [
               row.place_key,
               {
                 average: Number(row.average_rating),
@@ -4056,7 +4035,8 @@
               chip.isConnected &&
               chip.dataset.ratingRequestId === String(requestId)
             ) {
-              chip.textContent = "تعذر تحميل التقييمات";
+              chip.textContent =
+                error.message?.slice(0, 120) || "تعذر تحميل التقييمات";
             }
           });
         }

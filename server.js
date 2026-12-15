@@ -329,6 +329,164 @@ function proxyGoogleRoutes(res, body) {
   googleReq.end(requestBody);
 }
 
+function proxySupabaseRatings(res, body) {
+  let payload;
+  try {
+    payload = JSON.parse(body);
+  } catch (_) {
+    return sendJson(res, 400, { error: { message: "بيانات الطلب غير صالحة." } });
+  }
+
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !supabaseKey) {
+    return sendJson(res, 503, {
+      error: {
+        message:
+          "أضف SUPABASE_URL وSUPABASE_ANON_KEY إلى إعدادات الخادم.",
+      },
+    });
+  }
+
+  let projectUrl;
+  try {
+    projectUrl = new URL(supabaseUrl);
+  } catch (_) {
+    return sendJson(res, 500, {
+      error: { message: "إعدادات خدمة التقييمات غير صالحة." },
+    });
+  }
+  if (
+    projectUrl.protocol !== "https:" ||
+    (projectUrl.hostname !== "supabase.co" &&
+      !projectUrl.hostname.endsWith(".supabase.co"))
+  ) {
+    return sendJson(res, 500, {
+      error: { message: "إعدادات خدمة التقييمات غير صالحة." },
+    });
+  }
+
+  let functionName;
+  let rpcPayload;
+  if (payload.action === "stats") {
+    if (
+      !Array.isArray(payload.place_keys) ||
+      payload.place_keys.length < 1 ||
+      payload.place_keys.length > 100 ||
+      !payload.place_keys.every(
+        (key) =>
+          typeof key === "string" &&
+          key.trim().length > 0 &&
+          key.trim().length <= 500,
+      )
+    ) {
+      return sendJson(res, 400, {
+        error: { message: "قائمة الأماكن غير صالحة." },
+      });
+    }
+    functionName = "get_public_place_rating_stats";
+    rpcPayload = { p_place_keys: payload.place_keys };
+  } else if (payload.action === "submit") {
+    if (
+      typeof payload.place_key !== "string" ||
+      !payload.place_key.trim() ||
+      payload.place_key.trim().length > 500 ||
+      typeof payload.visitor_id !== "string" ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+        payload.visitor_id,
+      ) ||
+      !Number.isInteger(payload.rating) ||
+      payload.rating < 1 ||
+      payload.rating > 5
+    ) {
+      return sendJson(res, 400, {
+        error: { message: "بيانات التقييم غير صالحة." },
+      });
+    }
+    functionName = "submit_public_place_rating";
+    rpcPayload = {
+      p_place_key: payload.place_key.trim(),
+      p_visitor_id: payload.visitor_id,
+      p_rating: payload.rating,
+    };
+  } else {
+    return sendJson(res, 400, {
+      error: { message: "نوع طلب التقييم غير معروف." },
+    });
+  }
+
+  const requestBody = JSON.stringify(rpcPayload);
+  const supabaseRequest = https.request(
+    {
+      hostname: projectUrl.hostname,
+      path: `/rest/v1/rpc/${functionName}`,
+      method: "POST",
+      headers: {
+        apikey: supabaseKey,
+        Authorization: "Bearer " + supabaseKey,
+        "Content-Type": "application/json",
+        "Content-Length": Buffer.byteLength(requestBody),
+      },
+    },
+    (supabaseResponse) => {
+      const chunks = [];
+      let size = 0;
+      supabaseResponse.on("data", (chunk) => {
+        size += chunk.length;
+        if (size > 512 * 1024) {
+          supabaseResponse.destroy();
+          if (!res.headersSent) {
+            sendJson(res, 502, {
+              error: { message: "استجابة خدمة التقييمات كبيرة جدًا." },
+            });
+          }
+          return;
+        }
+        chunks.push(chunk);
+      });
+      supabaseResponse.on("end", () => {
+        if (res.headersSent) return;
+        if (supabaseResponse.statusCode < 200 || supabaseResponse.statusCode >= 300) {
+          console.error(
+            "Supabase ratings RPC returned HTTP",
+            supabaseResponse.statusCode,
+          );
+          return sendJson(res, 502, {
+            error: {
+              message: "تعذر الاتصال بخدمة التقييمات. حاول مرة أخرى.",
+            },
+          });
+        }
+
+        const responseText = Buffer.concat(chunks).toString("utf8");
+        let data = null;
+        if (responseText) {
+          try {
+            data = JSON.parse(responseText);
+          } catch (_) {
+            return sendJson(res, 502, {
+              error: { message: "استجابة خدمة التقييمات غير صالحة." },
+            });
+          }
+        }
+        return sendJson(res, 200, { data });
+      });
+    },
+  );
+  supabaseRequest.setTimeout(8000, () =>
+    supabaseRequest.destroy(new Error("Supabase ratings request timed out")),
+  );
+  supabaseRequest.on("error", (error) => {
+    console.error("Supabase ratings request failed:", error.message);
+    if (!res.headersSent) {
+      sendJson(res, 502, {
+        error: { message: "تعذر الاتصال بخدمة التقييمات حاليًا." },
+      });
+    }
+  });
+  supabaseRequest.end(requestBody);
+}
+
 function proxyGroq(req, res, body, ip) {
   let payload;
   try {
@@ -409,7 +567,11 @@ const server = http.createServer((req, res) => {
   const pathname = (req.url || "/").split("?")[0] || "/";
 
   // ===== Rate Limit =====
-  if (pathname === "/api/chat" || pathname === "/api/routes") {
+  if (
+    pathname === "/api/chat" ||
+    pathname === "/api/routes" ||
+    pathname === "/api/ratings"
+  ) {
     const r = rateStatus(ip);
     r.minute.count++;
     r.hour.count++;
@@ -451,6 +613,29 @@ const server = http.createServer((req, res) => {
       "Access-Control-Max-Age": "86400",
     });
     return res.end();
+  }
+
+  if (pathname === "/api/ratings" && req.method === "POST") {
+    let chunks = [];
+    let size = 0;
+    req.on("data", (chunk) => {
+      size += chunk.length;
+      if (size > MAX_BODY) {
+        logSecurity(ip, "حجم طلب تقييم كبير جداً");
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on("end", () => {
+      if (size > MAX_BODY) {
+        return sendJson(res, 413, {
+          error: { message: "حجم طلب التقييم كبير جدًا." },
+        });
+      }
+      proxySupabaseRatings(res, Buffer.concat(chunks).toString("utf8"));
+    });
+    return;
   }
 
   if (pathname === "/api/routes" && req.method === "POST") {
