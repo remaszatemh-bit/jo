@@ -1015,7 +1015,7 @@
     <style>
       .brand-logo .brand-image {
         display: block;
-        height: 110px;
+        height: 120px;
         width: auto;
         object-fit: contain;
         flex: none;
@@ -1033,7 +1033,7 @@
 
       @media (max-width: 480px) {
         .brand-logo .brand-image {
-          height: 84px;
+          height: 92px;
         }
 
         .brand-logo .logo-title {
@@ -1393,17 +1393,35 @@
       }
 
       .jordan-svg .gov-shape {
-        fill: #2b6d50;
+        fill: #b9aa78;
         stroke: #e9e2c7;
         stroke-width: 2;
         cursor: pointer;
         transition: 0.2s;
       }
 
+      .jordan-svg .gov-shape.region-north {
+        fill: #7a9d62;
+      }
+
+      .jordan-svg .gov-shape.region-center {
+        fill: #c0a66b;
+      }
+
+      .jordan-svg .gov-shape.region-south {
+        fill: #a98b64;
+      }
+
       .jordan-svg .gov-shape:hover,
       .jordan-svg .gov-shape.active {
         fill: #ce1126;
         stroke: #fff;
+        stroke-width: 3;
+      }
+
+      .jordan-svg .gov-shape.region-highlight {
+        filter: brightness(1.12) saturate(1.08);
+        stroke: #ffe39a;
         stroke-width: 3;
       }
 
@@ -2270,7 +2288,7 @@
       >
         <img
           class="brand-image"
-          src="./شعار الموقع.png"
+          src="./الشعار الجديد.png"
           alt="من هون أنا"
           decoding="async"
         />
@@ -2374,37 +2392,6 @@
         <h2 class="section-title" id="txt-tourism-title">
           دليل المحافظات والمعالم السياحية في الأردن
         </h2>
-
-        <div class="region-tabs">
-          <button
-            class="tab-btn active"
-            id="btn-reg-all"
-            onclick="filterByRegion('all', this)"
-          >
-            الكل (12 محافظة)
-          </button>
-          <button
-            class="tab-btn"
-            id="btn-reg-north"
-            onclick="filterByRegion('north', this)"
-          >
-            إقليم الشمال
-          </button>
-          <button
-            class="tab-btn"
-            id="btn-reg-center"
-            onclick="filterByRegion('center', this)"
-          >
-            إقليم الوسط
-          </button>
-          <button
-            class="tab-btn"
-            id="btn-reg-south"
-            onclick="filterByRegion('south', this)"
-          >
-            إقليم الجنوب
-          </button>
-        </div>
 
         <!-- ===== Interactive Tourism Lab ===== -->
         <section class="map-feature" id="interactiveTourism">
@@ -2526,7 +2513,39 @@
               </p>
             </aside>
           </div>
+
         </section>
+
+        <div class="region-tabs" style="margin: 18px 0">
+          <button
+            class="tab-btn active"
+            id="btn-reg-all"
+            onclick="filterByRegion('all', this)"
+          >
+            الكل (12 محافظة)
+          </button>
+          <button
+            class="tab-btn"
+            id="btn-reg-north"
+            onclick="filterByRegion('north', this)"
+          >
+            إقليم الشمال
+          </button>
+          <button
+            class="tab-btn"
+            id="btn-reg-center"
+            onclick="filterByRegion('center', this)"
+          >
+            إقليم الوسط
+          </button>
+          <button
+            class="tab-btn"
+            id="btn-reg-south"
+            onclick="filterByRegion('south', this)"
+          >
+            إقليم الجنوب
+          </button>
+        </div>
 
         <div id="governoratesGrid" class="grid"></div>
       </section>
@@ -3561,6 +3580,17 @@
             .then((data) => {
               database = data;
               setupInteractiveMap();
+              if (currentRegion !== "all") {
+                document.querySelectorAll(".gov-shape").forEach((shape) => {
+                  const gov = database.find(
+                    (item) => item.id === shape.dataset.gov,
+                  );
+                  shape.classList.toggle(
+                    "region-highlight",
+                    gov?.region === currentRegion,
+                  );
+                });
+              }
               return database;
             })
             .catch((e) => {
@@ -3696,6 +3726,15 @@
           .querySelectorAll(".region-tabs .tab-btn")
           .forEach((b) => b.classList.remove("active"));
         if (btnElem) btnElem.classList.add("active");
+        document.querySelectorAll(".gov-shape").forEach((shape) => {
+          shape.classList.remove("active", "region-highlight");
+          if (region !== "all") {
+            const gov = database?.find((item) => item.id === shape.dataset.gov);
+            if (gov?.region === region) {
+              shape.classList.add("region-highlight");
+            }
+          }
+        });
         renderGovernorates(region);
       }
 
@@ -4430,9 +4469,16 @@
       };
       function setupInteractiveMap() {
         const card = document.getElementById("mapHoverCard");
+        const resetCard = () => {
+          if (!card) return;
+          card.innerHTML = `<h3><i data-lucide="map-pin" class="icon-inline"></i> اختر محافظة</h3><p>حرّك المؤشر فوق أي محافظة في الخريطة لرؤية معلم بارز ثم اضغط عليها لفتح صفحة المحافظة.</p>`;
+          if (window.lucide) lucide.createIcons();
+        };
         document.querySelectorAll(".gov-shape").forEach((shape) => {
           const gov = database.find((g) => g.id === shape.dataset.gov);
           if (!gov) return;
+          shape.classList.remove("region-north", "region-center", "region-south");
+          shape.classList.add(`region-${gov.region}`);
           shape.setAttribute("tabindex", "0");
           shape.setAttribute("role", "button");
           shape.setAttribute("aria-label", `اختيار محافظة ${gov.name}`);
@@ -4443,17 +4489,42 @@
             shape.classList.add("active");
             card.innerHTML = `<h3>محافظة ${gov.name}</h3><p>${gov.desc}</p><strong style="color:#fff">معلم بارز: ${gov.places?.[0]?.title || "استكشف المحافظة"}</strong><br><button class="feature-btn" onclick="openGovDetail('${gov.id}')">فتح صفحة المحافظة ↗</button>`;
           });
-          shape.addEventListener("click", () =>
-            selectGovernorateFromMap(gov.id),
-          );
+          shape.addEventListener("mouseleave", () => {
+            shape.classList.remove("active");
+            resetCard();
+          });
+          shape.addEventListener("click", () => {
+            document
+              .querySelectorAll(".gov-shape")
+              .forEach((x) =>
+                x.classList.remove("active", "region-highlight"),
+              );
+            openGovDetail(gov.id);
+          });
           shape.addEventListener("keydown", (event) => {
             if (event.key === "Enter" || event.key === " ") {
               event.preventDefault();
-              selectGovernorateFromMap(gov.id);
+              document
+                .querySelectorAll(".gov-shape")
+                .forEach((x) =>
+                  x.classList.remove("active", "region-highlight"),
+                );
+              openGovDetail(gov.id);
             }
           });
         });
       }
+
+      document.addEventListener("click", (event) => {
+        if (event.target.closest(".gov-shape, #mapHoverCard")) return;
+        const card = document.getElementById("mapHoverCard");
+        if (!card) return;
+        card.innerHTML = `<h3><i data-lucide="map-pin" class="icon-inline"></i> اختر محافظة</h3><p>حرّك المؤشر فوق أي محافظة في الخريطة لرؤية معلم بارز ثم اضغط عليها لفتح صفحة المحافظة.</p>`;
+        document
+          .querySelectorAll(".gov-shape")
+          .forEach((shape) => shape.classList.remove("active"));
+        if (window.lucide) lucide.createIcons();
+      });
 
       document.addEventListener("DOMContentLoaded", () => {
         updateFavCount();

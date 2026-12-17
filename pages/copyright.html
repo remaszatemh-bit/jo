@@ -115,11 +115,285 @@
         background: #007a3d;
         color: #fff;
       }
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 4%;
+        background: rgba(13, 21, 38, 0.35);
+        backdrop-filter: blur(20px) saturate(140%);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        gap: 15px;
+        box-shadow: 0 8px 35px rgba(0, 0, 0, 0.28);
+      }
+      .brand-logo {
+        display: flex;
+        align-items: center;
+        flex: none;
+        margin-inline-end: 10px;
+        text-decoration: none;
+      }
+      .brand-logo .brand-image {
+        display: block;
+        height: 120px;
+        width: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+      }
+      .nav-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        font-size: 1.35rem;
+      }
+      .nav-links {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        align-content: center;
+        flex: 1;
+        min-width: 0;
+      }
+      .nav-btn {
+        width: 100%;
+        min-height: 54px;
+        padding: 8px 6px;
+        border-radius: 11px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.07);
+        color: #fff;
+        font: inherit;
+        font-size: 0.75rem;
+        font-weight: 800;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        transition: 0.25s;
+        text-align: center;
+      }
+      .nav-btn:hover,
+      .nav-btn.active {
+        background: rgba(0, 122, 61, 0.28);
+        border-color: rgba(0, 122, 61, 0.55);
+        transform: translateY(-2px);
+      }
+      .nav-btn .icon-inline {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        stroke-width: 2.2;
+      }
+      .nav-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: none;
+      }
+      .lang-select,
+      .policy-language {
+        min-height: 38px;
+        padding: 6px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.95);
+        color: #111;
+        font-weight: bold;
+      }
+      .search-input {
+        width: 180px;
+        min-width: 0;
+        min-height: 38px;
+        box-sizing: border-box;
+        padding: 8px 12px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.98);
+        color: #111;
+        font-size: 16px;
+        font-weight: bold;
+      }
+      #google_translate_element {
+        position: fixed;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        left: -9999px;
+      }
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      .skiptranslate,
+      .goog-te-banner-frame,
+      .goog-te-balloon-frame {
+        display: none !important;
+      }
+      body {
+        top: 0 !important;
+      }
+      @media (max-width: 650px) {
+        body {
+          padding: 16px 10px;
+        }
+        .navbar {
+          display: grid;
+          grid-template-columns: 46px minmax(0, 1fr) auto;
+          gap: 8px;
+          padding: 8px 12px;
+        }
+        .nav-toggle {
+          display: inline-flex;
+          grid-column: 1;
+        }
+        .brand-logo {
+          grid-column: 2;
+          justify-content: center;
+          margin: 0;
+        }
+        .brand-logo .brand-image {
+          height: 92px;
+        }
+        .nav-links {
+          position: fixed;
+          inset: 0 0 0 auto;
+          display: flex;
+          flex-direction: column;
+          width: min(86vw, 340px);
+          height: 100vh;
+          height: 100dvh;
+          padding: 72px 18px 24px;
+          background: #111827;
+          border-left: 1px solid rgba(255, 255, 255, 0.14);
+          transform: translateX(110%);
+          transition: transform 0.25s ease;
+          z-index: 1200;
+        }
+        .nav-links.open {
+          transform: translateX(0);
+        }
+        .nav-btn {
+          min-height: 48px;
+          flex-direction: row;
+          width: 100%;
+          justify-content: flex-start;
+          text-align: start;
+          border: 0;
+          border-radius: 8px;
+          background: transparent;
+          padding: 12px 14px;
+        }
+        .nav-controls {
+          grid-column: 3;
+          gap: 4px;
+        }
+        .lang-select {
+          max-width: 42px;
+          padding: 8px 4px;
+        }
+        .search-input {
+          width: 136px;
+        }
+        .nav-overlay {
+          position: fixed;
+          inset: 0;
+          background: #0008;
+          opacity: 0;
+          visibility: hidden;
+          z-index: 940;
+        }
+        .nav-overlay.open {
+          opacity: 1;
+          visibility: visible;
+        }
+        .wrap {
+          padding: 18px 14px;
+          border-radius: 16px;
+        }
+        .policy-nav {
+          align-items: stretch;
+        }
+        .policy-nav a {
+          flex: 1 1 130px;
+          text-align: center;
+        }
+        .policy-language {
+          width: 100%;
+          margin-inline-start: 0;
+        }
+      }
     </style>
   </head>
   <body>
+    <nav class="navbar" aria-label="التنقل الرئيسي">
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="فتح القائمة"
+        aria-controls="primaryNav"
+        aria-expanded="false"
+        onclick="togglePolicyNav()"
+      >
+        ☰
+      </button>
+      <a class="brand-logo" href="../index.html" aria-label="من هون أنا — الرئيسية">
+        <img
+          class="brand-image"
+          src="../الشعار الجديد.png"
+          alt="من هون أنا"
+          decoding="async"
+        />
+      </a>
+      <div class="nav-links" id="primaryNav">
+        <a class="nav-btn" href="../index.html#sec-tourism"><i data-lucide="map" class="icon-inline"></i>السياحة والمحافظات</a>
+        <a class="nav-btn" href="../index.html#sec-about"><i data-lucide="flag" class="icon-inline"></i>عن الأردن</a>
+        <a class="nav-btn" href="../index.html#sec-achievements"><i data-lucide="trophy" class="icon-inline"></i>الإنجازات الوطنية</a>
+        <a class="nav-btn" href="../index.html#sec-initiatives"><i data-lucide="handshake" class="icon-inline"></i>أشهر المبادرات</a>
+        <a class="nav-btn" href="../index.html#sec-food"><i data-lucide="utensils" class="icon-inline"></i>المأكولات الشعبية</a>
+        <a class="nav-btn" href="../index.html#sec-safe-maps"><i data-lucide="route" class="icon-inline"></i>تخطيط الطرق</a>
+        <a class="nav-btn" href="../index.html#sec-institutions"><i data-lucide="building-2" class="icon-inline"></i>المؤسسات والمناطق العلاجية</a>
+      </div>
+      <div class="nav-controls">
+        <select
+          id="policyLanguage"
+          class="lang-select"
+          aria-label="اختر لغة الصفحة"
+          onchange="changePolicyLanguage(this.value)"
+        >
+          <option value="ar">العربية (AR)</option>
+          <option value="en">English (EN)</option>
+          <option value="fr">Français (FR)</option>
+          <option value="es">Español (ES)</option>
+          <option value="ru">Русский (RU)</option>
+        </select>
+        <input
+          type="text"
+          class="search-input"
+          placeholder="ابحث هنا..."
+          aria-label="البحث"
+          onkeydown="if(event.key==='Enter') searchFromPolicy(this.value)"
+        />
+      </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay" onclick="togglePolicyNav(false)"></div>
     <div class="wrap">
-
+      <div id="google_translate_element" aria-hidden="true"></div>
       <a class="back-btn" href="../index.html" aria-label="العودة إلى الرئيسية" title="العودة إلى الرئيسية">←</a>
 <h1>سياسة حماية الملكية الفكرية</h1>
       <div class="meta">منصة «من هون أنا» — آخر تحديث: 3 ديسمبر 2026</div>
@@ -216,5 +490,74 @@
 <div style="margin-top:34px"></div>
       </p>
     </div>
+    <script>
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "ar",
+            includedLanguages: "en,fr,es,ru",
+            autoDisplay: false,
+          },
+          "google_translate_element",
+        );
+        applyPolicyLanguage();
+      }
+
+      function applyPolicyLanguage(attempt = 0) {
+        const combo = document.querySelector(".goog-te-combo");
+        const lang = localStorage.getItem("jordanLanguage") || "ar";
+        if (!combo) {
+          if (attempt < 40)
+            setTimeout(() => applyPolicyLanguage(attempt + 1), 250);
+          return;
+        }
+        combo.value = lang === "ar" ? "" : lang;
+        combo.dispatchEvent(new Event("change"));
+      }
+
+      function changePolicyLanguage(lang) {
+        if (!["ar", "en", "fr", "es", "ru"].includes(lang)) return;
+        localStorage.setItem("jordanLanguage", lang);
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        applyPolicyLanguage();
+      }
+
+      function togglePolicyNav(force) {
+        const nav = document.getElementById("primaryNav");
+        const overlay = document.getElementById("navOverlay");
+        const toggle = document.getElementById("navToggle");
+        if (!nav || !overlay || !toggle) return;
+        const open =
+          typeof force === "boolean"
+            ? force
+            : !nav.classList.contains("open");
+        nav.classList.toggle("open", open);
+        overlay.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
+      }
+
+      function searchFromPolicy(query) {
+        const value = String(query || "").trim();
+        if (!value) return;
+        window.location.href =
+          "../index.html?search=" + encodeURIComponent(value);
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const lang = localStorage.getItem("jordanLanguage") || "ar";
+        const select = document.getElementById("policyLanguage");
+        if (select) select.value = lang;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        if (window.lucide) lucide.createIcons();
+      });
+    </script>
+    <script
+      src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+      defer
+    ></script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
   </body>
 </html>
