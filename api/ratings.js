@@ -1,3 +1,5 @@
+import { rateLimit, clientIp } from "../lib/rate-limit.js";
+
 const VISITOR_ID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -41,7 +43,7 @@ function getSupabaseErrorMessage(status, responseText) {
     return "صلاحيات دوال التقييمات غير مكتملة. أعد تشغيل supabase_public_ratings.sql في Supabase.";
   }
   if (code === "PGRST301" || code === "401" || status === 401 || status === 403) {
-    return "مفتاح Supabase المستخدم في Vercel غير صالح أو لا يملك صلاحية الوصول.";
+    return "تعذر الاتصال بخدمة التقييمات حاليًا.";
   }
   return `تعذر الاتصال بخدمة التقييمات (HTTP ${status}${code ? `، ${code}` : ""}).`;
 }
@@ -49,6 +51,10 @@ function getSupabaseErrorMessage(status, responseText) {
 module.exports = async function handler(req, res) {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader(
+    "Strict-Transport-Security",
+    "max-age=63072000; includeSubDomains",
+  );
 
   if (req.method === "OPTIONS") {
     res.setHeader("Allow", "POST, OPTIONS");
@@ -59,13 +65,25 @@ module.exports = async function handler(req, res) {
     return sendError(res, 405, "الطريقة غير مدعومة.");
   }
 
+  // Rate Limit موزّع (Upstash Redis) — يُرفض الطلب عند التجاوز أو عند فشل Redis
+  const rl = await rateLimit(clientIp(req));
+  if (!rl.allowed) {
+    return sendError(
+      res,
+      429,
+      rl.failClosed
+        ? "الخدمة مزدحمة حاليًا. حاول لاحقًا."
+        : "محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مجددًا.",
+    );
+  }
+
   const supabaseUrl = process.env.SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_ANON_KEY;
   if (!supabaseUrl || !supabaseKey) {
     return sendError(
       res,
       503,
-      "خدمة التقييمات غير مهيأة على Vercel. أضف SUPABASE_URL وSUPABASE_ANON_KEY.",
+      "خدمة التقييمات غير متاحة حاليًا. حاول مرة أخرى لاحقًا.",
     );
   }
 

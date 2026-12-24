@@ -1,3 +1,5 @@
+import { rateLimit, clientIp } from "../lib/rate-limit.js";
+
 const ALLOWED_MODELS = new Set([
   "llama-3.3-70b-versatile",
   "llama-3.1-8b-instant",
@@ -65,6 +67,10 @@ function validateMessages(messages) {
 module.exports = async function handler(req, res) {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader(
+    "Strict-Transport-Security",
+    "max-age=63072000; includeSubDomains",
+  );
 
   if (req.method === "OPTIONS") {
     res.setHeader("Allow", "POST, OPTIONS");
@@ -75,9 +81,21 @@ module.exports = async function handler(req, res) {
     return sendError(res, 405, "الطريقة غير مدعومة.");
   }
 
+  // Rate Limit موزّع (Upstash Redis) — يُرفض الطلب عند التجاوز أو عند فشل Redis
+  const rl = await rateLimit(clientIp(req));
+  if (!rl.allowed) {
+    return sendError(
+      res,
+      429,
+      rl.failClosed
+        ? "الخدمة مزدحمة حاليًا. حاول لاحقًا."
+        : "محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مجددًا.",
+    );
+  }
+
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
-    return sendError(res, 500, "الخادم لا يملك مفتاح GROQ_API_KEY.");
+    return sendError(res, 500, "خدمة المساعد غير متاحة حاليًا. حاول لاحقًا.");
   }
 
   const contentLength = Number(req.headers["content-length"] || 0);

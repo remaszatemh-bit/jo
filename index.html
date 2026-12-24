@@ -2010,6 +2010,278 @@
     </style>
 
     <style>
+      /* ===== قصة الأردن التفاعلية ===== */
+      .story-map {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(150px, 1fr));
+        gap: 40px;
+        justify-content: center;
+        align-items: center;
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 40px 10px;
+      }
+      .story-path {
+        position: absolute;
+        top: 50%;
+        height: 4px;
+        background: repeating-linear-gradient(
+          90deg,
+          rgba(206, 17, 38, 0.55) 0 14px,
+          transparent 14px 24px
+        );
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 0.8s ease;
+        border-radius: 4px;
+      }
+      .story-path.unlocked {
+        transform: scaleX(1);
+      }
+      .story-path-1 {
+        left: 8%;
+        width: 26%;
+        transform: scaleX(0);
+      }
+      .story-path-2 {
+        left: 37%;
+        width: 26%;
+        transform: scaleX(0);
+      }
+      .story-path-3 {
+        left: 66%;
+        width: 26%;
+        transform: scaleX(0);
+      }
+
+      .story-node {
+        position: relative;
+        z-index: 2;
+        background: linear-gradient(160deg, #1a1a2e, #16213e);
+        border: 3px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        padding: 22px 14px;
+        text-align: center;
+        cursor: pointer;
+        color: #fff;
+        transition:
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          border-color 0.3s,
+          box-shadow 0.3s;
+        opacity: 0.45;
+        filter: grayscale(0.7);
+        user-select: none;
+      }
+      .story-node.locked {
+        pointer-events: none;
+        cursor: not-allowed;
+      }
+      .story-node.unlocked {
+        opacity: 1;
+        filter: none;
+        border-color: rgba(206, 17, 38, 0.5);
+        animation: storyPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .story-node.current {
+        border-color: #ce1126;
+        box-shadow:
+          0 0 0 4px rgba(206, 17, 38, 0.25),
+          0 12px 30px rgba(206, 17, 38, 0.35);
+        transform: translateY(-8px) scale(1.04);
+      }
+      .story-node.completed {
+        border-color: rgba(0, 200, 120, 0.6);
+        opacity: 1;
+        filter: none;
+      }
+      .story-node:hover:not(.locked) {
+        transform: translateY(-6px) scale(1.03);
+      }
+      .story-node-icon {
+        display: inline-block;
+        margin-bottom: 10px;
+        animation: storyFloat 3s ease-in-out infinite;
+      }
+      .story-node-icon img {
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid rgba(255, 255, 255, 0.25);
+        display: block;
+        margin: 0 auto;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      }
+      .story-node-title {
+        font-weight: 800;
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+      .story-node-sub {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.65);
+        unicode-bidi: plaintext;
+      }
+      @keyframes storyPop {
+        0% {
+          transform: scale(0.6);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes storyFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-7px);
+        }
+      }
+
+      .story-stage {
+        max-width: 820px;
+        margin: 0 auto 40px;
+        text-align: center;
+        position: relative;
+      }
+      .story-panel {
+        background: linear-gradient(
+          160deg,
+          rgba(26, 26, 46, 0.97),
+          rgba(22, 33, 62, 0.97)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 24px;
+        padding: 38px 30px 30px;
+        color: #fff;
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        position: relative;
+        overflow: hidden;
+      }
+      .story-panel::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #ce1126, #007a3d, #ce1126);
+      }
+      .story-panel.show {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .story-panel .story-year {
+        display: inline-block;
+        background: rgba(206, 17, 38, 0.9);
+        border-radius: 999px;
+        padding: 6px 20px;
+        font-weight: 800;
+        margin-bottom: 14px;
+        letter-spacing: 1px;
+        unicode-bidi: plaintext;
+        direction: ltr;
+      }
+      .story-panel h3 {
+        margin: 0 0 12px;
+        font-size: 26px;
+      }
+      .story-panel p {
+        line-height: 1.9;
+        color: rgba(255, 255, 255, 0.85);
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .story-panel ul {
+        text-align: right;
+        display: inline-block;
+        margin: 14px auto 0;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 2;
+      }
+      .story-facts li {
+        list-style: none;
+        position: relative;
+        padding-right: 24px;
+      }
+      .story-facts li::before {
+        content: "★";
+        position: absolute;
+        right: 0;
+        color: #ce1126;
+      }
+      .story-king-photo {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid rgba(206, 17, 38, 0.7);
+        margin-bottom: 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      }
+      .story-progress {
+        margin-top: 18px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .story-nav-btn {
+        background: linear-gradient(160deg, #ce1126, #a30e1e);
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 12px 34px;
+        font-weight: 800;
+        cursor: pointer;
+        font-size: 15px;
+        font-family: inherit;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          filter 0.2s;
+        box-shadow: 0 4px 14px rgba(206, 17, 38, 0.3);
+      }
+      .story-nav-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(206, 17, 38, 0.45);
+      }
+      .story-nav-btn:active {
+        transform: translateY(0) scale(0.97);
+      }
+      .story-nav-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+      .story-stage-controls {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        margin-top: 26px;
+      }
+      .story-panel-wrap {
+        padding-bottom: 0;
+      }
+      @media (max-width: 900px) {
+        .story-map {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 24px;
+        }
+        .story-path {
+          display: none;
+        }
+      }
+    </style>
+    <style>
       .db-panel {
         background: #f0f4f5;
         border: 1px dashed #9fb3ac;
@@ -2345,6 +2617,13 @@
           <i data-lucide="building-2" class="icon-inline"></i> المؤسسات والمناطق
           العلاجية
         </button>
+        <button
+          class="nav-btn"
+          id="btn-nav-story"
+          onclick="showSection('jordan-story', this)"
+        >
+          <i data-lucide="landmark" class="icon-inline"></i> قصة الأردن
+        </button>
       </div>
 
       <div class="nav-controls">
@@ -2513,7 +2792,6 @@
               </p>
             </aside>
           </div>
-
         </section>
 
         <div class="region-tabs" style="margin: 18px 0">
@@ -3317,6 +3595,33 @@
         </section>
       </section>
 
+      <!-- قصة الأردن التفاعلية -->
+      <section id="sec-jordan-story" class="page-section">
+        <h2 class="section-title">
+          قصة الأردن — تأسيس المملكة وإنجازات الملوك
+        </h2>
+        <div class="story-map" id="storyMap">
+          <div class="story-path story-path-1"></div>
+          <div class="story-path story-path-2"></div>
+          <div class="story-path story-path-3"></div>
+        </div>
+        <div class="story-stage" id="storyStage">
+          <div class="story-panel-wrap"></div>
+          <div class="story-stage-controls">
+            <button
+              class="story-nav-btn"
+              id="storyPrev"
+              onclick="storyStep(-1)"
+            >
+              ‹ السابق
+            </button>
+            <button class="story-nav-btn" id="storyNext" onclick="storyStep(1)">
+              التالي ›
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- مخطط طرق حقيقي باستخدام Google Routes API -->
       <section id="sec-safe-maps" class="page-section">
         <h2 class="section-title">خطّط رحلتك واسأل جو عن الطريق</h2>
@@ -3380,7 +3685,12 @@
           >
             اسأل جو عن الطريق
           </button>
-          <p id="routeStatus" class="route-status" role="status" aria-live="polite"></p>
+          <p
+            id="routeStatus"
+            class="route-status"
+            role="status"
+            aria-live="polite"
+          ></p>
           <div id="routeResults" class="route-results" hidden>
             <h3>المسارات الفعلية ووقت الوصول التقديري</h3>
             <div id="routeOptions" class="route-options"></div>
@@ -3563,6 +3873,167 @@
     </footer>
 
     <script>
+      /* ===== قصة الأردن التفاعلية (مثل شاشة المراحل بالألعاب) ===== */
+      const STORY_LEVELS = [
+        {
+          title: "الانطلاقة: تأسيس الإمارة",
+          sub: "1921 – 1946",
+          year: "1921",
+          heading: "الملك عبد الله الأول بن الحسين",
+          photo: "الملك عبد الله الأول بن الحسين.jpg",
+          text: "وصل الأمير عبد الله بن الحسين إلى المنطقة عام 1921 وأسّس إمارة شرق الأردن، فوضع أول قانون أساسي عام 1928 وأسّس المؤسسات الحكومية والجيش العربي، حتى الاستقلال.",
+          facts: [
+            "1921: وصول الأمير عبد الله وتأسيس إمارة شرق الأردن",
+            "1928: إصدار أول قانون أساسي",
+            "25 أيار 1946: الاستقلال وإعلان المملكة الأردنية الهاشمية",
+            "20 تموز 1951: استشهاده في القدس",
+          ],
+        },
+        {
+          title: "تثبيت الاستقلال",
+          sub: "1951 – 1952",
+          year: "1951",
+          heading: "الملك طلال بن عبد الله",
+          photo: "الملك طلال بن عبد الله.webp",
+          text: "بدأ عهده بإصدار دستور 1952 الذي عزّز نظام الحكم البرلماني ونقل السلطة التنفيذية إلى الحكومة المسؤولة أمام البرلمان، وقّرّ قانوناً يقوم على المساواة بين المواطنين في الحقوق والواجبات.",
+          facts: [
+            "1952: إصدار دستور المملكة الحديث",
+            "تعزيز النظام البرلماني والحكم التمثيلي",
+            "تقرير مبدأ المساواة في الحقوق والواجبات",
+          ],
+        },
+        {
+          title: "النهضة والعمران",
+          sub: "1952 – 1999",
+          year: "1952",
+          heading: "الملك الحسين بن طلال",
+          photo: "الملك الحسين بن طلال.webp",
+          text: "تولّى الحكم عام 1953 وهو في السابعة عشرة من عمره، وأشرف على نهضة العمران والتعليم والصحة، وسنّ الإصلاحات السياسية عام 1989 وتوّجها بالانتخابات العامة، حتى وفاته في 7 شباط 1999.",
+          facts: [
+            "1953: تولّى السلطة الفعلية وهو شابّ في السابعة عشرة",
+            "نهضة كبيرة في التعليم والصحة والعمران",
+            "1989: الإصلاح السياسي والانتخابات العامة",
+          ],
+        },
+        {
+          title: "الإكثار والنهضة الحديثة",
+          sub: "1999 – الآن",
+          year: "1999",
+          heading: "الملك عبد الله الثاني بن الحسين",
+          photo: "الملك عبد الله الثاني بن الحسين.webp",
+          text: "تولّى السلطة في شباط 1999 واطلق مشاريع الاستثمار والاقتصاد والتحديث الإداري، وعمل على تحديث التعليم والصحة، وسعى في الدفاع عن القضية الفلسطينية في المحافل العالمية وتقديم الموسات على مستوى المنطقة.",
+          facts: [
+            "1999: تولّى السلطة والبدء بالتحديث الاقتصادي والإداري",
+            "تطوير التعليم والصحة والاقتصاد",
+            "دعم القضية الفلسطينية في المحافل العالمية",
+          ],
+        },
+      ];
+      let storyUnlocked = 0; // عدد المراحل المفتوحة
+      let storyCurrent = 0; // المرحلة المعروضة حالياً
+
+      function buildStoryMap() {
+        const map = document.getElementById("storyMap");
+        map.querySelectorAll(".story-node").forEach((n) => n.remove());
+        STORY_LEVELS.forEach((lvl, i) => {
+          const node = document.createElement("div");
+          node.className = "story-node";
+          node.dataset.index = i;
+          node.innerHTML = `
+            <span class="story-node-icon"><img src="${lvl.photo}" alt=""></span>
+            <div class="story-node-title">${lvl.title}</div>
+            <div class="story-node-sub">${lvl.sub}</div>`;
+          node.onclick = () => {
+            if (i < storyUnlocked) {
+              storyCurrent = i;
+              renderStoryStage();
+            }
+          };
+          map.appendChild(node);
+        });
+        updateStoryState();
+      }
+
+      function updateStoryState() {
+        document
+          .querySelectorAll("#storyMap .story-node")
+          .forEach((node, i) => {
+            node.classList.toggle("unlocked", i < storyUnlocked);
+            node.classList.toggle("locked", i > storyUnlocked);
+            node.classList.toggle("completed", i < storyCurrent);
+            node.classList.toggle("current", i === storyCurrent);
+          });
+        document.querySelectorAll(".story-path").forEach((path, i) => {
+          path.classList.toggle("unlocked", i < storyUnlocked - 1);
+        });
+      }
+
+      function renderStoryStage() {
+        const stage = document.getElementById("storyStage");
+        const lvl = STORY_LEVELS[storyCurrent];
+        const panelHTML = `
+          <div class="story-panel-wrap">
+            <div class="story-panel" id="storyPanel">
+              ${lvl.photo ? `<img class="story-king-photo" src="${lvl.photo}" alt="${lvl.heading}">` : ""}
+              <span class="story-year">${lvl.year}</span>
+              <h3>${lvl.heading}</h3>
+              <p>${lvl.text}</p>
+              <ul class="story-facts">${lvl.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
+              <div class="story-progress">المرحلة ${storyCurrent + 1} من ${STORY_LEVELS.length}</div>
+            </div>
+          </div>`;
+        stage.querySelector(".story-panel-wrap").outerHTML = panelHTML;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() =>
+            document.getElementById("storyPanel").classList.add("show"),
+          );
+        });
+        const prev = document.getElementById("storyPrev");
+        const next = document.getElementById("storyNext");
+        prev.disabled = storyCurrent === 0;
+        const isLast = storyCurrent === STORY_LEVELS.length - 1;
+        next.disabled = isLast;
+        next.textContent = isLast ? "تمّت القصة ✓" : "التالي ›";
+        updateStoryState();
+      }
+
+      function storyStep(dir) {
+        const next = storyCurrent + dir;
+        if (next < 0 || next >= STORY_LEVELS.length) return;
+        storyCurrent = next;
+        // فتح المرحلة الجديدة تدريجياً (مثل ألعاب المراحل)
+        if (next >= storyUnlocked) storyUnlocked = next + 1;
+        renderStoryStage();
+      }
+
+      // فتح القسم: أطلق الفتح المتسلسل للمراحل مع حركة المسار
+      const storySection = document.getElementById("sec-jordan-story");
+      new MutationObserver(() => {
+        if (storySection.classList.contains("active-section")) {
+          animateStoryUnlock();
+        }
+      }).observe(storySection, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+
+      function animateStoryUnlock() {
+        if (storyOpened) return;
+        storyOpened = true;
+        storyCurrent = 0;
+        storyUnlocked = 1;
+        updateStoryState();
+        renderStoryStage();
+      }
+
+      // تحرير المراحل عند فتح القسم لأول مرة (تسلسل حركي)
+      let storyOpened = false;
+      document.addEventListener("DOMContentLoaded", () => {
+        buildStoryMap();
+      });
+    </script>
+
+    <script>
       // قاعدة البيانات الشاملة للمحافظات الـ 12 مع 7 عناصر على الأقل لكل فئة
       let database = null; // تُحمَّل عند الحاجة من data/governorates.json (Lazy Loading)
       let ensureDatabasePromise = null;
@@ -3707,12 +4178,12 @@
           if (gov.region === "south") regionBadge = "إقليم الجنوب";
 
           card.innerHTML = `
-                    <img class="governorate-photo" src="${governorateImages[gov.id] || ""}" alt="مشهد من ${gov.name}" loading="lazy" decoding="async" onerror="handleImageFailure(this)">
+                    <img class="governorate-photo" src="${escapeHtml(governorateImages[gov.id] || "")}" alt="مشهد من ${escapeHtml(gov.name)}" loading="lazy" decoding="async" onerror="handleImageFailure(this)">
                     <div>
-                        <h3>${gov.name}</h3>
-                        <p>${gov.desc}</p>
+                        <h3>${escapeHtml(gov.name)}</h3>
+                        <p>${escapeHtml(gov.desc)}</p>
                     </div>
-                    <div class="card-badge">${regionBadge}</div>
+                    <div class="card-badge">${escapeHtml(regionBadge)}</div>
                     <a class="mini-btn gov-video-btn" href="${youtubeSearchUrl(gov.name + " Jordan tourism")}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"><i data-lucide="play" class="icon-inline"></i> فيديو عن المحافظة</a>
                 `;
           grid.appendChild(card);
@@ -3759,7 +4230,21 @@
 
         const mapCard = document.getElementById("mapHoverCard");
         if (mapCard) {
-          mapCard.innerHTML = `<h3>✅ تم اختيار محافظة ${gov.name}</h3><p>تم تفعيل فلتر ${gov.region === "north" ? "إقليم الشمال" : gov.region === "center" ? "إقليم الوسط" : "إقليم الجنوب"}.</p><button class="feature-btn" onclick="openGovDetail('${gov.id}')">فتح صفحة المحافظة ↗</button>`;
+          const regionLabel =
+            gov.region === "north"
+              ? "إقليم الشمال"
+              : gov.region === "center"
+                ? "إقليم الوسط"
+                : "إقليم الجنوب";
+          const h = document.createElement("h3");
+          h.textContent = "✅ تم اختيار محافظة " + gov.name;
+          const p = document.createElement("p");
+          p.textContent = "تم تفعيل فلتر " + regionLabel + ".";
+          const b = document.createElement("button");
+          b.className = "feature-btn";
+          b.textContent = "فتح صفحة المحافظة ↗";
+          b.onclick = () => openGovDetail(gov.id);
+          mapCard.replaceChildren(h, p, b);
         }
       }
 
@@ -3840,6 +4325,21 @@
           return "";
         }
       }
+      // تهريب HTML — يمنع حقن أكواد من أي نص غير موثوق (قاعدة البيانات/localStorage)
+      function escapeHtml(value) {
+        return String(value ?? "").replace(
+          /[&<>'"`]/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+              "`": "&#96;",
+            })[c],
+        );
+      }
       function handleImageFailure(img) {
         const card = img.closest(".item-card,.card,.achievement-card");
         img.remove();
@@ -3876,12 +4376,30 @@
             const rating = getRating(decodeURIComponent(key));
             const favorite = isFavorite(decodeURIComponent(key));
 
+            // فك الترميز ثم تهريب HTML — يمنع حقن أكواد من أسماء/أوصاف العناصر
+            // safeAttr: تهريب علامات تنصيف والbackslash و<> حتى لا يُكسر onclick أو يُحقن HTML
+            const safeAttr = (v) =>
+              encodeURIComponent(v).replace(
+                /['"\\<>&]/g,
+                (c) =>
+                  ({
+                    "'": "&#39;",
+                    '"': "&quot;",
+                    "\\": "&#92;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    "&": "&amp;",
+                  })[c],
+              );
+            const safeTitle = safeAttr(item.title);
+            const safeGov = safeAttr(gov.name);
+
             return `<article class="item-card enhanced-place-card" data-item-index="${index}">
           <div class="item-content">
-            <h3>${item.title}</h3>
-            <p>${item.desc || ""}</p>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.desc || "")}</p>
             <div class="item-actions">
-              <button class="mini-btn" type="button" onclick="openAskJoe('${encodeURIComponent(item.title).replace(/'/g, "%27")}','${encodeURIComponent(gov.name)}');event.stopPropagation()">
+              <button class="mini-btn" type="button" onclick="openAskJoe('${safeTitle}','${safeGov}');event.stopPropagation()">
                 <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
               </button>
               <a class="mini-btn" href="${googleMapsUrl(item, gov.name)}" target="_blank" rel="noopener noreferrer">
@@ -3890,12 +4408,12 @@
               <a class="mini-btn gov-video-btn" href="${itemVideoUrl(item, gov)}" target="_blank" rel="noopener noreferrer">
                 <i data-lucide="play" class="icon-inline"></i> فيديو
               </a>
-              <button class="mini-btn" type="button" onclick="toggleFavorite('${key}','${title}','${govName}');event.stopPropagation()" title="أضف لقائمتي">
+              <button class="mini-btn" type="button" onclick="toggleFavorite('${key}','${safeTitle}','${safeGov}');event.stopPropagation()" title="أضف لقائمتي">
                 <i data-lucide="${favorite ? "heart" : "heart-plus"}" class="icon-inline"></i>
               </button>
             </div>
-            <div class="rating-row" aria-label="تقييم">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n <= rating ? "selected" : ""}" onclick="setRating('${key}',${n});event.stopPropagation()" aria-label="تقييم ${n} من 5">★</button>`).join("")}</div>
-            <div class="public-avg" data-pkey="${key}">⏳</div>
+            <div class="rating-row" aria-label="تقييم">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n <= rating ? "selected" : ""}" onclick="setRating('${safeAttr(decodeURIComponent(key))}',${n});event.stopPropagation()" aria-label="تقييم ${n} من 5">★</button>`).join("")}</div>
+            <div class="public-avg" data-pkey="${safeAttr(decodeURIComponent(key))}">⏳</div>
           </div>
         </article>`;
           })
@@ -3999,10 +4517,10 @@
               .map((x, i) => {
                 const img = favItemImage(x);
                 return `<div class="fav-card">
-                  ${img ? `<img class="fav-photo" src="${img}" alt="${x.title}" loading="lazy" decoding="async" onerror="this.remove()" />` : ""}
+                  ${img ? `<img class="fav-photo" src="${img}" alt="${escapeHtml(x.title)}" loading="lazy" decoding="async" onerror="this.remove()" />` : ""}
                   <div class="fav-body">
-                    <h3>${x.title}</h3>
-                    <p><i data-lucide="map-pin" class="icon-inline"></i> محافظة ${x.gov}</p>
+                    <h3>${escapeHtml(x.title)}</h3>
+                    <p><i data-lucide="map-pin" class="icon-inline"></i> محافظة ${escapeHtml(x.gov)}</p>
                     <div class="item-actions">
                       <a class="mini-btn" href="${googleMapsUrl(x.title, x.gov)}" target="_blank" rel="noopener noreferrer"><i data-lucide="map-pin" class="icon-inline"></i> الخريطة</a>
                       <button class="mini-btn" onclick="removeFavorite(${i})"><i data-lucide="trash-2" class="icon-inline"></i> إزالة</button>
@@ -4027,11 +4545,13 @@
       }
       async function setRating(encodedKey, rating) {
         if (!Number.isInteger(rating) || rating < 1 || rating > 5) return;
-        const key = decodeURIComponent(encodedKey);
+        const key = encodedKey; // يطابق dataset.pkey مباشرة (safeAttr output)
         const chip = [...document.querySelectorAll(".public-avg")].find(
           (element) => element.dataset.pkey === encodedKey,
         );
-        const buttons = chip?.closest(".item-card")?.querySelectorAll(".star-btn");
+        const buttons = chip
+          ?.closest(".item-card")
+          ?.querySelectorAll(".star-btn");
         buttons?.forEach((button) => (button.disabled = true));
         try {
           const response = await fetch("/api/ratings", {
@@ -4089,9 +4609,7 @@
           chip.dataset.ratingRequestId = String(requestId);
           chip.textContent = "جاري تحميل التقييمات...";
         });
-        const placeKeys = chips.map((chip) =>
-          decodeURIComponent(chip.dataset.pkey),
-        );
+        const placeKeys = chips.map((chip) => chip.dataset.pkey);
         try {
           const response = await fetch("/api/ratings", {
             method: "POST",
@@ -4120,7 +4638,7 @@
             ) {
               return;
             }
-            const info = stats.get(decodeURIComponent(chip.dataset.pkey));
+            const info = stats.get(chip.dataset.pkey);
             if (!info || !Number.isFinite(info.average) || !info.count) {
               chip.textContent = "لا توجد تقييمات بعد";
               return;
@@ -4187,10 +4705,7 @@
         const card = btn.closest(".institution-card, .info-box");
         const title =
           card?.querySelector("h3")?.textContent.trim() || "الموضوع";
-        openAskJoe(
-          encodeURIComponent(title),
-          encodeURIComponent("الأردن"),
-        );
+        openAskJoe(encodeURIComponent(title), encodeURIComponent("الأردن"));
       }
       function askJoeFromCard(btn) {
         const card = btn.closest(".item-card, .info-box");
@@ -4477,7 +4992,11 @@
         document.querySelectorAll(".gov-shape").forEach((shape) => {
           const gov = database.find((g) => g.id === shape.dataset.gov);
           if (!gov) return;
-          shape.classList.remove("region-north", "region-center", "region-south");
+          shape.classList.remove(
+            "region-north",
+            "region-center",
+            "region-south",
+          );
           shape.classList.add(`region-${gov.region}`);
           shape.setAttribute("tabindex", "0");
           shape.setAttribute("role", "button");
@@ -4487,7 +5006,20 @@
               .querySelectorAll(".gov-shape")
               .forEach((x) => x.classList.remove("active"));
             shape.classList.add("active");
-            card.innerHTML = `<h3>محافظة ${gov.name}</h3><p>${gov.desc}</p><strong style="color:#fff">معلم بارز: ${gov.places?.[0]?.title || "استكشف المحافظة"}</strong><br><button class="feature-btn" onclick="openGovDetail('${gov.id}')">فتح صفحة المحافظة ↗</button>`;
+            const h = document.createElement("h3");
+            h.textContent = "محافظة " + gov.name;
+            const p = document.createElement("p");
+            p.textContent = gov.desc;
+            const strong = document.createElement("strong");
+            strong.style.color = "#fff";
+            strong.textContent =
+              "معلم بارز: " + (gov.places?.[0]?.title || "استكشف المحافظة");
+            const br = document.createElement("br");
+            const b = document.createElement("button");
+            b.className = "feature-btn";
+            b.textContent = "فتح صفحة المحافظة ↗";
+            b.onclick = () => openGovDetail(gov.id);
+            card.replaceChildren(h, p, strong, br, b);
           });
           shape.addEventListener("mouseleave", () => {
             shape.classList.remove("active");
@@ -4496,9 +5028,7 @@
           shape.addEventListener("click", () => {
             document
               .querySelectorAll(".gov-shape")
-              .forEach((x) =>
-                x.classList.remove("active", "region-highlight"),
-              );
+              .forEach((x) => x.classList.remove("active", "region-highlight"));
             openGovDetail(gov.id);
           });
           shape.addEventListener("keydown", (event) => {
@@ -4671,9 +5201,7 @@
                 document.getElementById(`btn-cat-${r.category}`),
               );
               document
-                .querySelector(
-                  `.item-card[data-item-index="${r.itemIndex}"]`,
-                )
+                .querySelector(`.item-card[data-item-index="${r.itemIndex}"]`)
                 ?.scrollIntoView({ behavior: "smooth", block: "center" });
             });
           };
@@ -4744,7 +5272,6 @@
       document.documentElement.lang = currentLanguage;
       document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
       document.getElementById("languageSelect").value = currentLanguage;
-
     </script>
     <div id="google_translate_element" hidden></div>
     <script
@@ -5103,7 +5630,7 @@
       let aiChatHistory = []; // تاريخ المحادثة (يبقى بين الأسئلة)
 
       function buildSystemPrompt() {
-        return 'أنت المساعد الذكي لموقع «من هون أنا» السياحي. أجب بلغة السائل وباختصار وودّ عن الأردن وسياحته. اجعل كل إجابة سهلة القراءة: ابدأ بخلاصة قصيرة، ثم رتّب المعلومات في أسطر منفصلة تبدأ بـ •، واستخدم أرقاماً للخطوات، واترك سطراً فارغاً بين الأقسام. لا تكتب الأفكار كلها في فقرة واحدة ولا تستخدم تنسيق Markdown أو علامات **. للأسئلة البسيطة اكتفِ بجواب قصير، وللأسئلة التفصيلية استخدم 3 إلى 5 نقاط. وضّح أن الأسعار والمواعيد تقريبية ومتغيرة.';
+        return "أنت المساعد الذكي لموقع «من هون أنا» السياحي. أجب بلغة السائل وباختصار وودّ عن الأردن وسياحته. اجعل كل إجابة سهلة القراءة: ابدأ بخلاصة قصيرة، ثم رتّب المعلومات في أسطر منفصلة تبدأ بـ •، واستخدم أرقاماً للخطوات، واترك سطراً فارغاً بين الأقسام. لا تكتب الأفكار كلها في فقرة واحدة ولا تستخدم تنسيق Markdown أو علامات **. للأسئلة البسيطة اكتفِ بجواب قصير، وللأسئلة التفصيلية استخدم 3 إلى 5 نقاط. وضّح أن الأسعار والمواعيد تقريبية ومتغيرة.";
       }
 
       let routeOriginCoordinates = null;
@@ -5290,8 +5817,7 @@
           status.textContent =
             "تم جلب المسارات ومقارنتها بناءً على بيانات Google Routes.";
         } catch (error) {
-          status.textContent =
-            `تم جلب المسارات، لكن تعذرت مقارنة جو لها: ${error.message}`;
+          status.textContent = `تم جلب المسارات، لكن تعذرت مقارنة جو لها: ${error.message}`;
         } finally {
           button.disabled = false;
         }
@@ -5305,7 +5831,8 @@
       async function askGroq(query, options = {}) {
         const systemPrompt = options.systemPrompt || buildSystemPrompt();
         const persistHistory = options.persistHistory !== false;
-        if (persistHistory) aiChatHistory.push({ role: "user", content: query });
+        if (persistHistory)
+          aiChatHistory.push({ role: "user", content: query });
         const conversation = persistHistory
           ? aiChatHistory.slice(-6)
           : [{ role: "user", content: query }];
@@ -5338,7 +5865,8 @@
         const data = await res.json();
         const reply = data.choices?.[0]?.message?.content || "";
         if (!reply.trim()) throw new Error("رد فارغ من النموذج");
-        if (persistHistory) aiChatHistory.push({ role: "assistant", content: reply });
+        if (persistHistory)
+          aiChatHistory.push({ role: "assistant", content: reply });
         return reply;
       }
 
@@ -5402,7 +5930,6 @@
         const elem = document.getElementById(id);
         if (elem) elem.remove();
       }
-
     </script>
   </body>
 </html>

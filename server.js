@@ -146,7 +146,12 @@ function securityHeaders(res) {
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   res.setHeader(
     "Permissions-Policy",
-    "geolocation=(self), microphone=(), camera=()",
+    "geolocation=(self), microphone=(), camera=(), payment=(), usb=(), midi=(), interest-cohort=()",
+  );
+  // HSTS — للتشغيل عبر HTTPS (لا تأثير له على http://localhost)
+  res.setHeader(
+    "Strict-Transport-Security",
+    "max-age=63072000; includeSubDomains",
   );
 }
 
@@ -343,7 +348,7 @@ function proxySupabaseRatings(res, body) {
     return sendJson(res, 503, {
       error: {
         message:
-          "أضف SUPABASE_URL وSUPABASE_ANON_KEY إلى إعدادات الخادم.",
+          "خدمة التقييمات غير متاحة حاليًا. حاول مرة أخرى لاحقًا.",
       },
     });
   }
@@ -547,10 +552,12 @@ function proxyGroq(req, res, body, ip) {
       groqRes.pipe(res);
     },
   );
-  groqReq.on("error", (e) => {
+  groqReq.on("error", () => {
     res.writeHead(502, { "Content-Type": "application/json" });
     res.end(
-      JSON.stringify({ error: { message: "Proxy error: " + e.message } }),
+      JSON.stringify({
+        error: { message: "تعذر الاتصال بخدمة المساعد حاليًا. حاول مرة أخرى." },
+      }),
     );
   });
   groqReq.end(outgoing);
@@ -597,14 +604,9 @@ const server = http.createServer((req, res) => {
 
   // CORS محدود: يُسمح لنفس الأصل دائماً، وللنطاق المصرّح به عبر ALLOWED_ORIGIN فقط
   const origin = req.headers.origin;
-  if (origin) {
-    if (!ALLOWED_ORIGIN || origin === ALLOWED_ORIGIN) {
-      res.setHeader(
-        "Access-Control-Allow-Origin",
-        origin === ALLOWED_ORIGIN ? ALLOWED_ORIGIN : origin,
-      );
-      res.setHeader("Vary", "Origin");
-    }
+  if (origin && ALLOWED_ORIGIN && origin === ALLOWED_ORIGIN) {
+    res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
+    res.setHeader("Vary", "Origin");
   }
   if (req.method === "OPTIONS") {
     res.writeHead(204, {
@@ -643,7 +645,7 @@ const server = http.createServer((req, res) => {
       return sendJson(res, 503, {
         error: {
           message:
-            "أضف GOOGLE_MAPS_API_KEY إلى ملف .env وفعّل Routes API في Google Cloud.",
+            "خدمة المسارات غير متاحة حاليًا. حاول مرة أخرى لاحقًا.",
         },
       });
     }
@@ -675,7 +677,7 @@ const server = http.createServer((req, res) => {
       res.writeHead(500, { "Content-Type": "application/json" });
       return res.end(
         JSON.stringify({
-          error: { message: "الخادم لا يملك مفتاح GROQ_API_KEY" },
+          error: { message: "خدمة المساعد غير متاحة حاليًا. حاول لاحقًا." },
         }),
       );
     }

@@ -1,3 +1,7 @@
+import { rateLimit, clientIp } from "../lib/rate-limit.js";
+
+import { rateLimit, clientIp } from "../lib/rate-limit.js";
+
 function sendError(res, status, message) {
   return res.status(status).json({ error: { message } });
 }
@@ -38,6 +42,10 @@ function durationInSeconds(value) {
 module.exports = async function handler(req, res) {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader(
+    "Strict-Transport-Security",
+    "max-age=63072000; includeSubDomains",
+  );
 
   if (req.method === "OPTIONS") {
     res.setHeader("Allow", "POST, OPTIONS");
@@ -48,12 +56,24 @@ module.exports = async function handler(req, res) {
     return sendError(res, 405, "الطريقة غير مدعومة.");
   }
 
+  // Rate Limit موزّع (Upstash Redis) — يُرفض الطلب عند التجاوز أو عند فشل Redis
+  const rl = await rateLimit(clientIp(req));
+  if (!rl.allowed) {
+    return sendError(
+      res,
+      429,
+      rl.failClosed
+        ? "الخدمة مزدحمة حاليًا. حاول لاحقًا."
+        : "محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مجددًا.",
+    );
+  }
+
   const apiKey = process.env.GOOGLE_MAPS_API_KEY;
   if (!apiKey) {
     return sendError(
       res,
       503,
-      "أضف GOOGLE_MAPS_API_KEY إلى إعدادات Vercel وفعّل Routes API.",
+      "خدمة المسارات غير متاحة حاليًا. حاول مرة أخرى لاحقًا.",
     );
   }
 
