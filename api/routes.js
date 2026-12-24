@@ -1,7 +1,5 @@
 import { rateLimit, clientIp } from "../lib/rate-limit.js";
 
-import { rateLimit, clientIp } from "../lib/rate-limit.js";
-
 function sendError(res, status, message) {
   return res.status(status).json({ error: { message } });
 }
