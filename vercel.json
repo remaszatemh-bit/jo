@@ -24,9 +24,5 @@
         }
       ]
     }
-  ],
-  "rewrites": [
-    { "source": "/server.js", "destination": "/404-blocked.html" },
-    { "source": "/security.log", "destination": "/404-blocked.html" }
   ]
 }
