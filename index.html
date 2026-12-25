@@ -359,8 +359,10 @@
 
       .home-keffiyeh {
         width: 100%;
-        height: 430px;
-        object-fit: cover;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        object-fit: contain;
         object-position: center;
       }
 
@@ -418,8 +420,12 @@
       @media (max-width: 650px) {
         .home-hero,
         .home-keffiyeh {
-          min-height: 300px;
-          height: 300px;
+          min-height: 0;
+          height: auto;
+        }
+        .home-keffiyeh {
+          max-height: none;
+          object-fit: contain;
         }
         .home-intro {
           grid-template-columns: 1fr;
@@ -817,9 +823,22 @@
           padding: 8px 4px;
         }
 
-        .search-input,
-        .search-input:focus {
-          width: min(32vw, 136px);
+        .search-panel {
+          position: fixed;
+          top: calc(70px + env(safe-area-inset-top));
+          inset-inline: 12px;
+          width: auto;
+        }
+
+        .search-panel.open .search-input {
+          width: 100%;
+          box-sizing: border-box;
+        }
+
+        .search-toggle {
+          width: 40px;
+          height: 40px;
+          flex-basis: 40px;
         }
       }
 
@@ -2881,11 +2900,15 @@
       }
 
       @media (max-width: 650px) {
-        .home-hero,
+        .home-hero {
+          min-height: 0;
+          height: auto;
+          max-height: none;
+        }
         .home-keffiyeh {
-          min-height: 280px;
-          height: 52vw;
-          max-height: 420px;
+          min-height: 0;
+          height: auto;
+          max-height: none;
         }
         .home-intro {
           grid-template-columns: 1fr;
@@ -3715,8 +3738,8 @@
             />
             <h4>الكعاكيل الأردنية</h4>
             <p>
-              حلوى شعبية شرقية مقلية مقرمشة مغروسة بالشربات، من أشهر الحلويات
-              البلدية في مواسم الأعراس والمناسبات.
+              كعك أردني تقليدي بحجم قبضة اليد، يُخبز غالباً بالسمسم أو بالحبة السوداء
+              ويُقدّم في المناسبات والزيارات، وليس حلوى.
             </p>
             <button
               class="mini-btn"
@@ -5654,6 +5677,10 @@
       function searchMatches(text, query) {
         const hay = normalizeSearch(text);
         const words = normalizeSearch(query).split(" ").filter(Boolean);
+        if (!words.length) return false;
+        if (words.length === 1 && words[0].length === 1) {
+          return hay.includes(words[0]);
+        }
         return words.every(
           (w) =>
             hay.includes(w) ||
@@ -6205,7 +6232,7 @@
       let aiChatHistory = []; // تاريخ المحادثة (يبقى بين الأسئلة)
 
       function buildSystemPrompt() {
-        return "أنت المساعد الذكي لموقع «من هون أنا» السياحي. أجب بلغة السائل وباختصار وودّ عن الأردن وسياحته. اجعل كل إجابة سهلة القراءة: ابدأ بخلاصة قصيرة، ثم رتّب المعلومات في أسطر منفصلة تبدأ بـ •، واستخدم أرقاماً للخطوات، واترك سطراً فارغاً بين الأقسام. لا تكتب الأفكار كلها في فقرة واحدة ولا تستخدم تنسيق Markdown أو علامات **. للأسئلة البسيطة اكتفِ بجواب قصير، وللأسئلة التفصيلية استخدم 3 إلى 5 نقاط. وضّح أن الأسعار والمواعيد تقريبية ومتغيرة.";
+        return "أنت المساعد الذكي لموقع «من هون أنا» السياحي. أجب بلغة السائل وباختصار وودّ عن الأردن وسياحته. اجعل كل إجابة سهلة القراءة: ابدأ بخلاصة قصيرة، ثم رتّب المعلومات في أسطر منفصلة تبدأ بـ •، واستخدم أرقاماً للخطوات، واترك سطراً فارغاً بين الأقسام. لا تكتب الأفكار كلها في فقرة واحدة ولا تستخدم تنسيق Markdown أو علامات **. للأسئلة البسيطة اكتفِ بجواب قصير، وللأسئلة التفصيلية استخدم 3 إلى 5 نقاط. وضّح أن الأسعار والمواعيد تقريبية ومتغيرة. المعلومات الغذائية يجب أن تكون دقيقة: الكعاكيل كعك أردني تقليدي مخبوز وليس حلوى مقلية أو مغروسة بالشربات.";
       }
 
       let routeOriginCoordinates = null;
