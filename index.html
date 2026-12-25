@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
@@ -66,10 +66,8 @@
 
       body {
         font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background: linear-gradient(135deg, #070a12, #111a2e, #1a080c, #0d2218);
-        background-size: 400% 400%;
-        animation: gradientBG 20s ease infinite;
-        color: var(--text-light);
+        background: #fff;
+        color: #172033;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
@@ -162,7 +160,7 @@
         gap: 4px;
         padding: 8px 6px;
         border-radius: 11px;
-        background: rgba(255, 255, 255, 0.07);
+        background: #ce1126;
         border: 1px solid rgba(255, 255, 255, 0.14);
         color: #fff;
         font-size: 0.75rem;
@@ -178,8 +176,8 @@
 
       .nav-links .nav-btn:hover,
       .nav-links .nav-btn.active {
-        background: rgba(0, 122, 61, 0.28);
-        border-color: rgba(0, 122, 61, 0.55);
+        background: #a80e20;
+        border-color: #a80e20;
         transform: translateY(-2px);
       }
 
@@ -196,8 +194,8 @@
 
       .nav-btn {
         padding: 9px 15px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: #ce1126;
+        border: 1px solid #ce1126;
         color: #fff;
         border-radius: 22px;
         cursor: pointer;
@@ -211,16 +209,16 @@
 
       .nav-btn:hover,
       .nav-btn.active {
-        background: rgba(255, 255, 255, 0.16);
-        border-color: rgba(255, 255, 255, 0.3);
+        background: #a80e20;
+        border-color: #a80e20;
         color: #fff;
         transform: translateY(-2px);
       }
 
       .nav-btn:hover,
       .nav-btn.active {
-        background: var(--primary-green);
-        border-color: var(--primary-green);
+        background: #ce1126;
+        border-color: #ce1126;
       }
 
       .nav-controls {
@@ -241,28 +239,75 @@
       }
 
       .search-input {
+        display: none;
         padding: 10px 16px;
         border-radius: 20px;
         border: 1px solid var(--glass-border);
-        width: 180px;
+        width: 220px;
         font-weight: bold;
         font-size: 16px; /* يمنع التكبير التلقائي على iOS */
         outline: none;
         background: rgba(255, 255, 255, 0.98);
         color: #111;
-        transition: all 0.3s;
         min-width: 0;
+      }
+
+      .search-toggle {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border: 1px solid var(--glass-border);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.95);
+        color: #111;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex: 0 0 42px;
+      }
+
+      .search-toggle .icon-inline {
+        width: 20px;
+        height: 20px;
+      }
+
+      .search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .search-panel {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        inset-inline-end: 0;
+        z-index: 1300;
+        padding: 8px;
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        background: rgba(13, 21, 38, 0.98);
+        box-shadow: 0 12px 30px #0008;
+      }
+
+      .search-panel.open,
+      .search-panel.open .search-input {
+        display: block;
       }
 
       @media (max-width: 560px) {
         .search-input::placeholder {
           opacity: 0;
         }
-      }
-
-      .search-input:focus {
-        width: 220px;
-        border-color: var(--primary-green);
+        .search-panel {
+          position: fixed;
+          top: 70px;
+          inset-inline: 12px;
+        }
+        .search-panel .search-input {
+          width: 100%;
+        }
       }
 
       /* Layout */
@@ -292,6 +337,100 @@
 
       .page-section.active-section {
         display: block;
+      }
+
+      .home-page {
+        background: #fff;
+        color: #172033;
+        border: 0;
+        box-shadow: none;
+      }
+
+      .home-hero {
+        position: relative;
+        min-height: 430px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-radius: 18px;
+        background: #f7f7f7;
+      }
+
+      .home-keffiyeh {
+        width: 100%;
+        height: 430px;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .home-wordmark {
+        position: absolute;
+        z-index: 2;
+        top: 26%;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #fff;
+        text-shadow: 0 2px 8px #000;
+        white-space: nowrap;
+      }
+
+      .home-wordmark span {
+        font-size: 2rem;
+        font-weight: 900;
+      }
+
+      .home-wordmark small {
+        margin-top: 5px;
+        letter-spacing: 2px;
+      }
+
+      .home-intro {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        margin-top: 24px;
+      }
+
+      .home-copy {
+        padding: 18px;
+        border-radius: 14px;
+        background: #fff;
+        border: 1px solid #e6e6e6;
+        box-shadow: 0 8px 24px #0001;
+      }
+
+      .home-copy-right {
+        text-align: right;
+        margin-inline-start: 18%;
+      }
+
+      .home-copy-left {
+        text-align: right;
+        direction: rtl;
+        margin-inline-end: 18%;
+        margin-top: 70px;
+      }
+
+      @media (max-width: 650px) {
+        .home-hero,
+        .home-keffiyeh {
+          min-height: 300px;
+          height: 300px;
+        }
+        .home-intro {
+          grid-template-columns: 1fr;
+        }
+        .home-copy-right,
+        .home-copy-left {
+          margin: 0;
+        }
+        .home-copy-left {
+          margin-top: 18px;
+        }
       }
 
       .section-title {
@@ -447,9 +586,9 @@
         width: 44px;
         height: 44px;
         padding: 0;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: #fff;
+        background: #fff;
+        border: 2px solid #111;
+        color: #111;
         border-radius: 12px;
         font-weight: bold;
         cursor: pointer;
@@ -459,13 +598,14 @@
       }
 
       .back-btn:hover {
-        background: #007a3d;
-        border-color: #007a3d;
+        background: #f1f1f1;
+        border-color: #111;
         transform: translateY(-2px);
       }
 
       .back-btn:hover {
-        background: #a00d1e;
+        background: #f1f1f1;
+        color: #111;
       }
 
       /* General Info Boxes */
@@ -502,17 +642,17 @@
 
       footer {
         margin-top: auto;
-        background: rgba(10, 10, 10, 0.9);
+        background: #007a3d;
         text-align: center;
         padding: 22px 15px;
         padding-bottom: calc(22px + env(safe-area-inset-bottom));
         font-size: 0.9rem;
         border-top: 1px solid var(--glass-border);
-        color: #aaa;
+        color: #fff;
       }
 
       footer a {
-        color: #00ff80;
+        color: #fff;
         text-decoration: none;
         font-weight: bold;
       }
@@ -1013,13 +1153,33 @@
       }
     </style>
     <style>
-      .brand-logo .brand-image {
-        display: block;
-        height: 180px;
-        width: auto;
-        object-fit: contain;
-        flex: none;
-        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+      .brand-wordmark {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        line-height: 0.82;
+        transform: translateY(-10px);
+        white-space: nowrap;
+      }
+
+      .brand-wordmark-ar {
+        color: #fff;
+        font-family: "Arial", sans-serif;
+        font-size: 1.55rem;
+        font-weight: 900;
+        letter-spacing: 0;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      }
+
+      .brand-wordmark-en {
+        margin-top: 8px;
+        color: #fff;
+        font-family: "Arial", sans-serif;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        direction: ltr;
       }
 
       .brand-logo {
@@ -1032,8 +1192,16 @@
       }
 
       @media (max-width: 480px) {
-        .brand-logo .brand-image {
-          height: 130px;
+        .brand-wordmark {
+          transform: translateY(-6px);
+        }
+
+        .brand-wordmark-ar {
+          font-size: 1.15rem;
+        }
+
+        .brand-wordmark-en {
+          font-size: 0.5rem;
         }
 
         .brand-logo .logo-title {
@@ -1443,13 +1611,13 @@
       }
 
       .map-card h3 {
-        color: #e8c85d;
+        color: #111;
         margin-bottom: 8px;
       }
 
       .map-card p {
         line-height: 1.7;
-        color: #e8edf4;
+        color: #111;
       }
 
       .map-card .feature-btn {
@@ -1855,7 +2023,7 @@
       }
 
       .route-field label {
-        color: #f3d66b;
+        color: #111;
         font-weight: 800;
       }
 
@@ -1864,10 +2032,10 @@
         width: 100%;
         min-height: 46px;
         padding: 10px 12px;
-        border: 1px solid #ffffff44;
+        border: 1px solid #a7d7b4;
         border-radius: 10px;
-        background: #101927;
-        color: #fff;
+        background: #dff3e5;
+        color: #111;
         font: inherit;
       }
 
@@ -2536,10 +2704,260 @@
           width: calc(100vw - 28px);
         }
       }
+      /* === تصميم أبيض صريح ومحتوى غير شفّاف === */
+      body,
+      body::before,
+      body::after {
+        background: #fff !important;
+        color: #111 !important;
+        animation: none !important;
+      }
+
+      body,
+      body * {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+      }
+
+      body * {
+        color: #111;
+      }
+
+      .section-title,
+      .page-section,
+      .page-section p,
+      .page-section h1,
+      .page-section h2,
+      .page-section h3,
+      .page-section h4,
+      .page-section label,
+      .page-section small,
+      .feature-toolbar p,
+      .map-card,
+      .map-card h3,
+      .map-card p {
+        color: #111 !important;
+      }
+
+      .nav-btn,
+      .tab-btn,
+      .feature-btn,
+      .mini-btn,
+      .gov-video-btn,
+      .ai-assistant-fab,
+      footer,
+      footer * {
+        color: #fff !important;
+      }
+
+      body .gov-video-btn,
+      body .gov-video-btn * {
+        color: #fff !important;
+        background: #ce1126 !important;
+      }
+
+      body::before,
+      body::after {
+        display: none !important;
+      }
+
+      .navbar {
+        background: #fff !important;
+        border-bottom: 1px solid #d9dde3 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      .page-section,
+      .map-feature,
+      .info-box,
+      .institution-card,
+      .card,
+      .fav-card,
+      .achievement-card,
+      .story-panel,
+      .route-planner,
+      .map-card,
+      .ai-assistant-panel {
+        background: #fff !important;
+        color: #111 !important;
+        border-color: #d9dde3 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+      }
+
+      .brand-wordmark-ar,
+      .brand-wordmark-en {
+        color: #111 !important;
+        text-shadow: none !important;
+      }
+
+      .home-page {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 auto 40px !important;
+        border: 0 !important;
+        box-shadow: none !important;
+      }
+
+      .home-hero {
+        width: 100%;
+        min-height: 520px;
+        height: auto;
+        max-height: 680px;
+        border-radius: 0;
+        background: #fff;
+      }
+
+      .home-keffiyeh {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: 680px;
+        object-fit: contain;
+        object-position: center;
+      }
+
+      .home-wordmark {
+        top: 26%;
+        color: #111;
+        text-shadow: none;
+      }
+
+      .home-intro {
+        width: min(1100px, 92%);
+        margin: 28px auto 0;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+
+      .home-copy {
+        background: #fff;
+        border: 1px solid #d9dde3;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        margin: 0;
+      }
+
+      .home-copy-left {
+        direction: rtl;
+        text-align: right;
+        margin-top: 0;
+      }
+
+      .nav-btn,
+      .tab-btn,
+      .feature-btn,
+      .mini-btn {
+        color: #111 !important;
+        background: #fff !important;
+        border: 1px solid #ce1126 !important;
+      }
+
+      .nav-btn:hover,
+      .nav-btn.active,
+      .tab-btn:hover,
+      .tab-btn.active,
+      .feature-btn:hover,
+      .feature-btn.active {
+        color: #fff !important;
+        background: #ce1126 !important;
+        border-color: #ce1126 !important;
+      }
+
+      footer {
+        background: #007a3d !important;
+        color: #fff !important;
+      }
+
+      .back-btn,
+      .back-btn:hover,
+      .back-btn:focus-visible {
+        background: #fff !important;
+        color: #111 !important;
+        border: 2px solid #111 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+
+      @media (max-width: 650px) {
+        .home-hero,
+        .home-keffiyeh {
+          min-height: 280px;
+          height: 52vw;
+          max-height: 420px;
+        }
+        .home-intro {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+      }
+
+      .ambient-stars {
+        position: fixed;
+        inset: 0;
+        z-index: 5000;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .ambient-star {
+        position: absolute;
+        width: var(--star-size);
+        height: var(--star-size);
+        opacity: 0.16;
+        animation: ambientDrift var(--duration) ease-in-out infinite alternate;
+      }
+
+      .ambient-star svg {
+        width: 100%;
+        height: 100%;
+        fill: #ce1126;
+      }
+
+      @keyframes ambientDrift {
+        0% { transform: translate3d(0, 8px, 0) rotate(-8deg); }
+        100% { transform: translate3d(18px, -24px, 0) rotate(18deg); }
+      }
+
+      .navbar,
+      .main-wrapper,
+      footer {
+        position: relative;
+        z-index: 100;
+      }
+
+      .cursor-star {
+        position: fixed;
+        z-index: 10001;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        opacity: 0.9;
+        will-change: transform, left, top;
+      }
+
+      .cursor-star svg {
+        width: 100%;
+        height: 100%;
+        fill: #ce1126;
+        filter: drop-shadow(0 2px 4px #0003);
+      }
+
+      .cursor-star-large {
+        width: 34px;
+        height: 34px;
+      }
+
+      .cursor-star-small {
+        width: 18px;
+        height: 18px;
+        opacity: 0.75;
+      }
     </style>
   </head>
 
   <body>
+    <div class="ambient-stars" aria-hidden="true"></div>
     <nav class="navbar" aria-label="التنقل الرئيسي">
       <button
         class="nav-toggle"
@@ -2558,17 +2976,22 @@
         onclick="goHome()"
         aria-label="من هون أنا — الرئيسية"
       >
-        <img
-          class="brand-image"
-          src="./الشعار الجديد.png"
-          alt="من هون أنا"
-          decoding="async"
-        />
+        <div class="brand-wordmark" aria-hidden="true">
+          <span class="brand-wordmark-ar">من هون أنا</span>
+          <span class="brand-wordmark-en">FROM HERE I AM</span>
+        </div>
       </a>
 
       <div class="nav-links" id="primaryNav">
         <button
           class="nav-btn active"
+          id="btn-nav-home"
+          onclick="showSection('home', this)"
+        >
+          <i data-lucide="home" class="icon-inline"></i> الرئيسية
+        </button>
+        <button
+          class="nav-btn"
           id="btn-nav-tourism"
           onclick="showSection('tourism', this)"
         >
@@ -2639,13 +3062,28 @@
           <option value="es">Español (ES)</option>
           <option value="ru">Русский (RU)</option>
         </select>
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="ابحث هنا..."
-          oninput="handleSearch()"
-        />
+        <div class="search-box">
+          <button
+            type="button"
+            class="search-toggle"
+            id="searchToggle"
+            aria-label="فتح البحث"
+            aria-expanded="false"
+            aria-controls="searchPanel"
+            onclick="toggleSearch()"
+          >
+            <i data-lucide="search" class="icon-inline"></i>
+          </button>
+          <div class="search-panel" id="searchPanel">
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="ابحث هنا..."
+              oninput="scheduleSearch()"
+            />
+          </div>
+        </div>
       </div>
     </nav>
     <div
@@ -2665,9 +3103,32 @@
         ></div>
       </section>
 
-      <!-- ===== الصفحة الرئيسية ===== -->
+      <section id="sec-home" class="page-section active-section home-page">
+        <div class="home-hero">
+          <div class="home-wordmark">
+            <span>من هون أنا</span>
+            <small>FROM HERE I AM</small>
+          </div>
+          <img
+            class="home-keffiyeh"
+            src="./الشماخ الاردني.jpg"
+            alt="الشماغ الأردني"
+          />
+        </div>
+        <div class="home-intro">
+          <article class="home-copy home-copy-right">
+            <h2>عن الأردن</h2>
+            <p>الأردن بلد التاريخ والحضارات والطبيعة المتنوعة، حيث تجتمع الأصالة والكرم والعمق الثقافي.</p>
+          </article>
+          <article class="home-copy home-copy-left">
+            <h2>عن موقع من هون أنا</h2>
+            <p>منصة أردنية تساعد الزائر على اكتشاف المحافظات والمعالم والمأكولات والطرق والمبادرات بطريقة سهلة ومنظمة.</p>
+          </article>
+        </div>
+      </section>
+
       <!-- قسم دليل المحافظات -->
-      <section id="sec-tourism" class="page-section active-section">
+      <section id="sec-tourism" class="page-section">
         <h2 class="section-title" id="txt-tourism-title">
           دليل المحافظات والمعالم السياحية في الأردن
         </h2>
@@ -3860,6 +4321,7 @@
         مبادرة <strong>من هون أنا</strong> - البوابة الوطنية الموحدة لتنشيط
         السياحة والأصالة الأردنية
       </p>
+      <p>تابع لحقوق الملكية — يمنع النسخ أو الاستخدام دون إذن.</p>
       <p style="margin-top: 5px">
         <a href="https://mota.gov.jo" target="_blank"
           >الموقع الرسمي لوزارة السياحة والآثار الأردنية</a
@@ -4143,12 +4605,66 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
+      function toggleSearch(force) {
+        const panel = document.getElementById("searchPanel");
+        const toggle = document.getElementById("searchToggle");
+        const input = document.getElementById("searchInput");
+        if (!panel || !toggle) return;
+        const open =
+          typeof force === "boolean"
+            ? force
+            : !panel.classList.contains("open");
+        panel.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "إغلاق البحث" : "فتح البحث");
+        if (open) requestAnimationFrame(() => input?.focus());
+      }
+
+      document.addEventListener("click", (event) => {
+        if (
+          document.getElementById("searchPanel")?.classList.contains("open") &&
+          !event.target.closest(".search-box")
+        ) {
+          toggleSearch(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") toggleSearch(false);
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const section = new URLSearchParams(window.location.search).get(
+          "section",
+        );
+        if (section) {
+          const button = document.getElementById(
+            section === "jordan-story"
+              ? "btn-nav-story"
+              : section === "safe-maps"
+                ? "btn-nav-maps"
+                : section === "institutions"
+                  ? "btn-nav-institutions"
+                  : section === "achievements"
+                    ? "btn-nav-achieve"
+                    : section === "initiatives"
+                      ? "btn-nav-init"
+                      : section === "food"
+                        ? "btn-nav-food"
+                        : section === "about"
+                          ? "btn-nav-about"
+                          : "btn-nav-tourism",
+          );
+          showSection(section, button);
+        }
+      });
+
       // الدخول للدليل السياحي — يكشف الخريطة والتبويبات والبطاقات
       function enterGuide() {
         showSection("tourism", document.getElementById("btn-nav-tourism"));
       }
       function goHome() {
-        showSection("tourism", document.getElementById("btn-nav-tourism"));
+        showSection("home", document.getElementById("btn-nav-home"));
       }
 
       // عرض شبكة المحافظات وتصفيتها حسب الإقليم
@@ -5059,6 +5575,60 @@
       document.addEventListener("DOMContentLoaded", () => {
         updateFavCount();
         if (window.lucide) lucide.createIcons();
+        const starPoints = "50,0 58,30 85,15 65,39 100,50 65,61 85,85 58,70 50,100 42,70 15,85 35,61 0,50 35,39 15,15 42,30";
+        const createCursorStar = (className) => {
+          const star = document.createElement("span");
+          star.className = `cursor-star ${className}`;
+          star.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${starPoints}"/></svg>`;
+          document.body.appendChild(star);
+          return star;
+        };
+        const largeCursorStar = createCursorStar("cursor-star-large");
+        const smallCursorStar = createCursorStar("cursor-star-small");
+        let pointerX = window.innerWidth / 2;
+        let pointerY = window.innerHeight / 2;
+        let largeX = pointerX;
+        let largeY = pointerY;
+        let smallX = pointerX;
+        let smallY = pointerY;
+        const moveStars = (event) => {
+          pointerX = event.touches?.[0]?.clientX ?? event.clientX;
+          pointerY = event.touches?.[0]?.clientY ?? event.clientY;
+        };
+        window.addEventListener("mousemove", moveStars, { passive: true });
+        window.addEventListener("touchmove", moveStars, { passive: true });
+        const animateCursorStars = () => {
+          largeX += (pointerX - largeX) * 0.18;
+          largeY += (pointerY - largeY) * 0.18;
+          smallX += (largeX - smallX) * 0.12;
+          smallY += (largeY - smallY) * 0.12;
+          largeCursorStar.style.left = `${largeX}px`;
+          largeCursorStar.style.top = `${largeY}px`;
+          smallCursorStar.style.left = `${smallX + 26}px`;
+          smallCursorStar.style.top = `${smallY + 26}px`;
+          requestAnimationFrame(animateCursorStars);
+        };
+        animateCursorStars();
+        const stars = document.querySelector(".ambient-stars");
+        if (stars) {
+          const points = [];
+          for (let i = 0; i < 14; i++) {
+            const angle = (i * Math.PI * 2) / 14 - Math.PI / 2;
+            const radius = i % 2 === 0 ? 50 : 21;
+            points.push(`${50 + Math.cos(angle) * radius},${50 + Math.sin(angle) * radius}`);
+          }
+          for (let i = 0; i < 14; i++) {
+            const star = document.createElement("span");
+            star.className = "ambient-star";
+            star.style.left = `${8 + ((i * 23) % 84)}%`;
+            star.style.top = `${7 + ((i * 31) % 82)}%`;
+            star.style.setProperty("--star-size", `${18 + (i % 5) * 8}px`);
+            star.style.setProperty("--duration", `${7 + (i % 6)}s`);
+            star.style.animationDelay = `${-(i % 7)}s`;
+            star.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${points.join(" ")}"/></svg>`;
+            stars.appendChild(star);
+          }
+        }
       });
 
       // البحث المباشر في جميع عناصر الموقع والمحافظات
@@ -5092,6 +5662,11 @@
         );
       }
       let searchRequestId = 0;
+      let searchTimer = null;
+      function scheduleSearch() {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(handleSearch, 180);
+      }
       async function handleSearch() {
         const input = document.getElementById("searchInput");
         const q = input.value.trim();

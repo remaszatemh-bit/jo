@@ -7,10 +7,8 @@
     <style>
       body {
     font-family: "Segoe UI", Tahoma, sans-serif;
-    background: linear-gradient(135deg, #070a12, #111a2e, #1a080c, #0d2218);
-    background-size: 400% 400%;
-    animation: gradientBG 20s ease infinite;
-    color: #f8fafc;
+    background: #fff;
+    color: #172033;
     line-height: 1.9;
     margin: 0;
     padding: 40px 20px;
@@ -43,8 +41,8 @@
       .wrap {
         max-width: 860px;
         margin: 0 auto;
-        background: rgba(18, 24, 38, 0.18);
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: #fff;
+        border: 1px solid #e5e7eb;
         box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
         border-radius: 20px;
         padding: 36px;
@@ -52,7 +50,7 @@
         -webkit-backdrop-filter: blur(26px) saturate(150%);
       }
       h1 {
-        color: #fff;
+        color: #172033;
         font-size: 1.9rem;
         margin: 0 0 6px;
       }
@@ -67,13 +65,13 @@
         margin: 30px 0 10px;
       }
       h3 {
-        color: #fff;
+        color: #172033;
         font-size: 1.05rem;
         margin: 20px 0 6px;
       }
       p,
       li {
-        color: #c9d4e0;
+        color: #334155;
       }
       a {
         color: #2eb872;
@@ -138,12 +136,30 @@
         margin-inline-end: 10px;
         text-decoration: none;
       }
-      .brand-logo .brand-image {
-        display: block;
-        height: 180px;
-        width: auto;
-        object-fit: contain;
-        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+      .brand-wordmark {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        line-height: 0.82;
+        transform: translateY(-10px);
+        white-space: nowrap;
+      }
+      .brand-wordmark-ar {
+        color: #fff;
+        font-family: "Arial", sans-serif;
+        font-size: 1.55rem;
+        font-weight: 900;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      }
+      .brand-wordmark-en {
+        margin-top: 8px;
+        color: #fff;
+        font-family: "Arial", sans-serif;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        direction: ltr;
       }
       .nav-toggle {
         display: none;
@@ -162,6 +178,7 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 10px;
         align-content: center;
+        justify-items: stretch;
         flex: 1;
         min-width: 0;
       }
@@ -171,7 +188,7 @@
         padding: 8px 6px;
         border-radius: 11px;
         border: 1px solid rgba(255, 255, 255, 0.14);
-        background: rgba(255, 255, 255, 0.07);
+        background: #ce1126;
         color: #fff;
         font: inherit;
         font-size: 0.75rem;
@@ -188,8 +205,8 @@
       }
       .nav-btn:hover,
       .nav-btn.active {
-        background: rgba(0, 122, 61, 0.28);
-        border-color: rgba(0, 122, 61, 0.55);
+        background: #a80e20;
+        border-color: #a80e20;
         transform: translateY(-2px);
       }
       .nav-btn .icon-inline {
@@ -201,7 +218,7 @@
       .nav-controls {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         flex: none;
       }
       .lang-select,
@@ -215,7 +232,8 @@
         font-weight: bold;
       }
       .search-input {
-        width: 180px;
+        display: none;
+        width: 220px;
         min-width: 0;
         min-height: 38px;
         box-sizing: border-box;
@@ -226,6 +244,39 @@
         color: #111;
         font-size: 16px;
         font-weight: bold;
+      }
+      .policy-search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .policy-search-toggle {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.95);
+        color: #111;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .policy-search-panel {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        inset-inline-end: 0;
+        z-index: 1300;
+        padding: 8px;
+        border-radius: 16px;
+        background: rgba(13, 21, 38, 0.98);
+        box-shadow: 0 12px 30px #0008;
+      }
+      .policy-search-panel.open,
+      .policy-search-panel.open .search-input {
+        display: block;
       }
       #google_translate_element {
         position: fixed;
@@ -266,8 +317,14 @@
           justify-content: center;
           margin: 0;
         }
-        .brand-logo .brand-image {
-          height: 130px;
+        .brand-wordmark {
+          transform: translateY(-6px);
+        }
+        .brand-wordmark-ar {
+          font-size: 1.15rem;
+        }
+        .brand-wordmark-en {
+          font-size: 0.5rem;
         }
         .nav-links {
           position: fixed;
@@ -338,63 +395,153 @@
         }
       }
     </style>
+    <style>
+      body,
+      body::before,
+      body::after {
+        background: #fff !important;
+        color: #111 !important;
+        animation: none !important;
+      }
+
+      body::before,
+      body::after {
+        display: none !important;
+      }
+
+      .navbar {
+        background: #fff !important;
+        border-bottom: 1px solid #d9dde3 !important;
+        backdrop-filter: none !important;
+      }
+
+      .brand-wordmark-ar,
+      .brand-wordmark-en,
+      .wrap h1,
+      .wrap h2,
+      .wrap h3,
+      .wrap p,
+      .wrap li {
+        color: #111 !important;
+        text-shadow: none !important;
+      }
+
+      .wrap {
+        background: #fff !important;
+        border: 1px solid #d9dde3 !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+        backdrop-filter: none !important;
+      }
+
+      .nav-btn {
+        min-height: 40px !important;
+        padding: 5px 6px !important;
+        font-size: 0.66rem !important;
+        background: #fff !important;
+        color: #111 !important;
+        border: 1px solid #ce1126 !important;
+      }
+
+      .nav-btn:hover,
+      .nav-btn.active {
+        background: #ce1126 !important;
+        color: #fff !important;
+      }
+
+      .ambient-stars {
+        position: fixed;
+        inset: 0;
+        z-index: 5000;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .ambient-star {
+        position: absolute;
+        width: var(--star-size);
+        height: var(--star-size);
+        opacity: 0.16;
+        animation: ambientDrift var(--duration) ease-in-out infinite alternate;
+      }
+
+      .ambient-star svg {
+        width: 100%;
+        height: 100%;
+        fill: #ce1126;
+      }
+
+      @keyframes ambientDrift {
+        0% { transform: translate3d(0, 8px, 0) rotate(-8deg); }
+        100% { transform: translate3d(18px, -24px, 0) rotate(18deg); }
+      }
+
+      .navbar,
+      .wrap {
+        position: relative;
+        z-index: 100;
+      }
+
+      .policy-topbar {
+        position: relative;
+        z-index: 100;
+        width: min(860px, calc(100% - 40px));
+        margin: 0 auto 18px;
+        display: flex;
+        justify-content: flex-start;
+      }
+
+      .policy-home-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 8px 14px;
+        border: 2px solid #111;
+        border-radius: 12px;
+        background: #fff;
+        color: #111;
+        text-decoration: none;
+        font-weight: 800;
+      }
+
+      .cursor-star {
+        position: fixed;
+        z-index: 10001;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        opacity: 0.9;
+        will-change: transform, left, top;
+      }
+
+      .cursor-star svg {
+        width: 100%;
+        height: 100%;
+        fill: #ce1126;
+        filter: drop-shadow(0 2px 4px #0003);
+      }
+
+      .cursor-star-large {
+        width: 34px;
+        height: 34px;
+      }
+
+      .cursor-star-small {
+        width: 18px;
+        height: 18px;
+        opacity: 0.75;
+      }
+    </style>
   </head>
   <body>
-    <nav class="navbar" aria-label="التنقل الرئيسي">
-      <button
-        class="nav-toggle"
-        id="navToggle"
-        type="button"
-        aria-label="فتح القائمة"
-        aria-controls="primaryNav"
-        aria-expanded="false"
-        onclick="togglePolicyNav()"
-      >
-        ☰
-      </button>
-      <a class="brand-logo" href="../index.html" aria-label="من هون أنا — الرئيسية">
-        <img
-          class="brand-image"
-          src="../الشعار الجديد.png"
-          alt="من هون أنا"
-          decoding="async"
-        />
+    <div class="ambient-stars" aria-hidden="true"></div>
+    <header class="policy-topbar">
+      <a class="policy-home-btn" href="../index.html" aria-label="العودة إلى الصفحة الرئيسية">
+        <span aria-hidden="true">←</span>
+        الصفحة الرئيسية
       </a>
-      <div class="nav-links" id="primaryNav">
-        <a class="nav-btn" href="../index.html#sec-tourism"><i data-lucide="map" class="icon-inline"></i>السياحة والمحافظات</a>
-        <a class="nav-btn" href="../index.html#sec-about"><i data-lucide="flag" class="icon-inline"></i>عن الأردن</a>
-        <a class="nav-btn" href="../index.html#sec-achievements"><i data-lucide="trophy" class="icon-inline"></i>الإنجازات الوطنية</a>
-        <a class="nav-btn" href="../index.html#sec-initiatives"><i data-lucide="handshake" class="icon-inline"></i>أشهر المبادرات</a>
-        <a class="nav-btn" href="../index.html#sec-food"><i data-lucide="utensils" class="icon-inline"></i>المأكولات الشعبية</a>
-        <a class="nav-btn" href="../index.html#sec-safe-maps"><i data-lucide="route" class="icon-inline"></i>تخطيط الطرق</a>
-        <a class="nav-btn" href="../index.html#sec-institutions"><i data-lucide="building-2" class="icon-inline"></i>المؤسسات والمناطق العلاجية</a>
-      </div>
-      <div class="nav-controls">
-        <select
-          id="policyLanguage"
-          class="lang-select"
-          aria-label="اختر لغة الصفحة"
-          onchange="changePolicyLanguage(this.value)"
-        >
-          <option value="ar">العربية (AR)</option>
-          <option value="en">English (EN)</option>
-          <option value="fr">Français (FR)</option>
-          <option value="es">Español (ES)</option>
-          <option value="ru">Русский (RU)</option>
-        </select>
-        <input
-          type="text"
-          class="search-input"
-          placeholder="ابحث هنا..."
-          aria-label="البحث"
-          onkeydown="if(event.key==='Enter') searchFromPolicy(this.value)"
-        />
-      </div>
-    </nav>
-    <div class="nav-overlay" id="navOverlay" onclick="togglePolicyNav(false)"></div>
+    </header>
     <div class="wrap">
       <div id="google_translate_element" aria-hidden="true"></div>
-      <a class="back-btn" href="../index.html" aria-label="العودة إلى الرئيسية" title="العودة إلى الرئيسية">←</a>
 <h1>سياسة حماية الملكية الفكرية</h1>
       <div class="meta">منصة «من هون أنا» — آخر تحديث: 3 ديسمبر 2026</div>
 
@@ -545,12 +692,94 @@
           "../index.html?search=" + encodeURIComponent(value);
       }
 
+      function togglePolicySearch(force) {
+        const panel = document.getElementById("policySearchPanel");
+        const toggle = document.getElementById("policySearchToggle");
+        const input = document.getElementById("policySearchInput");
+        if (!panel || !toggle) return;
+        const open =
+          typeof force === "boolean"
+            ? force
+            : !panel.classList.contains("open");
+        panel.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "إغلاق البحث" : "فتح البحث");
+        if (open) requestAnimationFrame(() => input?.focus());
+      }
+
+      document.addEventListener("click", (event) => {
+        if (
+          document.getElementById("policySearchPanel")?.classList.contains("open") &&
+          !event.target.closest(".policy-search-box")
+        ) {
+          togglePolicySearch(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") togglePolicySearch(false);
+      });
+
       document.addEventListener("DOMContentLoaded", () => {
         const lang = localStorage.getItem("jordanLanguage") || "ar";
         const select = document.getElementById("policyLanguage");
         if (select) select.value = lang;
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        const starPoints = "50,0 58,30 85,15 65,39 100,50 65,61 85,85 58,70 50,100 42,70 15,85 35,61 0,50 35,39 15,15 42,30";
+        const createCursorStar = (className) => {
+          const star = document.createElement("span");
+          star.className = `cursor-star ${className}`;
+          star.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${starPoints}"/></svg>`;
+          document.body.appendChild(star);
+          return star;
+        };
+        const largeCursorStar = createCursorStar("cursor-star-large");
+        const smallCursorStar = createCursorStar("cursor-star-small");
+        let pointerX = window.innerWidth / 2;
+        let pointerY = window.innerHeight / 2;
+        let largeX = pointerX;
+        let largeY = pointerY;
+        let smallX = pointerX;
+        let smallY = pointerY;
+        const moveStars = (event) => {
+          pointerX = event.touches?.[0]?.clientX ?? event.clientX;
+          pointerY = event.touches?.[0]?.clientY ?? event.clientY;
+        };
+        window.addEventListener("mousemove", moveStars, { passive: true });
+        window.addEventListener("touchmove", moveStars, { passive: true });
+        const animateCursorStars = () => {
+          largeX += (pointerX - largeX) * 0.18;
+          largeY += (pointerY - largeY) * 0.18;
+          smallX += (largeX - smallX) * 0.12;
+          smallY += (largeY - smallY) * 0.12;
+          largeCursorStar.style.left = `${largeX}px`;
+          largeCursorStar.style.top = `${largeY}px`;
+          smallCursorStar.style.left = `${smallX + 26}px`;
+          smallCursorStar.style.top = `${smallY + 26}px`;
+          requestAnimationFrame(animateCursorStars);
+        };
+        animateCursorStars();
+        const stars = document.querySelector(".ambient-stars");
+        if (stars) {
+          const points = [];
+          for (let i = 0; i < 14; i++) {
+            const angle = (i * Math.PI * 2) / 14 - Math.PI / 2;
+            const radius = i % 2 === 0 ? 50 : 21;
+            points.push(`${50 + Math.cos(angle) * radius},${50 + Math.sin(angle) * radius}`);
+          }
+          for (let i = 0; i < 14; i++) {
+            const star = document.createElement("span");
+            star.className = "ambient-star";
+            star.style.left = `${8 + ((i * 23) % 84)}%`;
+            star.style.top = `${7 + ((i * 31) % 82)}%`;
+            star.style.setProperty("--star-size", `${18 + (i % 5) * 8}px`);
+            star.style.setProperty("--duration", `${7 + (i % 6)}s`);
+            star.style.animationDelay = `${-(i % 7)}s`;
+            star.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${points.join(" ")}"/></svg>`;
+            stars.appendChild(star);
+          }
+        }
         if (window.lucide) lucide.createIcons();
       });
     </script>
