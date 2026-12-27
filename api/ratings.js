@@ -1,10 +1,16 @@
-const { rateLimit, clientIp } = require("../lib/rate-limit.js");
+const {
+  rateLimit,
+  rateLimitFailure,
+  clientIp,
+} = require("../lib/rate-limit.js");
 
 const VISITOR_ID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-function sendError(res, status, message) {
-  return res.status(status).json({ error: { message } });
+function sendError(res, status, message, code) {
+  return res
+    .status(status)
+    .json({ error: { ...(code && { code }), message } });
 }
 
 function parseBody(body) {
@@ -28,24 +34,41 @@ function validPlaceKey(value) {
   );
 }
 
-function getSupabaseErrorMessage(status, responseText) {
-  let code = "";
+function getSupabaseErrorCode(responseText) {
   try {
-    code = JSON.parse(responseText)?.code || "";
+    const code = JSON.parse(responseText)?.code;
+    return typeof code === "string" ? code : "";
   } catch {
-    return `تعذر الاتصال بخدمة التقييمات (HTTP ${status}).`;
+    return "";
   }
+}
 
+function getSupabaseErrorMessage(status, code) {
   if (code === "PGRST202" || code === "PGRST203") {
     return "دوال التقييمات غير موجودة أو لم تُحدّث بعد. شغّل supabase_public_ratings.sql في Supabase.";
   }
   if (code === "42501") {
     return "صلاحيات دوال التقييمات غير مكتملة. أعد تشغيل supabase_public_ratings.sql في Supabase.";
   }
-  if (code === "PGRST301" || code === "401" || status === 401 || status === 403) {
-    return "تعذر الاتصال بخدمة التقييمات حاليًا.";
+  if (code === "PGRST301" || status === 401 || status === 403) {
+    return "رفض Supabase مفتاح التقييمات أو الطلب. تحقق من المفتاح anon/publishable وإعدادات المشروع.";
   }
   return `تعذر الاتصال بخدمة التقييمات (HTTP ${status}${code ? `، ${code}` : ""}).`;
+}
+
+function isPrivilegedSupabaseKey(key) {
+  if (key.startsWith("sb_secret_")) return true;
+  const payload = key.split(".")[1];
+  if (!payload) return false;
+
+  try {
+    return (
+      JSON.parse(Buffer.from(payload, "base64url").toString("utf8")).role ===
+      "service_role"
+    );
+  } catch {
+    return false;
+  }
 }
 
 module.exports = async function handler(req, res) {
@@ -68,17 +91,17 @@ module.exports = async function handler(req, res) {
   // Rate Limit موزّع (Upstash Redis) — يُرفض الطلب عند التجاوز أو عند فشل Redis
   const rl = await rateLimit(clientIp(req));
   if (!rl.allowed) {
+    const failure = rateLimitFailure(rl);
     return sendError(
       res,
-      429,
-      rl.failClosed
-        ? "الخدمة مزدحمة حاليًا. حاول لاحقًا."
-        : "محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مجددًا.",
+      failure.status,
+      failure.message,
+      failure.code,
     );
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_ANON_KEY;
+  const supabaseUrl = process.env.SUPABASE_URL?.trim();
+  const supabaseKey = process.env.SUPABASE_ANON_KEY?.trim();
   if (!supabaseUrl || !supabaseKey) {
     const missingSettings = [
       !supabaseUrl && "SUPABASE_URL",
@@ -88,6 +111,16 @@ module.exports = async function handler(req, res) {
       res,
       503,
       `إعدادات خدمة التقييمات ناقصة: أضف ${missingSettings.join(" و ")} إلى إعدادات الاستضافة.`,
+      "SUPABASE_CONFIG_MISSING",
+    );
+  }
+  if (isPrivilegedSupabaseKey(supabaseKey)) {
+    console.error("SUPABASE_ANON_KEY contains a privileged service key.");
+    return sendError(
+      res,
+      500,
+      "نوع مفتاح Supabase غير مسموح. استخدم مفتاح anon أو sb_publishable_ فقط.",
+      "SUPABASE_KEY_TYPE_INVALID",
     );
   }
 
@@ -96,7 +129,12 @@ module.exports = async function handler(req, res) {
     projectUrl = new URL(supabaseUrl);
   } catch {
     console.error("SUPABASE_URL is invalid.");
-    return sendError(res, 500, "إعدادات خدمة التقييمات غير صالحة.");
+    return sendError(
+      res,
+      500,
+      "إعدادات خدمة التقييمات غير صالحة.",
+      "SUPABASE_URL_INVALID",
+    );
   }
   if (
     projectUrl.protocol !== "https:" ||
@@ -104,7 +142,12 @@ module.exports = async function handler(req, res) {
       !projectUrl.hostname.endsWith(".supabase.co")
   ) {
     console.error("SUPABASE_URL must be an HTTPS Supabase project URL.");
-    return sendError(res, 500, "إعدادات خدمة التقييمات غير صالحة.");
+    return sendError(
+      res,
+      500,
+      "إعدادات خدمة التقييمات غير صالحة.",
+      "SUPABASE_URL_INVALID",
+    );
   }
 
   const payload = parseBody(req.body);
@@ -165,14 +208,24 @@ module.exports = async function handler(req, res) {
     const responseText = await response.text();
 
     if (!response.ok) {
+      const errorCode = getSupabaseErrorCode(responseText);
       console.error(
-        `Supabase rating RPC ${functionName} returned HTTP ${response.status}:`,
-        responseText.slice(0, 500),
+        `Supabase rating RPC ${functionName} returned HTTP ${response.status}`,
+        errorCode || "unknown error code",
       );
       return sendError(
         res,
         502,
-        getSupabaseErrorMessage(response.status, responseText),
+        getSupabaseErrorMessage(response.status, errorCode),
+        errorCode === "PGRST202" || errorCode === "PGRST203"
+          ? "SUPABASE_RPC_MISSING"
+          : errorCode === "42501"
+            ? "SUPABASE_RPC_PERMISSION_DENIED"
+            : response.status === 401 ||
+                response.status === 403 ||
+                errorCode === "PGRST301"
+              ? "SUPABASE_AUTH_FAILED"
+              : "SUPABASE_REQUEST_FAILED",
       );
     }
 
@@ -181,17 +234,34 @@ module.exports = async function handler(req, res) {
       try {
         data = JSON.parse(responseText);
       } catch {
-        console.error(`Supabase rating RPC ${functionName} returned invalid JSON.`);
-        return sendError(res, 502, "استجابة خدمة التقييمات غير صالحة.");
+        console.error(
+          `Supabase rating RPC ${functionName} returned invalid JSON.`,
+        );
+        return sendError(
+          res,
+          502,
+          "استجابة خدمة التقييمات غير صالحة.",
+          "SUPABASE_INVALID_RESPONSE",
+        );
       }
     }
 
     return res.status(200).json({ data });
   } catch (error) {
-    console.error("Supabase ratings request failed:", error.message);
+    console.error("Supabase ratings request failed:", error.name || "Error");
     if (error.name === "TimeoutError" || error.name === "AbortError") {
-      return sendError(res, 504, "انتهت مهلة خدمة التقييمات. حاول مرة أخرى.");
+      return sendError(
+        res,
+        504,
+        "انتهت مهلة خدمة التقييمات. حاول مرة أخرى.",
+        "SUPABASE_TIMEOUT",
+      );
     }
-    return sendError(res, 502, "تعذر الاتصال بخدمة التقييمات حاليًا.");
+    return sendError(
+      res,
+      502,
+      "تعذر الاتصال بخدمة التقييمات حاليًا.",
+      "SUPABASE_UNAVAILABLE",
+    );
   }
 };

@@ -1,7 +1,13 @@
-const { rateLimit, clientIp } = require("../lib/rate-limit.js");
+const {
+  rateLimit,
+  rateLimitFailure,
+  clientIp,
+} = require("../lib/rate-limit.js");
 
-function sendError(res, status, message) {
-  return res.status(status).json({ error: { message } });
+function sendError(res, status, message, code) {
+  return res
+    .status(status)
+    .json({ error: { ...(code && { code }), message } });
 }
 
 function parseWaypoint(value) {
@@ -54,24 +60,25 @@ module.exports = async function handler(req, res) {
     return sendError(res, 405, "الطريقة غير مدعومة.");
   }
 
-  const apiKey = process.env.GOOGLE_MAPS_API_KEY;
+  const apiKey = process.env.GOOGLE_MAPS_API_KEY?.trim();
   if (!apiKey) {
     return sendError(
       res,
       503,
       "خدمة المسارات غير مهيأة: أضف GOOGLE_MAPS_API_KEY إلى إعدادات الاستضافة.",
+      "GOOGLE_MAPS_API_KEY_MISSING",
     );
   }
 
   // Rate Limit موزّع (Upstash Redis) — يُرفض الطلب عند التجاوز أو عند فشل Redis
   const rl = await rateLimit(clientIp(req));
   if (!rl.allowed) {
+    const failure = rateLimitFailure(rl);
     return sendError(
       res,
-      429,
-      rl.failClosed
-        ? "الخدمة مزدحمة حاليًا. تحقق من إعدادات الخدمة وحاول لاحقًا."
-        : "محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مجددًا.",
+      failure.status,
+      failure.message,
+      failure.code,
     );
   }
 
@@ -131,13 +138,13 @@ module.exports = async function handler(req, res) {
         "Google Routes returned HTTP",
         googleResponse.status,
         googleError?.status || "",
-        googleError?.message || "",
       );
       if (googleResponse.status === 401 || googleResponse.status === 403) {
         return sendError(
           res,
           502,
           "مفتاح Google Routes غير صالح أو مقيّد، أو أن Routes API/الفوترة غير مفعّلة.",
+          "GOOGLE_ROUTES_AUTH_FAILED",
         );
       }
       if (googleResponse.status === 429) {
@@ -145,12 +152,24 @@ module.exports = async function handler(req, res) {
           res,
           502,
           "تم تجاوز حصة Google Routes API. تحقق من الحصة والفوترة في Google Cloud.",
+          "GOOGLE_ROUTES_QUOTA_EXCEEDED",
         );
       }
       return sendError(
         res,
         502,
         "تعذر حساب المسار. تحقق من إعداد Google Routes API ونقطة الانطلاق والوجهة.",
+        "GOOGLE_ROUTES_FAILED",
+      );
+    }
+
+    if (!responseBody || typeof responseBody !== "object") {
+      console.error("Google Routes returned an invalid success response.");
+      return sendError(
+        res,
+        502,
+        "استجابة خدمة المسارات غير صالحة. راجع سجلات Vercel.",
+        "GOOGLE_ROUTES_INVALID_RESPONSE",
       );
     }
 
@@ -158,7 +177,12 @@ module.exports = async function handler(req, res) {
       ? responseBody.routes.slice(0, 3)
       : [];
     if (routes.length === 0) {
-      return sendError(res, 422, "لم يتم العثور على مسار بين الموقعين.");
+      return sendError(
+        res,
+        422,
+        "لم يتم العثور على مسار بين الموقعين.",
+        "ROUTE_NOT_FOUND",
+      );
     }
 
     return res.status(200).json({
@@ -180,10 +204,20 @@ module.exports = async function handler(req, res) {
       })),
     });
   } catch (error) {
-    console.error("Google Routes request failed:", error.message);
+    console.error("Google Routes request failed:", error.name || "Error");
     if (error.name === "TimeoutError" || error.name === "AbortError") {
-      return sendError(res, 504, "انتهت مهلة حساب المسار. حاول مرة أخرى.");
+      return sendError(
+        res,
+        504,
+        "انتهت مهلة حساب المسار. حاول مرة أخرى.",
+        "GOOGLE_ROUTES_TIMEOUT",
+      );
     }
-    return sendError(res, 502, "تعذر الاتصال بخدمة الطرق حاليًا.");
+    return sendError(
+      res,
+      502,
+      "تعذر الاتصال بخدمة الطرق حاليًا.",
+      "GOOGLE_ROUTES_UNAVAILABLE",
+    );
   }
 };

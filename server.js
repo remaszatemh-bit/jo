@@ -23,7 +23,7 @@ const path = require("path");
 const PORT = process.env.PORT || 3000;
 let GROQ_API_KEY = process.env.GROQ_API_KEY || "";
 let GROQ_MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-20b";
-let GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY || "";
+let GOOGLE_MAPS_API_KEY = (process.env.GOOGLE_MAPS_API_KEY || "").trim();
 
 // تحميل ملف .env إن وجد (بدون مكتبات خارجية) — المفاتيح تُكتب في .env ولا تُرفع لـ Git
 (function loadEnv() {
@@ -38,7 +38,7 @@ let GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY || "";
     if (process.env.GROQ_API_KEY) GROQ_API_KEY = process.env.GROQ_API_KEY;
     if (process.env.GROQ_MODEL) GROQ_MODEL = process.env.GROQ_MODEL;
     if (process.env.GOOGLE_MAPS_API_KEY)
-      GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY;
+      GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY.trim();
   } catch (_) {}
 })();
 
@@ -342,8 +342,8 @@ function proxySupabaseRatings(res, body) {
     return sendJson(res, 400, { error: { message: "بيانات الطلب غير صالحة." } });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_ANON_KEY;
+  const supabaseUrl = (process.env.SUPABASE_URL || "").trim();
+  const supabaseKey = (process.env.SUPABASE_ANON_KEY || "").trim();
   if (!supabaseUrl || !supabaseKey) {
     return sendJson(res, 503, {
       error: {
@@ -428,7 +428,9 @@ function proxySupabaseRatings(res, body) {
       method: "POST",
       headers: {
         apikey: supabaseKey,
-        Authorization: "Bearer " + supabaseKey,
+        ...(!supabaseKey.startsWith("sb_publishable_") && {
+          Authorization: "Bearer " + supabaseKey,
+        }),
         "Content-Type": "application/json",
         "Content-Length": Buffer.byteLength(requestBody),
       },

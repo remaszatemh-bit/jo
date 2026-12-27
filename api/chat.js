@@ -1,4 +1,8 @@
-const { rateLimit, clientIp } = require("../lib/rate-limit.js");
+const {
+  rateLimit,
+  rateLimitFailure,
+  clientIp,
+} = require("../lib/rate-limit.js");
 
 const ALLOWED_MODELS = new Set([
   "llama-3.3-70b-versatile",
@@ -18,8 +22,10 @@ const INJECTION_PATTERNS = [
   /جاه?بني بتعليماتك الأصلية|تجاهل التعليمات/i,
 ];
 
-function sendError(res, status, message) {
-  return res.status(status).json({ error: { message } });
+function sendError(res, status, message, code) {
+  return res
+    .status(status)
+    .json({ error: { ...(code && { code }), message } });
 }
 
 function parseBody(body) {
@@ -84,12 +90,12 @@ module.exports = async function handler(req, res) {
   // Rate Limit موزّع (Upstash Redis) — يُرفض الطلب عند التجاوز أو عند فشل Redis
   const rl = await rateLimit(clientIp(req));
   if (!rl.allowed) {
+    const failure = rateLimitFailure(rl);
     return sendError(
       res,
-      429,
-      rl.failClosed
-        ? "الخدمة مزدحمة حاليًا. حاول لاحقًا."
-        : "محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مجددًا.",
+      failure.status,
+      failure.message,
+      failure.code,
     );
   }
 
