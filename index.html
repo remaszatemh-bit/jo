@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="theme-color" content="#0d1526" />
+    <meta name="theme-color" content="#0b132b" />
     <meta
       name="description"
       content="اكتشف الأردن من هون أنا: دليل سياحي تفاعلي لمحافظات الأردن ومعالمها ومطاعمها وفنادقها، مع تقييمات الزوار وخرائط الطرق ومعلومات عن التراث والإنجازات الوطنية."
@@ -36,11 +36,112 @@
         --primary-red: #ce1126;
         --primary-green: #007a3d;
         --primary-gold: #d4af37;
-        --dark-bg: #0b0f19;
+        --dark-bg: #0b132b;
+        --dark-card-bg: #1c2541;
         --card-bg: rgba(255, 255, 255, 0.96);
         --glass-bg: rgba(18, 24, 38, 0.88);
         --glass-border: rgba(255, 255, 255, 0.15);
         --text-light: #f8fafc;
+      }
+
+      /* ===== Dark Mode ===== */
+      .theme-toggle {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.95);
+        color: #111;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex: none;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .theme-toggle:hover {
+        transform: scale(1.08);
+      }
+
+      body.dark-mode {
+        background: var(--dark-bg);
+        color: #ffffff;
+      }
+
+      body.dark-mode .page-section,
+      body.dark-mode .home-page {
+        background: var(--dark-bg);
+        color: #ffffff;
+      }
+
+      body.dark-mode h1,
+      body.dark-mode h2,
+      body.dark-mode h3,
+      body.dark-mode h4,
+      body.dark-mode p,
+      body.dark-mode span,
+      body.dark-mode li,
+      body.dark-mode label,
+      body.dark-mode small,
+      body.dark-mode strong,
+      body.dark-mode b,
+      body.dark-mode a,
+      body.dark-mode td,
+      body.dark-mode th {
+        color: #ffffff;
+      }
+
+      body.dark-mode .item-card,
+      body.dark-mode .institution-card,
+      body.dark-mode .fav-card,
+      body.dark-mode .search-result,
+      body.dark-mode .dialog-box,
+      body.dark-mode .home-copy,
+      body.dark-mode .back-btn,
+      body.dark-mode .mini-btn,
+      body.dark-mode .feature-btn,
+      body.dark-mode .info-box {
+        background: var(--dark-card-bg) !important;
+        color: #ffffff !important;
+        border-color: rgba(255, 255, 255, 0.18) !important;
+      }
+
+      body.dark-mode .item-card h3,
+      body.dark-mode .item-card h4,
+      body.dark-mode .item-card p,
+      body.dark-mode .institution-card h3,
+      body.dark-mode .institution-card p,
+      body.dark-mode .fav-card h3,
+      body.dark-mode .fav-card p,
+      body.dark-mode .search-result h3,
+      body.dark-mode .search-result p,
+      body.dark-mode .home-copy h2,
+      body.dark-mode .home-copy p {
+        color: #ffffff;
+      }
+
+      body.dark-mode .search-input,
+      body.dark-mode .lang-select {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+      }
+
+      body.dark-mode .theme-toggle,
+      body.dark-mode .search-toggle {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+      }
+
+      body.dark-mode .mini-btn.ask-joe-btn {
+        background: #ffffff !important;
+        color: #152033 !important;
+      }
+
+      body.dark-mode img {
+        filter: brightness(0.9);
       }
 
       * {
@@ -141,37 +242,36 @@
       }
 
       .nav-links {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        display: flex;
+        justify-content: center;
+        align-items: center;
         gap: 10px;
-        align-content: center;
-        justify-items: stretch;
         flex: 1;
         min-width: 0;
+        flex-wrap: wrap;
       }
 
       .nav-links .nav-btn {
-        width: 100%;
-        justify-content: center;
-        text-align: center;
-        flex-direction: column;
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        padding: 8px 6px;
-        border-radius: 11px;
+        width: auto;
+        min-width: 0;
+        flex: none;
+        padding: 10px 16px;
+        border-radius: 8px;
         background: #ce1126;
         border: 1px solid rgba(255, 255, 255, 0.14);
         color: #fff;
-        font-size: 0.75rem;
-        font-weight: 800;
+        font-size: 15px;
+        font-weight: 700;
+        gap: 7px;
         line-height: 1.3;
+        text-align: center;
+        white-space: nowrap;
         transition: 0.25s;
       }
 
       .nav-links .nav-btn .icon-inline {
-        width: 18px;
-        height: 18px;
+        width: 12px;
+        height: 12px;
       }
 
       .nav-links .nav-btn:hover,
@@ -193,24 +293,25 @@
       }
 
       .nav-btn {
-        padding: 9px 15px;
+        padding: 4px 10px;
         background: #ce1126;
         border: 1px solid #ce1126;
         color: #fff;
-        border-radius: 22px;
+        border-radius: 12px;
         cursor: pointer;
         font-weight: bold;
         transition: all 0.3s;
-        font-size: 0.85rem;
+        font-size: 0.74rem;
+        line-height: 1.4;
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: 4px;
       }
 
       .nav-btn:hover,
       .nav-btn.active {
-        background: #a80e20;
-        border-color: #a80e20;
+        background: #ce1126;
+        border-color: #ce1126;
         color: #fff;
         transform: translateY(-2px);
       }
@@ -219,6 +320,75 @@
       .nav-btn.active {
         background: #ce1126;
         border-color: #ce1126;
+      }
+
+      /* Dark mode: القوائم وأزرار التنقل والأرقام الطارئة */
+      body.dark-mode .nav-links {
+        background: transparent !important;
+        border-left-color: rgba(255, 255, 255, 0.18) !important;
+      }
+
+      body.dark-mode html[dir="ltr"] .nav-links,
+      html[dir="ltr"] body.dark-mode .nav-links {
+        border-right-color: rgba(255, 255, 255, 0.18) !important;
+      }
+
+      body.dark-mode .nav-btn,
+      body.dark-mode .nav-links .nav-btn {
+        background: #243352 !important;
+        color: #fff !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      }
+
+      body.dark-mode .nav-btn:hover,
+      body.dark-mode .nav-btn.active,
+      body.dark-mode .nav-links .nav-btn:hover,
+      body.dark-mode .nav-links .nav-btn.active {
+        background: #ce1126 !important;
+        border-color: #ce1126 !important;
+        color: #fff !important;
+      }
+
+      body.dark-mode .lang-select {
+        background: rgba(255, 255, 255, 0.12) !important;
+        color: #fff !important;
+        border-color: rgba(255, 255, 255, 0.25) !important;
+      }
+
+      body.dark-mode .lang-select option {
+        background: #1c2a47;
+        color: #fff;
+      }
+
+      body.dark-mode .search-input {
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: #fff !important;
+        border-color: rgba(255, 255, 255, 0.25) !important;
+      }
+
+      body.dark-mode .search-input::placeholder {
+        color: rgba(255, 255, 255, 0.65) !important;
+      }
+
+      body.dark-mode .search-toggle {
+        background: rgba(255, 255, 255, 0.12) !important;
+        color: #fff !important;
+        border-color: rgba(255, 255, 255, 0.25) !important;
+      }
+
+      body.dark-mode .search-toggle .icon-inline {
+        stroke: #fff !important;
+      }
+
+      body.dark-mode .search-panel {
+        background: #131c31 !important;
+        border-color: rgba(255, 255, 255, 0.22) !important;
+      }
+
+      body.dark-mode .lang-select,
+      body.dark-mode .search-input,
+      body.dark-mode .search-toggle {
+        outline: none;
       }
 
       .nav-controls {
@@ -236,6 +406,116 @@
         border: 1px solid var(--glass-border);
         outline: none;
         cursor: pointer;
+      }
+
+      .lang-dropdown {
+        position: relative;
+      }
+
+      .lang-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.95);
+        color: #111;
+        border: 1px solid var(--glass-border);
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.2s ease;
+      }
+
+      .lang-btn:hover {
+        background: #fff;
+        transform: translateY(-1px);
+      }
+
+      .lang-btn .icon-inline {
+        width: 19px;
+        height: 19px;
+      }
+
+      .lang-menu {
+        position: absolute;
+        top: calc(100% + 8px);
+        inset-inline-end: 0;
+        min-width: 170px;
+        background: #fff;
+        border: 1px solid var(--glass-border);
+        border-radius: 14px;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+        padding: 6px;
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+        z-index: 1400;
+      }
+
+      .lang-menu.open {
+        display: flex;
+        animation: langMenuIn 180ms ease both;
+      }
+
+      @keyframes langMenuIn {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .lang-menu button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        padding: 9px 12px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: #111;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        text-align: start;
+      }
+
+      .lang-menu button:hover {
+        background: rgba(206, 17, 38, 0.09);
+      }
+
+      .lang-menu button.active {
+        background: rgba(206, 17, 38, 0.14);
+        color: #ce1126;
+      }
+
+      body.dark-mode .lang-btn {
+        background: #243352 !important;
+        color: #fff !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      }
+
+      body.dark-mode .lang-menu {
+        background: var(--dark-card-bg, #1c2541) !important;
+        border-color: rgba(255, 255, 255, 0.22) !important;
+      }
+
+      body.dark-mode .lang-menu button {
+        color: #fff !important;
+      }
+
+      body.dark-mode .lang-menu button:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+      }
+
+      body.dark-mode .lang-menu button.active {
+        background: rgba(206, 17, 38, 0.32) !important;
+        color: #fff !important;
       }
 
       .search-input {
@@ -352,9 +632,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        overflow: hidden;
-        border-radius: 18px;
-        background: #f7f7f7;
+        overflow: visible;
+        border-radius: 0;
+        background: transparent;
       }
 
       .home-keffiyeh {
@@ -407,14 +687,14 @@
 
       .home-copy-right {
         text-align: right;
-        margin-inline-start: 18%;
+        margin-inline-start: 0;
       }
 
       .home-copy-left {
         text-align: right;
         direction: rtl;
-        margin-inline-end: 18%;
-        margin-top: 70px;
+        margin-inline-end: 0;
+        margin-top: 0;
       }
 
       @media (max-width: 650px) {
@@ -697,6 +977,7 @@
           padding: calc(72px + env(safe-area-inset-top)) 18px
             calc(24px + env(safe-area-inset-bottom));
           flex-wrap: nowrap;
+          justify-content: flex-start;
           align-items: stretch;
           align-content: flex-start;
           gap: 6px;
@@ -726,19 +1007,20 @@
         .nav-links .nav-btn {
           display: flex;
           width: 100%;
-          min-height: 48px;
+          min-height: 44px;
           justify-content: flex-start;
           text-align: start;
           flex-direction: row;
           gap: 12px;
           border: 0;
           border-radius: 8px;
-          padding: 12px 14px;
-          font-size: 1rem;
+          padding: 10px 14px;
+          font-size: 0.95rem;
           touch-action: manipulation;
           background: transparent;
           color: #fff;
           transform: none;
+          max-width: none;
         }
 
         .nav-links .nav-btn:hover,
@@ -878,7 +1160,7 @@
       body::after {
         animation-delay: -7s;
         transform: scale(1.1);
-        opacity: 0.7;
+        opacity: 0.28;
       }
 
       @keyframes flagGlow {
@@ -1177,8 +1459,9 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        line-height: 0.82;
-        transform: translateY(-10px);
+        line-height: 1.15;
+        padding: 4px 2px;
+        overflow: visible;
         white-space: nowrap;
       }
 
@@ -1212,7 +1495,7 @@
 
       @media (max-width: 480px) {
         .brand-wordmark {
-          transform: translateY(-6px);
+          transform: none;
         }
 
         .brand-wordmark-ar {
@@ -1285,6 +1568,35 @@
         background: linear-gradient(135deg, #b78b17, #e6c45c);
         color: #111;
         border: 0;
+      }
+
+      .dialog-box .feature-btn.gold {
+        background: #ffffff;
+        color: #172033;
+        border: 1px solid #d9dde3;
+      }
+
+      .dialog-box .feature-btn.gold:hover {
+        background: #f3f4f6;
+      }
+
+      body.dark-mode .feature-btn.gold {
+        background: linear-gradient(135deg, #b78b17, #e6c45c) !important;
+        color: #111 !important;
+        border: 0 !important;
+      }
+
+      body.dark-mode .dialog-box .feature-btn.gold,
+      body.dark-mode .dialog-box .feature-btn.gold:hover {
+        background: #ffffff !important;
+        color: #172033 !important;
+        border: 1px solid #d9dde3 !important;
+      }
+
+      body.dark-mode .feature-btn.ghost {
+        background: #243352 !important;
+        color: #fff !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
       }
 
       /* زر بدون لون — يكتسي اللون عند الضغط */
@@ -1439,6 +1751,40 @@
         background: #ffe9b3;
       }
 
+      /* Dark mode: أزرار البطاقات المصغرة */
+      body.dark-mode .mini-btn,
+      body.dark-mode .mini-btn:nth-child(1),
+      body.dark-mode .mini-btn:nth-child(2),
+      body.dark-mode .mini-btn:nth-child(4) {
+        background: #243352 !important;
+        color: #fff !important;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+
+      body.dark-mode .mini-btn:hover,
+      body.dark-mode .mini-btn:nth-child(1):hover,
+      body.dark-mode .mini-btn:nth-child(2):hover,
+      body.dark-mode .mini-btn:nth-child(4):hover {
+        background: #ce1126 !important;
+        color: #fff !important;
+        border-color: #ce1126;
+      }
+
+      body.dark-mode .mini-btn svg,
+      body.dark-mode .mini-btn .icon-inline {
+        stroke: #fff !important;
+      }
+
+      body.dark-mode .star-btn:not(.selected) {
+        color: rgba(255, 255, 255, 0.55) !important;
+      }
+
+      body.dark-mode .public-avg {
+        background: rgba(212, 175, 55, 0.16);
+        border-color: rgba(212, 175, 55, 0.5);
+        color: #f2d57e !important;
+      }
+
       .star-btn {
         font-size: 1.1rem;
         padding: 0 1px;
@@ -1482,6 +1828,23 @@
       .mini-btn.favorite.active {
         background: #ffe7a6;
         color: #6a4a00;
+      }
+
+      /* زر اسأل جو — بنفس ستايل باقي الأزرار */
+      .mini-btn.ask-joe-btn {
+        background: #ffffff;
+        color: #152033;
+        border: 1px solid #d4af37;
+        box-shadow: 0 1px 3px rgba(21, 32, 51, 0.08);
+      }
+
+      .mini-btn.ask-joe-btn:hover {
+        background: #fffaf0;
+        border-color: #b8941f;
+      }
+
+      .mini-btn.ask-joe-btn .icon-inline {
+        color: #d4af37;
       }
 
       .rating {
@@ -1663,9 +2026,9 @@
         width: min(760px, 100%);
         max-height: 90vh;
         overflow: auto;
-        background: #111827;
-        color: #fff;
-        border: 1px solid #ffffff25;
+        background: #ffffff;
+        color: #172033;
+        border: 1px solid #e5e7eb;
         border-radius: 22px;
         padding: 24px;
         box-shadow: 0 25px 80px #0008;
@@ -1679,10 +2042,22 @@
         margin-bottom: 15px;
       }
 
+      body.dark-mode .dialog-box {
+        background: #1c2a47;
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+
+      body.dark-mode .dialog-close {
+        background: #243352;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+
       .dialog-close {
         border: 0;
-        background: #ffffff12;
-        color: #fff;
+        background: #f3f4f6;
+        color: #172033;
         border-radius: 50%;
         width: 38px;
         height: 38px;
@@ -1703,9 +2078,9 @@
       }
 
       .quiz-option {
-        border: 1px solid #ffffff24;
-        background: #ffffff08;
-        color: #fff;
+        border: 1px solid #e5e7eb;
+        background: #f9fafb;
+        color: #172033;
         border-radius: 12px;
         padding: 12px;
         text-align: right;
@@ -1716,12 +2091,30 @@
         background: #007a3d;
       }
 
+      body.dark-mode .quiz-option {
+        background: #243352;
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.25);
+      }
+
+      body.dark-mode .quiz-option:hover {
+        background: #ce1126;
+        color: #fff;
+      }
+
       .quiz-result {
         margin-top: 15px;
         padding: 13px;
         border-radius: 12px;
-        background: #ffffff0b;
+        background: #f3f4f6;
+        color: #172033;
         line-height: 1.7;
+      }
+
+      body.dark-mode .quiz-result {
+        background: #1c2a47;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
       }
 
       .spinner-wrap {
@@ -1889,6 +2282,20 @@
         font-size: 0.9rem;
       }
 
+      body.dark-mode .emergency-card {
+        background: #243352;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+      }
+
+      body.dark-mode .emergency-card span {
+        color: #fff;
+      }
+
+      body.dark-mode .emergency-card strong {
+        color: #ff6b7a;
+      }
+
       .map-selected {
         outline: 4px solid #e8c85d;
         outline-offset: 3px;
@@ -1896,6 +2303,37 @@
 
       body.menu-open .navbar {
         z-index: 1300;
+      }
+
+      @media (max-width: 850px) {
+        .nav-links {
+          background: #0b132b !important;
+          color: #fff !important;
+          border-color: rgba(255, 255, 255, 0.18) !important;
+        }
+
+        .nav-links .nav-btn,
+        body .nav-links .nav-btn {
+          background: #243352 !important;
+          color: #fff !important;
+          border: 1px solid rgba(255, 255, 255, 0.18) !important;
+        }
+
+        .nav-links .nav-btn:hover,
+        .nav-links .nav-btn.active,
+        body .nav-links .nav-btn:hover,
+        body .nav-links .nav-btn.active {
+          background: #ce1126 !important;
+          color: #fff !important;
+          border-color: #ce1126 !important;
+          border-inline-start: 3px solid #fff !important;
+        }
+
+        .nav-toggle {
+          background: #243352 !important;
+          color: #fff !important;
+          border-color: rgba(255, 255, 255, 0.3) !important;
+        }
       }
 
       body.menu-open {
@@ -2539,11 +2977,29 @@
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        background: #111827;
-        color: #fff;
-        border: 1px solid #ffffff2e;
+        background: #fff;
+        color: #111;
+        border: 1px solid #d9dde3;
         border-radius: 22px;
-        box-shadow: 0 24px 75px #000b;
+        box-shadow: 0 24px 75px #0003;
+      }
+
+      .ai-assistant-panel,
+      .ai-assistant-panel * {
+        color: #111;
+      }
+
+      .ai-assistant-head,
+      .ai-assistant-body,
+      .ai-assistant-footer {
+        background: #fff;
+      }
+
+      .ai-assistant-footer input,
+      .ai-assistant-footer textarea {
+        background: #fff;
+        color: #111;
+        border: 1px solid #b8bec8;
       }
 
       .ai-assistant-panel[hidden] {
@@ -2822,20 +3278,23 @@
 
       .home-hero {
         width: 100%;
-        min-height: 520px;
+        min-height: 0;
         height: auto;
-        max-height: 680px;
+        max-height: none;
         border-radius: 0;
-        background: #fff;
+        background: transparent;
       }
 
       .home-keffiyeh {
-        width: 100%;
+        width: auto;
+        max-width: min(430px, 60vw);
         height: auto;
         min-height: 0;
-        max-height: 680px;
+        max-height: none;
         object-fit: contain;
         object-position: center;
+        display: block;
+        margin: 0 auto;
       }
 
       .home-wordmark {
@@ -2845,23 +3304,42 @@
       }
 
       .home-intro {
-        width: min(1100px, 92%);
-        margin: 28px auto 0;
-        grid-template-columns: 1fr 1fr;
-        gap: 32px;
+        width: min(1240px, 96%);
+        margin: 32px auto 8px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        align-items: stretch;
+        gap: 24px;
       }
 
       .home-copy {
         background: #fff;
         border: 1px solid #d9dde3;
+        border-radius: 18px;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
         margin: 0;
+        max-width: 100%;
+        min-width: 0;
+        padding: 26px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        direction: rtl;
+        text-align: right;
+      }
+
+      .home-copy h2 {
+        margin: 0 0 10px;
+      }
+
+      .home-copy p {
+        margin: 0;
+        line-height: 1.85;
       }
 
       .home-copy-left {
         direction: rtl;
         text-align: right;
-        margin-top: 0;
       }
 
       .nav-btn,
@@ -2889,6 +3367,21 @@
         color: #fff !important;
       }
 
+      /* زر اسأل جو — أبيض دائماً بخط داكن وأيقونة ذهبية */
+      .mini-btn.ask-joe-btn,
+      .mini-btn.ask-joe-btn:hover {
+        background: #243352 !important;
+        color: #fff !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      }
+
+      .mini-btn.ask-joe-btn .icon-inline,
+      .mini-btn.ask-joe-btn svg {
+        color: #d4af37 !important;
+        fill: #d4af37 !important;
+        stroke: #d4af37 !important;
+      }
+
       .back-btn,
       .back-btn:hover,
       .back-btn:focus-visible {
@@ -2911,24 +3404,756 @@
           max-height: none;
         }
         .home-intro {
+          width: min(1240px, 97%);
           grid-template-columns: 1fr;
           gap: 16px;
         }
+        .home-copy {
+          padding: 20px;
+        }
+      }
+
+      /* ===== Dark Mode (يتغلب على القواعد أعلاه) ===== */
+      body.dark-mode {
+        background: var(--dark-bg) !important;
+        color: #fff !important;
+      }
+
+      body.dark-mode,
+      body.dark-mode * {
+        color: #fff !important;
+        border-color: rgba(255, 255, 255, 0.22) !important;
+      }
+
+      body.dark-mode .nav-links {
+        background: transparent !important;
+      }
+
+      @media (max-width: 850px) {
+        body.dark-mode .nav-links {
+          background: var(--dark-bg) !important;
+        }
+      }
+
+      body.dark-mode .nav-links .nav-btn {
+        background: #243352 !important;
+        color: #fff !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      }
+
+      body.dark-mode .nav-links .nav-btn:hover,
+      body.dark-mode .nav-links .nav-btn.active {
+        background: #ce1126 !important;
+        border-color: #ce1126 !important;
+        color: #fff !important;
+      }
+
+      body.dark-mode .navbar {
+        background: var(--dark-bg) !important;
+        border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      body.dark-mode .page-section,
+      body.dark-mode .home-page,
+      body.dark-mode .home-hero,
+      body.dark-mode .main-wrapper,
+      body.dark-mode .map-feature {
+        background: var(--dark-bg) !important;
+        color: #fff !important;
+        border-color: rgba(255, 255, 255, 0.08) !important;
+        box-shadow: none !important;
+      }
+
+      body.section-home .home-hero {
+        min-height: 0;
+      }
+
+      body.dark-mode .home-page {
+        background: transparent !important;
+      }
+
+      .home-keffiyeh {
+        display: none;
+      }
+
+      .hero-visual {
+        display: block;
+        width: min(100%, 960px);
+        height: auto;
+        margin: 0 auto;
+        overflow: visible;
+        --hero-sky-top: #e8eef3;
+        --hero-sky-bottom: #f8f0e2;
+        --hero-mountain-back: #bcc8cf;
+        --hero-mountain-front: #788d96;
+        --hero-dune-light: #dcc39d;
+        --hero-dune-dark: #a9825f;
+        --hero-ground: #d4c0a1;
+        --hero-rock-light: #b58a61;
+        --hero-rock-mid: #79583f;
+        --hero-rock-dark: #45424a;
+        --hero-stone-light: #dfbd8e;
+        --hero-stone-dark: #77563f;
+        --hero-opening: #394753;
+        --hero-star: #916b42;
+        --hero-glow: #edc27a;
+        --hero-vignette: #fff;
+        animation: heroReveal 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+
+      body.dark-mode .hero-visual {
+        --hero-sky-top: #111b32;
+        --hero-sky-bottom: #18233a;
+        --hero-mountain-back: #26334a;
+        --hero-mountain-front: #19243a;
+        --hero-dune-light: #ad8052;
+        --hero-dune-dark: #584638;
+        --hero-ground: #111b31;
+        --hero-rock-light: #866447;
+        --hero-rock-mid: #493b3a;
+        --hero-rock-dark: #20283a;
+        --hero-stone-light: #d5a56b;
+        --hero-stone-dark: #6b4b40;
+        --hero-opening: #131c31;
+        --hero-star: #f3d9ab;
+        --hero-glow: #ffd28a;
+        --hero-vignette: #0b132b;
+      }
+
+      .hero-landscape {
+        transform-origin: 50% 100%;
+        animation: heroDrift 22s ease-in-out infinite alternate;
+      }
+
+      .hero-star {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: heroTwinkle 5s ease-in-out infinite alternate;
+      }
+
+      .hero-star:nth-of-type(2n) {
+        animation-delay: -2.5s;
+      }
+
+      .hero-showcase {
+        position: relative;
+        z-index: 1;
+        width: 100vw;
+        max-width: none;
+        min-width: 0;
+        margin-inline: auto;
+        aspect-ratio: 21 / 9;
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+        overflow: hidden;
+        isolation: isolate;
+        border: none;
+        border-radius: 0;
+        background: #dbe3eb;
+        box-shadow: 0 24px 70px rgba(12, 19, 40, 0.2);
+        animation: heroReveal 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+
+      .hero-visual {
+        display: none !important;
+      }
+
+      .hero-showcase-stage,
+      .hero-showcase-shade {
+        position: absolute;
+        inset: 0;
+      }
+
+      .hero-showcase-stage {
+        overflow: hidden;
+        background: #243352;
+      }
+
+      .hero-showcase-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: scale(1.025);
+        transition:
+          opacity 850ms ease,
+          transform 6s ease;
+      }
+
+      .hero-showcase-image.is-active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .hero-showcase-shade {
+        background: linear-gradient(
+          0deg,
+          rgba(7, 13, 28, 0.94) 0%,
+          rgba(7, 13, 28, 0.82) 20%,
+          rgba(7, 13, 28, 0.56) 42%,
+          rgba(7, 13, 28, 0.16) 72%,
+          rgba(7, 13, 28, 0.12) 100%
+        );
+        pointer-events: none;
+      }
+
+      .hero-showcase-caption {
+        position: absolute;
+        inset-inline-end: clamp(20px, 4vw, 44px);
+        bottom: clamp(26px, 5vw, 48px);
+        inset-inline-start: clamp(20px, 9vw, 116px);
+        z-index: 1;
+        color: #fff !important;
+        text-align: start;
+        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+        pointer-events: none;
+      }
+
+      .hero-showcase-location {
+        margin: 0 0 7px;
+        color: #fff !important;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .hero-showcase-caption h1,
+      .hero-showcase-caption h2 {
+        margin: 0;
+        color: #fff !important;
+        font-size: clamp(1.45rem, 3.2vw, 2.5rem);
+        font-weight: 850;
+        line-height: 1.25;
+      }
+
+      body .page-section .hero-showcase-caption,
+      body .page-section .hero-showcase-caption h1,
+      body .page-section .hero-showcase-caption h2,
+      body .page-section .hero-showcase-caption p {
+        color: #fff !important;
+      }
+
+      .hero-showcase-description {
+        max-width: 560px;
+        margin: 9px 0 0;
+        color: rgba(255, 255, 255, 0.9) !important;
+        font-size: clamp(0.88rem, 1.5vw, 1rem);
+        line-height: 1.7;
+      }
+
+      body.dark-mode .hero-showcase {
+        border-color: rgba(255, 255, 255, 0.17);
+        background: var(--dark-card-bg, #1c2541);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+      }
+
+      .navbar {
+        --logo-surface: #fff;
+      }
+
+      body.dark-mode .navbar {
+        --logo-surface: var(--dark-bg, #0b132b);
+      }
+
+      body.section-home.dark-mode .main-wrapper,
+      body.section-home.dark-mode .home-hero {
+        background: transparent !important;
+      }
+
+      .home-copy {
+        position: relative;
+        isolation: isolate;
+      }
+
+      /* اطار مضيء حول البطاقة بدلاً من بقعة بالمنتصف */
+      .home-copy::before {
+        position: absolute;
+        inset: -2px;
+        z-index: -1;
+        border-radius: 20px;
+        content: "";
+        filter: blur(10px);
+        opacity: 0.75;
+        pointer-events: none;
+      }
+
+      .home-copy::after {
+        position: absolute;
+        inset: -1.5px;
+        z-index: -1;
+        border-radius: 19px;
+        content: "";
+        pointer-events: none;
+      }
+
+      .home-copy-right::before {
+        background: radial-gradient(
+          ellipse at center,
+          rgba(206, 17, 38, 0.55),
+          rgba(206, 17, 38, 0.22) 58%,
+          transparent 82%
+        );
+      }
+
+      .home-copy-left::before {
+        background: radial-gradient(
+          ellipse at center,
+          rgba(0, 122, 61, 0.55),
+          rgba(0, 122, 61, 0.22) 58%,
+          transparent 82%
+        );
+      }
+
+      .home-copy-right::after {
+        background: linear-gradient(135deg, rgba(206, 17, 38, 0.85), rgba(206, 17, 38, 0.35));
+      }
+
+      .home-copy-left::after {
+        background: linear-gradient(135deg, rgba(0, 122, 61, 0.85), rgba(0, 122, 61, 0.35));
+      }
+
+      .home-copy-left {
+        margin-top: 0 !important;
+      }
+
+      .scroll-reveal-card {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0);
+        transition:
+          opacity 600ms ease,
+          transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+        transition-delay: var(--scroll-reveal-delay, 0ms);
+        will-change: opacity, transform;
+      }
+
+      .scroll-reveal-card.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        will-change: auto;
+      }
+
+      @media (max-width: 650px) {
+        .hero-showcase {
+          width: 100vw;
+          margin-left: calc(50% - 50vw);
+          margin-right: calc(50% - 50vw);
+          border-radius: 0;
+          aspect-ratio: 4 / 3;
+        }
+
+        .hero-showcase-caption {
+          inset-inline-end: 18px;
+          bottom: 44px;
+          inset-inline-start: 18px;
+        }
+
+        .hero-showcase-location {
+          margin-bottom: 5px;
+          font-size: 0.8rem;
+        }
+
+        .hero-showcase-caption h1,
+        .hero-showcase-caption h2 {
+          font-size: clamp(1.3rem, 6vw, 1.8rem);
+        }
+
+        .hero-showcase-description {
+          margin-top: 6px;
+          font-size: 0.85rem;
+          line-height: 1.5;
+        }
+
+        .home-copy-left {
+          grid-column: auto;
+          grid-row: auto;
+          margin-top: 18px !important;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero-showcase,
+        .hero-showcase-image,
+        .scroll-reveal-card {
+          animation: none !important;
+          transition: none !important;
+        }
+
+        .hero-showcase-image,
+        .scroll-reveal-card {
+          transform: none;
+        }
+
+        .scroll-reveal-card {
+          opacity: 1;
+          will-change: auto;
+        }
+      }
+
+      .home-wordmark {
+        display: none;
+      }
+
+      body.dark-mode .map-card,
+      body.dark-mode .institution-card,
+      body.dark-mode .card,
+      body.dark-mode .item-card,
+      body.dark-mode .fav-card,
+      body.dark-mode .achievement-card,
+      body.dark-mode .story-panel,
+      body.dark-mode .route-planner,
+      body.dark-mode .ai-assistant-panel,
+      body.dark-mode .search-result,
+      body.dark-mode .dialog-box,
+      body.dark-mode .home-copy {
+        background: var(--dark-card-bg) !important;
+        color: #fff !important;
+        border-color: rgba(255, 255, 255, 0.18) !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+      }
+
+      body.dark-mode .route-field label {
+        color: #fff !important;
+      }
+
+      body.dark-mode .nav-btn,
+      body.dark-mode .tab-btn,
+      body.dark-mode .feature-btn,
+      body.dark-mode .mini-btn,
+      body.dark-mode .gov-video-btn,
+      body.dark-mode .ai-assistant-fab {
+        color: #fff !important;
+        background: #243352 !important;
+        color: #fff !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      }
+
+      body.dark-mode .nav-btn:hover,
+      body.dark-mode .nav-btn.active,
+      body.dark-mode .tab-btn:hover,
+      body.dark-mode .tab-btn.active,
+      body.dark-mode .feature-btn:hover,
+      body.dark-mode .feature-btn.active {
+        color: #fff !important;
+        background: #ce1126 !important;
+        border-color: #ce1126 !important;
+      }
+
+      body.dark-mode .search-input,
+      body.dark-mode .lang-select,
+      body.dark-mode .route-field input,
+      body.dark-mode .route-field select,
+      body.dark-mode .ai-assistant-panel input,
+      body.dark-mode .ai-assistant-panel textarea {
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: #fff !important;
+        border-color: rgba(255, 255, 255, 0.22) !important;
+      }
+
+      body.dark-mode .theme-toggle,
+      body.dark-mode .search-toggle {
+        background: rgba(255, 255, 255, 0.12) !important;
+        color: #fff !important;
+        border-color: rgba(255, 255, 255, 0.22) !important;
+      }
+
+      body.dark-mode .back-btn,
+      body.dark-mode .back-btn:hover {
+        background: #243352 !important;
+        color: #fff !important;
+        border: 2px solid rgba(255, 255, 255, 0.4) !important;
+      }
+
+      body.dark-mode .home-wordmark {
+        color: #fff !important;
+      }
+
+      body.dark-mode .brand-wordmark-ar,
+      body.dark-mode .brand-wordmark-en {
+        color: #fff !important;
+      }
+
+      .brand-wordmark-ar {
+        position: relative;
+        display: inline-block;
+        color: transparent !important;
+        background: linear-gradient(
+          90deg,
+          #007a3d 0 50%,
+          #ce1126 50% 100%
+        );
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: none;
+      }
+
+      .brand-wordmark-ar::after {
+        position: absolute;
+        top: -0.02em;
+        left: 28.5%;
+        z-index: 2;
+        width: 0.4em;
+        aspect-ratio: 1;
+        background: linear-gradient(135deg, #ce1126 0 50%, #007a3d 50% 100%);
+        clip-path: polygon(
+          50% 0%,
+          59.5% 30.2%,
+          89.1% 18.8%,
+          71.4% 45.1%,
+          98.7% 61.1%,
+          67.2% 63.7%,
+          71.7% 95%,
+          50% 72%,
+          28.3% 95%,
+          32.8% 63.7%,
+          1.3% 61.1%,
+          28.6% 45.1%,
+          10.9% 18.8%,
+          40.5% 30.2%
+        );
+        content: "";
+        filter: drop-shadow(0 0 2px rgba(0, 122, 61, 0.75));
+        pointer-events: none;
+      }
+
+      .brand-wordmark-ar::before {
+        position: absolute;
+        top: 0.1em;
+        left: 28.5%;
+        z-index: 1;
+        width: 0.17em;
+        height: 0.14em;
+        border-radius: 50%;
+        background: var(--logo-surface, #fff);
+        content: "";
+        pointer-events: none;
+      }
+
+      .brand-logo,
+      .brand-logo > div {
+        overflow: visible;
+      }
+
+      body.dark-mode footer {
+        background: #005c2d !important;
+        color: #fff !important;
+      }
+
+      body.dark-mode .mini-btn.ask-joe-btn,
+      body.dark-mode .mini-btn.ask-joe-btn:hover {
+        background: #243352 !important;
+        color: #fff !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      }
+
+      body.dark-mode .mini-btn.ask-joe-btn .icon-inline,
+      body.dark-mode .mini-btn.ask-joe-btn svg {
+        color: #d4af37 !important;
+        fill: #d4af37 !important;
+        stroke: #d4af37 !important;
+      }
+
+      body.dark-mode img {
+        filter: brightness(0.9);
+      }
+
+      /* توافق شامل: الهواتف والأجهزة اللوحية (مع السماح بالعرض الكامل للسلايدر) */
+      body {
+        overflow-x: clip;
+      }
+
+      img,
+      svg,
+      video,
+      iframe {
+        max-width: 100%;
+      }
+
+      /* الهواتف الصغيرة */
+      @media (max-width: 480px) {
+        .navbar {
+          padding: 6px 3%;
+          gap: 8px;
+        }
+
+        .section-title {
+          font-size: 1.25rem;
+          line-height: 1.5;
+        }
+
+        .page-section {
+          padding: 12px;
+          width: 100%;
+        }
+
+        .home-intro {
+          width: 94%;
+          gap: 14px;
+        }
+
+        .home-copy {
+          padding: 16px;
+        }
+
+        .home-copy h2 {
+          font-size: 1.15rem;
+        }
+
+        .item-card,
+        .institution-card,
+        .fav-card,
+        .search-result {
+          width: 100%;
+          max-width: 100%;
+        }
+
+        .feature-toolbar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .feature-actions {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .dialog-box {
+          width: 94vw !important;
+          max-width: 94vw !important;
+          max-height: 82vh;
+          overflow-y: auto;
+        }
+
+        footer {
+          font-size: 0.85rem;
+        }
+      }
+
+      /* الهواتف الكبيرة والأجهزة اللوحية عمودي */
+      @media (max-width: 850px) and (orientation: portrait) {
+        .home-intro {
+          grid-template-columns: 1fr;
+        }
+
+        .route-planner-grid,
+        .story-map {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* الوضع الأفقي على الجوال */
+      @media (max-height: 500px) and (orientation: landscape) {
+        .navbar {
+          padding: 4px 3%;
+        }
+
+        .home-hero {
+          min-height: 260px;
+          max-height: 380px;
+        }
+
+        .logo-icon {
+          width: 34px;
+          height: 34px;
+        }
+      }
+
+      /* iPad والأجهزة اللوحية */
+      @media (min-width: 481px) and (max-width: 1024px) {
+        .main-wrapper {
+          width: 96%;
+          padding: 0 10px;
+        }
+
+        .home-intro {
+          gap: 24px;
+        }
+      }
+
+      /* شاشات كبيرة جداً */
+      @media (min-width: 1800px) {
+        .main-wrapper {
+          max-width: 1450px;
+        }
+      }
+
+      /* Safari iOS: منع تكبير الحقول تلقائياً */
+      @supports (-webkit-touch-callout: none) {
+        input,
+        select,
+        textarea {
+          font-size: 16px;
+        }
+      }
+
+      /* نجوم وزخارف الصفحة الرئيسية بطبقة خفيفة فوق المحتوى. */
+      .home-page {
+        background: transparent;
       }
 
       .ambient-stars {
         position: fixed;
-        inset: 0;
-        z-index: 5000;
+        top: 88px;
+        right: 0;
+        bottom: auto;
+        left: auto;
+        width: 76px;
+        height: min(300px, 42vh);
+        z-index: 1101;
         pointer-events: none;
         overflow: hidden;
+        opacity: 0.78;
+        visibility: visible;
+      }
+
+      .ambient-star {
+        pointer-events: none !important;
+      }
+
+      .cinematic-glow {
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 1100;
+        width: clamp(280px, 38vw, 620px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(206, 17, 38, 0.72) 0%,
+          rgba(206, 17, 38, 0.42) 24%,
+          rgba(206, 17, 38, 0.16) 48%,
+          transparent 74%
+        );
+        filter: blur(14px);
+        opacity: 0.74;
+        pointer-events: none;
+        transform: translate(34%, -34%);
+        animation: cinematicGlow 8s ease-in-out infinite alternate;
+      }
+
+      body.dark-mode .cinematic-glow {
+        opacity: 0.78;
+      }
+
+      body.menu-open .ambient-stars {
+        opacity: 0;
+      }
+
+      body.menu-open .cinematic-glow {
+        opacity: 0.74;
       }
 
       .ambient-star {
         position: absolute;
         width: var(--star-size);
         height: var(--star-size);
-        opacity: 0.16;
+        opacity: var(--star-opacity, 0.48);
         animation: ambientDrift var(--duration) ease-in-out infinite alternate;
       }
 
@@ -2939,8 +4164,52 @@
       }
 
       @keyframes ambientDrift {
-        0% { transform: translate3d(0, 8px, 0) rotate(-8deg); }
-        100% { transform: translate3d(18px, -24px, 0) rotate(18deg); }
+        0% {
+          transform: translate3d(0, 5px, 0) rotate(-8deg);
+        }
+        100% {
+          transform: translate3d(10px, -14px, 0) rotate(18deg);
+        }
+      }
+
+      @keyframes cinematicGlow {
+        0% {
+          opacity: 0.68;
+          filter: blur(14px);
+        }
+        100% {
+          opacity: 0.82;
+          filter: blur(19px);
+        }
+      }
+
+      @keyframes heroReveal {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes heroDrift {
+        from {
+          transform: translateY(0) scale(1);
+        }
+        to {
+          transform: translateY(-5px) scale(1.008);
+        }
+      }
+
+      @keyframes heroTwinkle {
+        from {
+          opacity: 0.42;
+        }
+        to {
+          opacity: 0.9;
+        }
       }
 
       .navbar,
@@ -2950,13 +4219,34 @@
         z-index: 100;
       }
 
+      .navbar {
+        z-index: 1200; /* فوق النجوم والوهج حتى لا تسرق نقرات الأزرار */
+      }
+
+      /* النوافذ المنبثقة فوق النجوم */
+      .dialog-overlay,
+      .search-panel {
+        z-index: 1300;
+      }
+
       .cursor-star {
         position: fixed;
-        z-index: 10001;
+        z-index: 1200;
         pointer-events: none;
         transform: translate(-50%, -50%);
-        opacity: 0.9;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease;
         will-change: transform, left, top;
+      }
+
+      body.pointer-active .cursor-star {
+        opacity: 0.9;
+        visibility: visible;
+      }
+
+      body.menu-open .cursor-star {
+        opacity: 0;
       }
 
       .cursor-star svg {
@@ -2976,11 +4266,22 @@
         height: 18px;
         opacity: 0.75;
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ambient-star,
+        .cinematic-glow,
+        .hero-visual,
+        .hero-landscape,
+        .hero-star {
+          animation: none;
+        }
+      }
     </style>
   </head>
 
-  <body>
+  <body class="section-home">
     <div class="ambient-stars" aria-hidden="true"></div>
+    <div class="cinematic-glow" aria-hidden="true"></div>
     <nav class="navbar" aria-label="التنقل الرئيسي">
       <button
         class="nav-toggle"
@@ -2999,9 +4300,9 @@
         onclick="goHome()"
         aria-label="من هون أنا — الرئيسية"
       >
-        <div class="brand-wordmark" aria-hidden="true">
-          <span class="brand-wordmark-ar">من هون أنا</span>
-          <span class="brand-wordmark-en">FROM HERE I AM</span>
+        <div class="brand-wordmark" aria-hidden="true" translate="no">
+          <span class="brand-wordmark-ar" translate="no">من هون أنا</span>
+          <span class="brand-wordmark-en" translate="no">FROM HERE I AM</span>
         </div>
       </a>
 
@@ -3073,18 +4374,36 @@
       </div>
 
       <div class="nav-controls">
-        <select
-          class="lang-select"
-          id="languageSelect"
-          onchange="changeLanguage(this.value)"
-          aria-label="اختر لغة الموقع"
+        <div class="lang-dropdown" id="langDropdown">
+          <button
+            type="button"
+            class="lang-btn"
+            id="langBtn"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="اختر لغة الموقع"
+            title="اللغة"
+          >
+            <i data-lucide="globe" class="icon-inline"></i>
+          </button>
+          <div class="lang-menu" id="langMenu" role="menu">
+            <button type="button" role="menuitem" data-lang="ar" onclick="selectLanguage('ar')">العربية (AR)</button>
+            <button type="button" role="menuitem" data-lang="en" onclick="selectLanguage('en')">English (EN)</button>
+            <button type="button" role="menuitem" data-lang="fr" onclick="selectLanguage('fr')">Français (FR)</button>
+            <button type="button" role="menuitem" data-lang="es" onclick="selectLanguage('es')">Español (ES)</button>
+            <button type="button" role="menuitem" data-lang="ru" onclick="selectLanguage('ru')">Русский (RU)</button>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="تبديل الوضع الداكن"
+          title="الوضع الداكن"
+          onclick="toggleTheme()"
         >
-          <option value="ar">العربية (AR)</option>
-          <option value="en">English (EN)</option>
-          <option value="fr">Français (FR)</option>
-          <option value="es">Español (ES)</option>
-          <option value="ru">Русский (RU)</option>
-        </select>
+          <i data-lucide="moon" class="icon-inline" id="themeIcon"></i>
+        </button>
         <div class="search-box">
           <button
             type="button"
@@ -3128,24 +4447,230 @@
 
       <section id="sec-home" class="page-section active-section home-page">
         <div class="home-hero">
-          <div class="home-wordmark">
-            <span>من هون أنا</span>
-            <small>FROM HERE I AM</small>
+          <div
+            class="hero-showcase"
+            id="homeShowcase"
+            role="region"
+            aria-label="معالم سياحية من الأردن"
+            aria-roledescription="معرض صور"
+          >
+            <div class="hero-showcase-stage">
+              <img
+                class="hero-showcase-image is-active"
+                id="heroSlideImageA"
+                src="صور المعالم والاكلات/معان/البتراء (المدينة الوردية).jpg"
+                alt="الخزنة في مدينة البتراء الوردية"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <img
+                class="hero-showcase-image"
+                id="heroSlideImageB"
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                decoding="async"
+              />
+              <div class="hero-showcase-shade" aria-hidden="true"></div>
+              <div
+                class="hero-showcase-caption"
+                id="heroSlideCaption"
+                aria-live="off"
+                aria-atomic="true"
+              >
+                <p class="hero-showcase-location" id="heroSlideLocation">معان</p>
+                <h2 id="heroSlideTitle">البتراء.. المدينة الوردية</h2>
+                <p class="hero-showcase-description" id="heroSlideDescription">
+                  مدينة منحوتة في الصخر تحكي حكاية الأنباط.
+                </p>
+              </div>
+            </div>
           </div>
-          <img
-            class="home-keffiyeh"
-            src="./الشماخ الاردني.jpg"
-            alt="الشماغ الأردني"
-          />
+          <svg
+            class="hero-visual"
+            viewBox="0 0 960 500"
+            role="img"
+            aria-labelledby="hero-scene-title hero-scene-description"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="hero-scene-title">مشهد ليلي من روح الأردن</title>
+            <desc id="hero-scene-description">
+              قوس صخري يطل على وادٍ وجبال أردنية تحت سماء ليلية مرصعة بالنجوم،
+              بإضاءة ذهبية هادئة.
+            </desc>
+            <defs>
+              <linearGradient id="hero-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--hero-sky-top)" />
+                <stop offset="1" stop-color="var(--hero-sky-bottom)" />
+              </linearGradient>
+              <radialGradient id="hero-vignette" cx="50%" cy="48%" r="66%">
+                <stop offset="0" stop-color="var(--hero-vignette)" stop-opacity="0" />
+                <stop offset=".72" stop-color="var(--hero-vignette)" stop-opacity=".08" />
+                <stop offset="1" stop-color="var(--hero-vignette)" stop-opacity=".58" />
+              </radialGradient>
+              <linearGradient id="hero-rock" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="var(--hero-rock-light)" />
+                <stop offset=".48" stop-color="var(--hero-rock-mid)" />
+                <stop offset="1" stop-color="var(--hero-rock-dark)" />
+              </linearGradient>
+              <linearGradient id="hero-rock-light" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--hero-stone-light)" />
+                <stop offset="1" stop-color="var(--hero-stone-dark)" />
+              </linearGradient>
+              <linearGradient id="hero-dune" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--hero-dune-light)" stop-opacity=".82" />
+                <stop offset="1" stop-color="var(--hero-dune-dark)" stop-opacity=".18" />
+              </linearGradient>
+              <linearGradient id="hero-ground" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--hero-ground)" stop-opacity=".88" />
+                <stop offset="1" stop-color="var(--hero-vignette)" stop-opacity=".56" />
+              </linearGradient>
+              <linearGradient id="hero-mountain" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--hero-mountain-back)" />
+                <stop offset="1" stop-color="var(--hero-mountain-front)" />
+              </linearGradient>
+              <radialGradient id="hero-lantern">
+                <stop offset="0" stop-color="var(--hero-glow)" stop-opacity=".7" />
+                <stop offset="1" stop-color="var(--hero-glow)" stop-opacity="0" />
+              </radialGradient>
+              <filter id="hero-soft-glow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="12" />
+              </filter>
+              <linearGradient id="hero-edge-fade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="var(--hero-vignette)" stop-opacity=".52" />
+                <stop offset=".2" stop-color="var(--hero-vignette)" stop-opacity="0" />
+                <stop offset=".8" stop-color="var(--hero-vignette)" stop-opacity="0" />
+                <stop offset="1" stop-color="var(--hero-vignette)" stop-opacity=".52" />
+              </linearGradient>
+              <pattern id="hero-stone-grain" width="34" height="28" patternUnits="userSpaceOnUse">
+                <path d="M4 7h8m11 9h6M11 24h5" stroke="var(--hero-stone-light)" stroke-opacity=".12" stroke-width="1" />
+                <circle cx="25" cy="5" r="1" fill="var(--hero-stone-light)" fill-opacity=".14" />
+              </pattern>
+            </defs>
+            <g class="hero-landscape">
+              <path d="M0 0h960v500H0z" fill="url(#hero-sky)" />
+              <circle cx="650" cy="164" r="84" fill="url(#hero-lantern)" opacity=".78" />
+              <circle cx="650" cy="164" r="27" fill="var(--hero-glow)" opacity=".14" />
+              <g fill="var(--hero-star)">
+                <circle class="hero-star" cx="84" cy="102" r="1.8" opacity=".7" />
+                <circle class="hero-star" cx="178" cy="91" r="1.7" opacity=".7" />
+                <circle class="hero-star" cx="282" cy="144" r="1.2" opacity=".6" />
+                <circle class="hero-star" cx="391" cy="72" r="1.5" opacity=".76" />
+                <circle class="hero-star" cx="493" cy="116" r="1" opacity=".5" />
+                <circle class="hero-star" cx="574" cy="103" r="1.6" opacity=".58" />
+                <circle class="hero-star" cx="696" cy="74" r="1.2" opacity=".7" />
+                <circle class="hero-star" cx="790" cy="142" r="1.8" opacity=".65" />
+                <circle class="hero-star" cx="872" cy="88" r="1.2" opacity=".6" />
+                <circle class="hero-star" cx="730" cy="203" r="1" opacity=".5" />
+                <circle class="hero-star" cx="225" cy="211" r="1" opacity=".48" />
+                <path d="M475 54v8m-4-4h8" stroke="var(--hero-star)" stroke-width="1" opacity=".45" />
+              </g>
+              <path
+                d="M0 352 88 286l48 32 104-99 67 54 81-102 77 63 90-119 66 70 58-39 94 103 68-45 86 81 92-48v213H0Z"
+                fill="url(#hero-mountain)"
+                opacity=".82"
+              />
+              <path
+                d="M0 407q126-94 255-31 91 43 176-7 103-60 203-2 134 77 326-31v164H0Z"
+                fill="url(#hero-dune)"
+              />
+              <path
+                d="M0 435q128-41 246-15 118 27 230-13 129-46 251 13 112 54 233 15v65H0Z"
+                fill="url(#hero-ground)"
+              />
+              <path d="M0 447q156-30 280 5 143 41 282-11 172-65 398 20" fill="none" stroke="var(--hero-stone-light)" stroke-opacity=".18" stroke-width="2" />
+              <path d="M73 465q125-30 207-5m410 2q92-22 184 8" fill="none" stroke="var(--hero-stone-light)" stroke-opacity=".2" stroke-width="1.5" />
+              <ellipse cx="372" cy="405" rx="82" ry="70" fill="url(#hero-lantern)" filter="url(#hero-soft-glow)" />
+              <path
+                d="M142 452V277l35-42 19-73 55-70 50-35 58-13 58 18 47 48 31 80 43 57v205H142Z
+                   M262 452V292q0-105 112-105t112 105v160H262Z"
+                fill="url(#hero-rock)"
+                fill-rule="evenodd"
+              />
+              <path
+                d="m142 277 35-42 19-73 55-70 50-35 58-13 58 18 47 48 31 80 43 57"
+                fill="none"
+                stroke="url(#hero-rock-light)"
+                stroke-opacity=".72"
+                stroke-width="4"
+              />
+              <path
+                d="M262 292q9-105 112-105t112 105"
+                fill="none"
+                stroke="var(--hero-stone-light)"
+                stroke-opacity=".82"
+                stroke-width="6"
+              />
+              <path
+                d="M262 452V292q9-105 112-105t112 105v160h-22V293q-7-84-90-84t-90 84v159Z"
+                fill="var(--hero-stone-light)"
+                opacity=".2"
+              />
+              <path
+                d="M290 452V298q0-84 84-84t84 84v154h-17V299q0-67-67-67t-67 67v153Z"
+                fill="var(--hero-opening)"
+                stroke="var(--hero-stone-light)"
+                stroke-opacity=".56"
+                stroke-width="2"
+              />
+              <path
+                d="M304 278q70-16 140 0M300 289q74-14 148 0M312 264l11-18 12 16m20-20 13-19 13 19m19 4 12-16 11 18"
+                fill="none"
+                stroke="var(--hero-stone-light)"
+                stroke-opacity=".76"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path d="M171 388q28-14 56-3m-55 13q20-8 43-3m401-5q25-14 48-4m-41 15q18-8 34-4" fill="none" stroke="var(--hero-rock-dark)" stroke-opacity=".42" stroke-width="2" stroke-linecap="round" />
+              <path d="M142 277V452h392V277" fill="url(#hero-stone-grain)" opacity=".6" />
+              <path d="M372 452v-74m-15 74v-44m30 44v-44" stroke="var(--hero-stone-light)" stroke-opacity=".3" stroke-width="2" />
+              <ellipse
+                cx="372"
+                cy="410"
+                rx="58"
+                ry="48"
+                fill="url(#hero-lantern)"
+                opacity=".48"
+              />
+              <path
+                d="M0 0h960v500H0z"
+                fill="url(#hero-vignette)"
+                pointer-events="none"
+              />
+              <path
+                d="M0 0h960v500H0z"
+                fill="url(#hero-edge-fade)"
+                pointer-events="none"
+              />
+            </g>
+          </svg>
         </div>
         <div class="home-intro">
           <article class="home-copy home-copy-right">
-            <h2>عن الأردن</h2>
-            <p>الأردن بلد التاريخ والحضارات والطبيعة المتنوعة، حيث تجتمع الأصالة والكرم والعمق الثقافي.</p>
+            <h2>الأردن.. أرض التاريخ والجمال</h2>
+            <p>
+              الأردن ليس مجرد وطن، بل حكاية أرضٍ تنبض بالتاريخ والجمال، وتختصر
+              بين جبالها وسهولها وصحاريها قصص حضاراتٍ عريقة. من سحر البتراء
+              الوردية إلى هدوء البحر الميت، ومن خضرة عجلون إلى دفء وادي رم،
+              تتنوع فيه الطبيعة وتلتقي فيه الأصالة بالحداثة. هو وطن الكرم
+              والضيافة، وموطن الحضارات والإنجازات، أرضٌ تحمل في كل زاوية منها
+              حكاية تستحق أن تُروى، وفي كل معلمٍ منها جمالًا يستحق أن يُكتشف.
+              الأردن وطنٌ لا يُشبه سواه، وفخرٌ يسكن القلب.
+            </p>
           </article>
           <article class="home-copy home-copy-left">
-            <h2>عن موقع من هون أنا</h2>
-            <p>منصة أردنية تساعد الزائر على اكتشاف المحافظات والمعالم والمأكولات والطرق والمبادرات بطريقة سهلة ومنظمة.</p>
+            <h2>من هون أنا.. حكاية وطن تستحق أن تُروى</h2>
+            <p>
+              «من هون أنا» منصة سياحية وثقافية تهدف إلى إبراز جمال الأردن
+              والتعريف بتاريخه وتراثه وإنجازاته. تأخذك المنصة في رحلة بين
+              محافظات المملكة الاثنتي عشرة، لتكتشف معالمها السياحية، وطبيعتها
+              الخلابة، ومواقعها الأثرية، ومبادراتها الوطنية، وما تزخر به من قصص
+              وشخصيات وإنجازات. صُممت هذه المنصة لتكون نافذتك إلى الأردن، تجمع
+              المعرفة والاستكشاف في تجربة تفاعلية واحدة، وتقرّبك من تفاصيل هذا
+              الوطن بطريقة ممتعة ومميزة. لأن لكل محافظة حكاية، ولكل مكان هوية،
+              ولكل إنجاز بصمة.
+            </p>
           </article>
         </div>
       </section>
@@ -3381,23 +4906,83 @@
             وادي رم وشواطئ البحر الأحمر في العقبة.
           </p>
         </div>
-        <div class="info-box">
-          <h3>معلومات عامة</h3>
-          <p>
-            <strong>العاصمة:</strong> عمّان |
-            <strong>اللغة الرسمية:</strong> العربية |
-            <strong>العملة:</strong> الدينار الأردني (JOD) |
-            <strong>الرمز الدولي:</strong> +962
-          </p>
-          <br />
-          <button
-            class="mini-btn ask-joe-btn"
-            type="button"
-            data-wiki="https://ar.wikipedia.org/wiki/الأردن"
-            onclick="askJoeFromCard(this)"
-          >
-            <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
-          </button>
+        <h2 class="section-title" style="margin-top: 40px">
+          الرموز الوطنية للطبيعة الأردنية
+        </h2>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="السوسنة السوداء.jpeg"
+            alt="السوسنة السوداء — الزهرة الوطنية للأردن"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>السوسنة السوداء — الزهرة الوطنية</h3>
+            <p>
+              زهرة نادرة تنمو في المرتفعات الصخرية، تُزهر بألوان داكنة ساحرة في
+              الربيع، وتُعد من أندر الزهور في المنطقة ورمزاً للجمال الطبيعي
+              الأردني.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="./العصفور الوردي السينائي.jpeg"
+            alt="العصفور الوردي السينائي — الطائر الوطني للأردن"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="achievement-content">
+            <h3>العصفور الوردي السينائي — الطائر الوطني</h3>
+            <p>
+              طائر جبلي يعيش في المناطق الصخرية والجافة في الأردن، ويتميّز
+              الذكر بريشه الوردي الجميل. يُعد من الرموز الوطنية التي تعكس
+              غنى الحياة البرية الأردنية.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="المها العربي.jpeg"
+            alt="المها العربي — رمز الحياة الفطرية في الأردن"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>المها العربي — رمز الحياة الفطرية</h3>
+            <p>
+              حيوان صحراوي نادر يتكيف مع البيئات الجافة، تعود جهود إعادة تأهيله
+              في محميات طبيعية مثل محمية الشومري ليكون رمزاً للحياة الفطرية
+              الأردنية.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="شجرة الملول.jpeg"
+            alt="شجرة الملول — الشجرة الوطنية للأردن"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>شجرة الملول — الشجرة الوطنية</h3>
+            <p>
+              شجرة حرجية دائمة الخضرة تنمو في المناطق الجبلية والصخرية، تتميز
+              بتحملها العالي للجفاف وتلعب دوراً بيئياً مهماً في استقرار التربة
+              والحفاظ على التنوع الحيوي.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -3408,9 +4993,9 @@
         <div class="info-box achievement-card">
           <img
             class="achievement-photo"
-            src="الملك عبدالله.webp"
+            src="assets/people/king-abdullah2.webp"
             alt="جلالة الملك عبد الله الثاني ابن الحسين"
-            loading="lazy"
+            loading="eager"
             decoding="async"
             onerror="this.style.opacity = '0.35'"
           />
@@ -3436,9 +5021,9 @@
         <div class="info-box achievement-card">
           <img
             class="achievement-photo"
-            src="ولي العهد.jpg"
+            src="assets/people/crown-prince.jpg"
             alt="سمو الأمير الحسين بن عبد الله الثاني ولي العهد"
-            loading="lazy"
+            loading="eager"
             decoding="async"
             onerror="this.style.opacity = '0.35'"
           />
@@ -3464,9 +5049,9 @@
         <div class="info-box achievement-card">
           <img
             class="achievement-photo"
-            src="الملكة رانيا.jpeg"
+            src="assets/people/queen-rania.jpg"
             alt="جلالة الملكة رانيا العبد الله"
-            loading="lazy"
+            loading="eager"
             decoding="async"
             onerror="this.style.opacity = '0.35'"
           />
@@ -3489,22 +5074,334 @@
           </div>
         </div>
 
-        <div class="info-box">
-          <h3>إنجازات الشعب والأطباء والطلاب الأردنيين</h3>
-          <p>
-            تتفوق الكوادر الأردنية في مجالات الطب والخدمات الصحية على مستوى
-            الشرق الأوسط، وقد حصد الطلاب الأردنيون مراكز أولى عالمياً في مسابقات
-            التكنولوجيا والبرمجة والريادة، ويتميز الأطباء الأردنيون في الخارج
-            بمكانة مهنية رفيعة.
-          </p>
-          <button
-            class="mini-btn ask-joe-btn"
-            type="button"
-            onclick="askJoeFromInstitution(this)"
-          >
-            <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
-          </button>
-          <p style="display: none"></p>
+        <h2 class="section-title" style="margin-top: 40px">
+          شخصيات أردنية ناجحة
+        </h2>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="assets/people/samih-drouza.jpg"
+            alt="سميح دروزة"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>سميح دروزة — رائد الإذاعة والتلفزيون الأردني</h3>
+            <p>
+              رائد أعمال أردني ووزير سابق للطاقة والثروة المعدنية، ومؤسس شركة
+              «أدوية الحكمة»، وعضو سابق في مجلس الأعيان ومجلس الاقتصاد
+              الاستشاري، كما أسس جمعية المصدرين الأردنيين.
+            </p>
+            <br />
+            <button
+              class="mini-btn ask-joe-btn"
+              type="button"
+              onclick="askJoeFromCard(this)"
+            >
+              <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
+            </button>
+          </div>
+        </div>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="assets/people/mari-batayneh.jpg"
+            alt="ماري نزال بطاينة"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>ماري نزال بطاينة — نجمة العمل الاجتماعي والنسوي</h3>
+            <p>
+              رائدة أعمال اجتماعية ومستثمرة ومحامية أردنية، عملت في مجالات ريادة
+              الأعمال والضيافة والصحة والمبادرات المجتمعية والحقوقية، وشغلت
+              عضوية مجالس إدارات ومؤسسات مثل الهيئة الملكية الأردنية للأفلام
+              ومبادرة إنجاز ومؤسسة الحسين للسرطان.
+            </p>
+            <br />
+            <button
+              class="mini-btn ask-joe-btn"
+              type="button"
+              onclick="askJoeFromCard(this)"
+            >
+              <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
+            </button>
+          </div>
+        </div>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="assets/people/sara-abuali.jpg"
+            alt="سارة أبو علي"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>سارة أبو علي — إعلامية وصوت وطن</h3>
+            <p>
+              ريادية اجتماعية ومبتكرة أردنية تعمل في تمكين الأشخاص ذوي الإعاقة،
+              أسست مبادرة «لغتنا غير» وشركة «رسن» غير الربحية، وشاركت في تطوير
+              تطبيقات مساعدة للمكفوفين، إضافة إلى كونها أول لاعبة رماية بالقوس
+              والسهم كفيفة في الأردن ومتحدثة في TEDx.
+            </p>
+            <br />
+            <button
+              class="mini-btn ask-joe-btn"
+              type="button"
+              onclick="askJoeFromCard(this)"
+            >
+              <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
+            </button>
+          </div>
+        </div>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="assets/people/hala-zreigat.jpg"
+            alt="البروفيسورة هالة زريقات"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>البروفيسورة هالة زريقات — عالمة أردنية عالمية</h3>
+            <p>
+              عالمة وباحثة أردنية متخصصة في الهندسة الطبية الحيوية، عملت أستاذة
+              وباحثة في جامعة سيدني في أستراليا وشاركت في أبحاث وتطبيقات طبية
+              حيوية متقدمة.
+            </p>
+            <br />
+            <button
+              class="mini-btn ask-joe-btn"
+              type="button"
+              onclick="askJoeFromCard(this)"
+            >
+              <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
+            </button>
+          </div>
+        </div>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="assets/people/dawood-hanania.jpg"
+            alt="الدكتور داوود حنانيا"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>الدكتور داوود حنانيا — رائد البحث العلمي</h3>
+            <p>
+              جراح قلب وشرايين أردني وفريق متقاعد من الخدمات الطبية الملكية وعضو
+              سابق في مجلس الأعيان، يُعد من رواد جراحة القلب وزراعة الأعضاء في
+              الأردن والمنطقة حيث أجرى أول عملية قلب مفتوح في الأردن وأول عملية
+              زراعة كلى في الأردن والعالم العربي.
+            </p>
+            <br />
+            <button
+              class="mini-btn ask-joe-btn"
+              type="button"
+              onclick="askJoeFromCard(this)"
+            >
+              <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
+            </button>
+          </div>
+        </div>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="assets/people/ahlam-kilani.jpg"
+            alt="الدكتورة أحلام زيد الكيلاني"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>الدكتورة أحلام زيد الكيلاني — خبيرة التعليم والإعلام</h3>
+            <p>
+              أستاذة مشاركة في نظم إيصال الدواء وتكنولوجيا الصيدلة وعميدة كلية
+              الصيدلة في جامعة الزرقاء في الأردن، ولها أبحاث علمية في مجال
+              الصيدلة وتوصيل الأدوية.
+            </p>
+            <br />
+            <button
+              class="mini-btn ask-joe-btn"
+              type="button"
+              onclick="askJoeFromCard(this)"
+            >
+              <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
+            </button>
+          </div>
+        </div>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="assets/people/rana-dujani.jpg"
+            alt="الدكتورة رنا الدجاني"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>الدكتورة رنا الدجاني — كفاءة طبية أردنية</h3>
+            <p>
+              عالمة أحياء جزيئية وباحثة أردنية في الجامعة الهاشمية، تتركز
+              أبحاثها على إشارات الخلية وعلم الوراثة والصحة والبيئة، وهي مؤسسة
+              مبادرة «نحن نحب القراءة».
+            </p>
+            <br />
+            <button
+              class="mini-btn ask-joe-btn"
+              type="button"
+              onclick="askJoeFromCard(this)"
+            >
+              <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
+            </button>
+          </div>
+        </div>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="assets/people/rola-qawas.jpg"
+            alt="الدكتورة رولا قواس"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>الدكتورة رولا قواس — مبدعة في مجالها</h3>
+            <p>
+              أستاذة جامعية وأكاديمية أردنية في الأدب والدراسات النسوية في
+              الجامعة الأردنية، أسست مركز دراسات المرأة في الجامعة الأردنية
+              وساهمت في الأبحاث والتدريس حول الأدب وقضايا المرأة (رحمها الله).
+            </p>
+            <br />
+            <button
+              class="mini-btn ask-joe-btn"
+              type="button"
+              onclick="askJoeFromCard(this)"
+            >
+              <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
+            </button>
+          </div>
+        </div>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="assets/people/nawar-freiz.jpg"
+            alt="الدكتورة نوار فريز"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>الدكتورة نوار فريز — عالمة ومجتهدة</h3>
+            <p>
+              طبيبة أردنية متخصصة في التشخيص الشعاعي وصحة المرأة وأورام الثدي
+              (لواء متقاعد)، وتُعد من أوائل أطباء الأشعة في الأردن ولها إسهامات
+              في التوعية والكشف المبكر عن سرطان الثدي.
+            </p>
+            <br />
+            <button
+              class="mini-btn ask-joe-btn"
+              type="button"
+              onclick="askJoeFromCard(this)"
+            >
+              <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
+            </button>
+          </div>
+        </div>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="assets/people/afnan-ali.jpg"
+            alt="أفنان كامل علي"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>أفنان كامل علي — كفاءة وطنية واعدة</h3>
+            <p>
+              مهندسة كهرباء واتصالات ورائدة أعمال أردنية في مجال التكنولوجيا،
+              أسست منصة/أكاديمية «يوريكا» لتعليم الأطفال والشباب البرمجة
+              والروبوتات والذكاء الاصطناعي باللغة العربية.
+            </p>
+            <br />
+            <button
+              class="mini-btn ask-joe-btn"
+              type="button"
+              onclick="askJoeFromCard(this)"
+            >
+              <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
+            </button>
+          </div>
+        </div>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="assets/people/heba-metani.jpg"
+            alt="المهندسة هبة متاني"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>المهندسة هبة متاني — نموذج المرأة الأردنية في الهندسة</h3>
+            <p>
+              مهندسة أردنية بارزة، تمثل حضور المرأة الأردنية في مجالات الهندسة
+              والتكنولوجيا وساهمت في مشاريع وطنية وتنموية.
+            </p>
+            <br />
+            <button
+              class="mini-btn ask-joe-btn"
+              type="button"
+              onclick="askJoeFromCard(this)"
+            >
+              <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
+            </button>
+          </div>
+        </div>
+
+        <div class="info-box achievement-card">
+          <img
+            class="achievement-photo"
+            src="assets/people/rima-diab.jpg"
+            alt="الدكتورة ريما دياب"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.opacity = '0.35'"
+          />
+          <div class="achievement-content">
+            <h3>الدكتورة ريما دياب — خبيرة وطنية</h3>
+            <p>
+              خبيرة ورائدة أعمال أردنية في مجال التكنولوجيا والذكاء الاصطناعي
+              والبيانات وإدارة الأعمال، شغلت مناصب تنفيذية واستشارية في مؤسسات
+              ومبادرات تقنية وتدريبية.
+            </p>
+            <br />
+            <button
+              class="mini-btn ask-joe-btn"
+              type="button"
+              onclick="askJoeFromCard(this)"
+            >
+              <i data-lucide="sparkles" class="icon-inline"></i> اسأل جو
+            </button>
+          </div>
         </div>
       </section>
 
@@ -3738,8 +5635,8 @@
             />
             <h4>الكعاكيل الأردنية</h4>
             <p>
-              كعك أردني تقليدي بحجم قبضة اليد، يُخبز غالباً بالسمسم أو بالحبة السوداء
-              ويُقدّم في المناسبات والزيارات، وليس حلوى.
+              كعك أردني تقليدي بحجم قبضة اليد، يُخبز غالباً بالسمسم أو بالحبة
+              السوداء ويُقدّم في المناسبات والزيارات، وليس حلوى.
             </p>
             <button
               class="mini-btn"
@@ -4344,7 +6241,7 @@
         مبادرة <strong>من هون أنا</strong> - البوابة الوطنية الموحدة لتنشيط
         السياحة والأصالة الأردنية
       </p>
-      <p>تابع لحقوق الملكية — يمنع النسخ أو الاستخدام دون إذن.</p>
+      <p>© تابع لحقوق الملكية — يمنع النسخ أو الاستخدام دون إذن.</p>
       <p style="margin-top: 5px">
         <a href="https://mota.gov.jo" target="_blank"
           >الموقع الرسمي لوزارة السياحة والآثار الأردنية</a
@@ -4519,6 +6416,14 @@
     </script>
 
     <script>
+      // متغيرات اللغة العامة — تُعرَّف أولاً حتى تبقى متاحة لكل الدوال
+      const supportedLanguages = ["ar", "en", "fr", "es", "ru"];
+      let currentLanguage = supportedLanguages.includes(
+        localStorage.getItem("jordanLanguage"),
+      )
+        ? localStorage.getItem("jordanLanguage")
+        : "ar";
+
       // قاعدة البيانات الشاملة للمحافظات الـ 12 مع 7 عناصر على الأقل لكل فئة
       let database = null; // تُحمَّل عند الحاجة من data/governorates.json (Lazy Loading)
       let ensureDatabasePromise = null;
@@ -4609,6 +6514,7 @@
 
       function showSection(sectionId, btnElem) {
         closeMobileNav();
+        document.body.classList.toggle("section-home", sectionId === "home");
         document.querySelectorAll(".page-section").forEach((sec) => {
           sec.classList.remove("active-section");
         });
@@ -4661,6 +6567,7 @@
           "section",
         );
         if (section) {
+          document.body.classList.remove("section-home");
           const button = document.getElementById(
             section === "jordan-story"
               ? "btn-nav-story"
@@ -5598,7 +7505,10 @@
       document.addEventListener("DOMContentLoaded", () => {
         updateFavCount();
         if (window.lucide) lucide.createIcons();
-        const starPoints = "50,0 58,30 85,15 65,39 100,50 65,61 85,85 58,70 50,100 42,70 15,85 35,61 0,50 35,39 15,15 42,30";
+
+        // نجمة المؤشر تعمل في جميع أقسام الموقع، والنجوم المتحركة محصورة بحافة الوهج.
+        const starPoints =
+          "50,0 58,30 85,15 65,39 100,50 65,61 85,85 58,70 50,100 42,70 15,85 35,61 0,50 35,39 15,15 42,30";
         const createCursorStar = (className) => {
           const star = document.createElement("span");
           star.className = `cursor-star ${className}`;
@@ -5615,11 +7525,11 @@
         let smallX = pointerX;
         let smallY = pointerY;
         const moveStars = (event) => {
-          pointerX = event.touches?.[0]?.clientX ?? event.clientX;
-          pointerY = event.touches?.[0]?.clientY ?? event.clientY;
+          pointerX = event.clientX;
+          pointerY = event.clientY;
+          document.body.classList.add("pointer-active");
         };
         window.addEventListener("mousemove", moveStars, { passive: true });
-        window.addEventListener("touchmove", moveStars, { passive: true });
         const animateCursorStars = () => {
           largeX += (pointerX - largeX) * 0.18;
           largeY += (pointerY - largeY) * 0.18;
@@ -5638,16 +7548,19 @@
           for (let i = 0; i < 14; i++) {
             const angle = (i * Math.PI * 2) / 14 - Math.PI / 2;
             const radius = i % 2 === 0 ? 50 : 21;
-            points.push(`${50 + Math.cos(angle) * radius},${50 + Math.sin(angle) * radius}`);
+            points.push(
+              `${50 + Math.cos(angle) * radius},${50 + Math.sin(angle) * radius}`,
+            );
           }
-          for (let i = 0; i < 14; i++) {
+          for (let i = 0; i < 7; i++) {
             const star = document.createElement("span");
             star.className = "ambient-star";
-            star.style.left = `${8 + ((i * 23) % 84)}%`;
-            star.style.top = `${7 + ((i * 31) % 82)}%`;
-            star.style.setProperty("--star-size", `${18 + (i % 5) * 8}px`);
-            star.style.setProperty("--duration", `${7 + (i % 6)}s`);
-            star.style.animationDelay = `${-(i % 7)}s`;
+            star.style.left = `${12 + ((i * 37) % 70)}%`;
+            star.style.top = `${6 + i * 13}%`;
+            star.style.setProperty("--star-size", `${9 + (i % 4) * 4}px`);
+            star.style.setProperty("--star-opacity", `${0.4 + (i % 3) * 0.12}`);
+            star.style.setProperty("--duration", `${4.5 + (i % 4) * 0.8}s`);
+            star.style.animationDelay = `${-((i % 5) * 0.9)}s`;
             star.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${points.join(" ")}"/></svg>`;
             stars.appendChild(star);
           }
@@ -5678,15 +7591,15 @@
         const hay = normalizeSearch(text);
         const words = normalizeSearch(query).split(" ").filter(Boolean);
         if (!words.length) return false;
-        if (words.length === 1 && words[0].length === 1) {
-          return hay.includes(words[0]);
-        }
-        return words.every(
-          (w) =>
-            hay.includes(w) ||
-            (/^محمي/.test(w) && /محم/.test(hay)) ||
-            (/^فنادق?$/.test(w) && /فندق|منتجع|اقام/.test(hay)),
-        );
+        return words.every((word) => {
+          const hayWords = hay.split(" ");
+          return (
+            hay.startsWith(word) ||
+            hayWords.some((hayWord) => hayWord.startsWith(word)) ||
+            (/^محمي/.test(word) && /محم/.test(hay)) ||
+            (/^فنادق?$/.test(word) && /فندق|منتجع|اقام/.test(hay))
+          );
+        });
       }
       let searchRequestId = 0;
       let searchTimer = null;
@@ -5827,13 +7740,421 @@
         aqaba: "صور المعالم والاكلات/العقبة/وادي رم (وادي القمر).webp",
       };
 
-      // ترجم الصفحة كاملة عبر Google Translate، بما فيها الأقسام التي تُنشأ أثناء الاستخدام.
-      const supportedLanguages = ["ar", "en", "fr", "es", "ru"];
-      let currentLanguage = supportedLanguages.includes(
-        localStorage.getItem("jordanLanguage"),
-      )
-        ? localStorage.getItem("jordanLanguage")
-        : "ar";
+      const homeHeroSlides = [
+        {
+          image: governorateImages.maan,
+          location: "معان",
+          title: "البتراء.. المدينة الوردية",
+          description: "مدينة منحوتة في الصخر تحكي حكاية الأنباط.",
+        },
+        {
+          image: governorateImages.aqaba,
+          location: "العقبة",
+          title: "وادي رم.. وادي القمر",
+          description: "جبال رملية شاهقة وسماء مفتوحة على اتساعها.",
+        },
+        {
+          image: governorateImages.jerash,
+          location: "جرش",
+          title: "شارع الأعمدة الأثري",
+          description: "طريق حجري يروي فصولاً من تاريخ جرش العريق.",
+        },
+        {
+          image: governorateImages.amman,
+          location: "عمّان",
+          title: "المدرج الروماني",
+          description: "معلم أثري يتوسط قلب عمّان القديمة.",
+        },
+        {
+          image: governorateImages.tafilah,
+          location: "الطفيلة",
+          title: "محمية ضانا للمحيط الحيوي",
+          description: "طبيعة متدرجة وهدوء الجبال في جنوب الأردن.",
+        },
+        {
+          image: governorateImages.balqa,
+          location: "البلقاء",
+          title: "شارع الحمّام في السلط",
+          description: "حكاية المكان والعمارة التراثية في مدينة السلط.",
+        },
+        {
+          image: governorateImages.zarqa,
+          location: "الزرقاء",
+          title: "قصر عمرة الصحراوي",
+          description: "أثر أموي نادر في قلب البادية الأردنية.",
+        },
+      ];
+
+      // ترجمات يدوية لشرائح السلايدر الرئيسي (تُطبَّق فوراً عند تبديل اللغة)
+      const heroSlideTranslations = {
+        en: [
+          {
+            location: "Ma'an",
+            title: "Petra.. The Rose City",
+            description: "A city carved into rock, telling the story of the Nabataeans.",
+          },
+          {
+            location: "Aqaba",
+            title: "Wadi Rum.. The Valley of the Moon",
+            description: "Towering sandstone mountains beneath a vast open sky.",
+          },
+          {
+            location: "Jerash",
+            title: "The Ancient Columnated Street",
+            description: "A stone-paved road narrating chapters of Jerash's storied past.",
+          },
+          {
+            location: "Amman",
+            title: "The Roman Theater",
+            description: "An ancient landmark in the heart of old Amman.",
+          },
+          {
+            location: "Tafilah",
+            title: "Dana Biosphere Reserve",
+            description: "Layered nature and mountain serenity in southern Jordan.",
+          },
+          {
+            location: "Balqa",
+            title: "Hammam Street in Salt",
+            description: "A tale of place and heritage architecture in the city of Salt.",
+          },
+          {
+            location: "Zarqa",
+            title: "Qasr Amra Desert Castle",
+            description: "A rare Umayyad relic in the heart of the Jordanian desert.",
+          },
+        ],
+        fr: [
+          {
+            location: "Ma'an",
+            title: "Pétra.. La Cité Rose",
+            description: "Une ville taillée dans la roche, racontant l'histoire des Nabatéens.",
+          },
+          {
+            location: "Aqaba",
+            title: "Wadi Rum.. La Vallée de la Lune",
+            description: "Montagnes de grès imposantes sous un ciel immense.",
+          },
+          {
+            location: "Jerash",
+            title: "La Rue à Colonnes Antique",
+            description: "Une voie pavée racontant les chapitres du riche passé de Jerash.",
+          },
+          {
+            location: "Amman",
+            title: "Le Théâtre Romain",
+            description: "Un monument antique au cœur du vieil Amman.",
+          },
+          {
+            location: "Tafilah",
+            title: "Réserve de Biosphère de Dana",
+            description: "Nature en étages et sérénité montagnarde dans le sud de la Jordanie.",
+          },
+          {
+            location: "Balqa",
+            title: "Rue Hammam à Salt",
+            description: "Histoire du lieu et architecture patrimoniale dans la ville de Salt.",
+          },
+          {
+            location: "Zarqa",
+            title: "Château du Désert Qasr Amra",
+            description: "Un rare vestige omeyyade au cœur du désert jordanien.",
+          },
+        ],
+        es: [
+          {
+            location: "Ma'an",
+            title: "Petra.. La Ciudad Rosa",
+            description: "Una ciudad tallada en la roca que cuenta la historia de los nabateos.",
+          },
+          {
+            location: "Aqaba",
+            title: "Wadi Rum.. El Valle de la Luna",
+            description: "Montañas de arenisca imponentes bajo un cielo abierto y vasto.",
+          },
+          {
+            location: "Jerash",
+            title: "La Calle de las Columnas Antigua",
+            description: "Un camino empedrado que narra capítulos de la historia de Jerash.",
+          },
+          {
+            location: "Amman",
+            title: "El Teatro Romano",
+            description: "Un monumento antiguo en el corazón de la vieja Ammán.",
+          },
+          {
+            location: "Tafilah",
+            title: "Reserva de la Biosfera de Dana",
+            description: "Naturaleza escalonada y calma de montaña en el sur de Jordania.",
+          },
+          {
+            location: "Balqa",
+            title: "Calle Hammam en Salt",
+            description: "Historia del lugar y arquitectura patrimonial en la ciudad de Salt.",
+          },
+          {
+            location: "Zarqa",
+            title: "Castillo del Desierto Qasr Amra",
+            description: "Una rara reliquia omeya en el corazón del desierto jordano.",
+          },
+        ],
+        ru: [
+          {
+            location: "Маан",
+            title: "Петра.. Розовый город",
+            description: "Город, высеченный в скалах, рассказывающий историю набатеев.",
+          },
+          {
+            location: "Акаба",
+            title: "Вади Рам.. Долина Луны",
+            description: "Величественные песчаные горы под бескрайним открытым небом.",
+          },
+          {
+            location: "Джераш",
+            title: "Античная улица Колоннад",
+            description: "Каменная дорога, повествующая о богатом прошлом Джераша.",
+          },
+          {
+            location: "Амман",
+            title: "Римский театр",
+            description: "Древняя достопримечательность в сердце старого Аммана.",
+          },
+          {
+            location: "Тафила",
+            title: "Биосферный заповедник Дана",
+            description: "Ступенчатая природа и горная тишина на юге Иордании.",
+          },
+          {
+            location: "Балка",
+            title: "Улица Хаммам в Эс-Салте",
+            description: "История места и традиционная архитектура города Эс-Салт.",
+          },
+          {
+            location: "Зарка",
+            title: "Пустынный замок Кусейр-Амра",
+            description: "Редкий омейядский памятник в сердце иорданской пустыни.",
+          },
+        ],
+      };
+
+      function getLocalizedSlide(slide, index) {
+        const lang = typeof currentLanguage !== "undefined" ? currentLanguage : "ar";
+        const translations = heroSlideTranslations[lang];
+        if (!translations || lang === "ar") return slide;
+        const translated = translations[index];
+        return translated ? { ...slide, ...translated } : slide;
+      }
+
+      function initializeHomeShowcase() {
+        const showcase = document.getElementById("homeShowcase");
+        if (!showcase) return;
+
+        const imageLayers = [
+          document.getElementById("heroSlideImageA"),
+          document.getElementById("heroSlideImageB"),
+        ];
+        const caption = document.getElementById("heroSlideCaption");
+        const locationLabel = document.getElementById("heroSlideLocation");
+        const titleLabel = document.getElementById("heroSlideTitle");
+        const descriptionLabel = document.getElementById(
+          "heroSlideDescription",
+        );
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        let currentIndex = 0;
+        let activeLayer = 0;
+        let transitionId = 0;
+        let autoplayTimer;
+        const isPaused = () => document.hidden || reduceMotion;
+
+        const updateCaption = (slide, slideIndex = currentIndex) => {
+          const localized = getLocalizedSlide(slide, slideIndex);
+          locationLabel.textContent = localized.location;
+          titleLabel.textContent = localized.title;
+          descriptionLabel.textContent = localized.description;
+          imageLayers[activeLayer].alt = `${localized.title} في ${localized.location}`;
+          imageLayers[activeLayer].removeAttribute("aria-hidden");
+          imageLayers[1 - activeLayer].alt = "";
+          imageLayers[1 - activeLayer].setAttribute("aria-hidden", "true");
+        };
+
+        const scheduleAutoplay = (delay = 6000) => {
+          window.clearTimeout(autoplayTimer);
+          autoplayTimer = undefined;
+          caption.setAttribute("aria-live", isPaused() ? "polite" : "off");
+          if (isPaused()) return;
+          autoplayTimer = window.setTimeout(() => {
+            showSlide(currentIndex + 1);
+          }, delay);
+        };
+
+        const showSlide = (requestedIndex) => {
+          const nextIndex =
+            (requestedIndex + homeHeroSlides.length) % homeHeroSlides.length;
+          if (nextIndex === currentIndex) {
+            scheduleAutoplay();
+            return;
+          }
+
+          window.clearTimeout(autoplayTimer);
+          const requestId = ++transitionId;
+          const slide = homeHeroSlides[nextIndex];
+          const incomingLayerIndex = 1 - activeLayer;
+          const incomingImage = imageLayers[incomingLayerIndex];
+          let resolved = false;
+
+          const revealSlide = () => {
+            if (resolved || requestId !== transitionId) return;
+            resolved = true;
+            incomingImage.classList.add("is-active");
+            imageLayers[activeLayer].classList.remove("is-active");
+            activeLayer = incomingLayerIndex;
+            currentIndex = nextIndex;
+            window.__heroSlideIndex = nextIndex;
+            updateCaption(slide, nextIndex);
+            showcase.removeAttribute("data-image-error");
+            scheduleAutoplay();
+          };
+
+          incomingImage.onload = revealSlide;
+          incomingImage.onerror = () => {
+            if (requestId !== transitionId) return;
+            console.error("تعذر تحميل صورة المعلم السياحي:", slide.image);
+            showcase.setAttribute("data-image-error", slide.image);
+            scheduleAutoplay();
+          };
+          incomingImage.src = encodeURI(slide.image);
+          if (incomingImage.complete && incomingImage.naturalWidth > 0) {
+            revealSlide();
+          }
+        };
+
+        document.addEventListener("visibilitychange", () =>
+          scheduleAutoplay(1200),
+        );
+
+        const firstSlide = homeHeroSlides[0];
+        imageLayers[0].alt = `${firstSlide.title} في ${firstSlide.location}`;
+        imageLayers[0].addEventListener(
+          "error",
+          () => {
+            console.error("تعذر تحميل صورة المعلم السياحي:", firstSlide.image);
+            showcase.setAttribute("data-image-error", firstSlide.image);
+          },
+          { once: true },
+        );
+        updateCaption(firstSlide, 0);
+        window.__heroSlideIndex = 0;
+        if (imageLayers[0].complete && imageLayers[0].naturalWidth === 0) {
+          console.error("تعذر تحميل صورة المعلم السياحي:", firstSlide.image);
+          showcase.setAttribute("data-image-error", firstSlide.image);
+        }
+        scheduleAutoplay();
+      }
+
+      initializeHomeShowcase();
+
+      // إعادة عرض نص السلايدر باللغة الحالية عند تبديل اللغة
+      function refreshHeroSlideLanguage() {
+        const locationLabel = document.getElementById("heroSlideLocation");
+        const titleLabel = document.getElementById("heroSlideTitle");
+        const descriptionLabel = document.getElementById(
+          "heroSlideDescription",
+        );
+        const imageA = document.getElementById("heroSlideImageA");
+        if (!locationLabel || !titleLabel || !descriptionLabel || !imageA) return;
+        const index = window.__heroSlideIndex || 0;
+        const localized = getLocalizedSlide(homeHeroSlides[index], index);
+        locationLabel.textContent = localized.location;
+        titleLabel.textContent = localized.title;
+        descriptionLabel.textContent = localized.description;
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const showcase = document.getElementById("homeShowcase");
+        if (showcase) {
+          const observer = new MutationObserver(() => {
+            const img = showcase.querySelector(".hero-showcase-image.is-active");
+            if (img) {
+              const layers = [
+                document.getElementById("heroSlideImageA"),
+                document.getElementById("heroSlideImageB"),
+              ];
+              const layerIndex = layers.indexOf(img);
+              if (layerIndex !== -1) window.__heroSlideIndex = layerIndex;
+            }
+          });
+          observer.observe(showcase, {
+            attributes: true,
+            attributeFilter: ["class"],
+            subtree: true,
+          });
+        }
+      });
+
+      function initializeScrollCardReveal() {
+        const cardSelector =
+          ".home-copy, .items-grid > .item-card, .institution-grid > .institution-card, .achievement-card, #governoratesGrid > .card, .search-result, .fav-card";
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        if (reduceMotion) return;
+
+        const observer =
+          "IntersectionObserver" in window
+            ? new IntersectionObserver(
+                (entries, currentObserver) => {
+                  entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add("is-visible");
+                    currentObserver.unobserve(entry.target);
+                  });
+                },
+                { threshold: 0.12, rootMargin: "0px 0px -36px 0px" },
+              )
+            : null;
+
+        const prepareCards = (root) => {
+          const cards = [];
+          if (root instanceof Element && root.matches(cardSelector)) {
+            cards.push(root);
+          }
+          if (root.querySelectorAll) {
+            cards.push(...root.querySelectorAll(cardSelector));
+          }
+
+          [...new Set(cards)].forEach((card) => {
+            if (card.classList.contains("scroll-reveal-card")) return;
+            const siblings = card.parentElement?.querySelectorAll(cardSelector);
+            const index = siblings ? [...siblings].indexOf(card) : 0;
+            card.style.setProperty(
+              "--scroll-reveal-delay",
+              `${Math.min(index, 6) * 95}ms`,
+            );
+            card.classList.add("scroll-reveal-card");
+            if (observer) {
+              observer.observe(card);
+            } else {
+              card.classList.add("is-visible");
+            }
+          });
+        };
+
+        prepareCards(document);
+        new MutationObserver((records) => {
+          records.forEach((record) => {
+            record.addedNodes.forEach((node) => {
+              if (node instanceof Element) prepareCards(node);
+            });
+          });
+        }).observe(document.body, { childList: true, subtree: true });
+      }
+
+      initializeScrollCardReveal();
+
+      // ترجم الصفحة كاملة عبر Google Translate. متغيرات اللغة معرَّفة أعلى السكربت.
+      // (supportedLanguages و currentLanguage معرَّفان في بداية السكربت — لا تعيد تعريفهما هنا)
 
       function changeLanguage(lang) {
         if (!supportedLanguages.includes(lang)) return;
@@ -5841,6 +8162,9 @@
         localStorage.setItem("jordanLanguage", lang);
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        if (typeof syncLangMenuActive === "function") syncLangMenuActive();
+        if (typeof refreshHeroSlideLanguage === "function")
+          refreshHeroSlideLanguage();
         applyGoogleLanguage();
       }
 
@@ -5873,7 +8197,66 @@
 
       document.documentElement.lang = currentLanguage;
       document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
-      document.getElementById("languageSelect").value = currentLanguage;
+
+      // قائمة اختيار اللغة (أيقونة كرة أرضية) — مع ربط مستمع مباشر يضمن العمل دائماً
+      function toggleLangMenu() {
+        const menu = document.getElementById("langMenu");
+        const btn = document.getElementById("langBtn");
+        if (!menu || !btn) return;
+        const isOpen = menu.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+      }
+
+      (function bindLangButton() {
+        const bind = () => {
+          const btn = document.getElementById("langBtn");
+          if (!btn || btn.dataset.langBound === "1") return;
+          btn.dataset.langBound = "1";
+          btn.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            toggleLangMenu();
+          });
+          btn.addEventListener("touchend", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            toggleLangMenu();
+          }, { passive: false });
+        };
+        bind();
+        document.addEventListener("DOMContentLoaded", bind);
+      })();
+
+      function closeLangMenu() {
+        const menu = document.getElementById("langMenu");
+        const btn = document.getElementById("langBtn");
+        if (!menu) return;
+        menu.classList.remove("open");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+
+      function selectLanguage(lang) {
+        closeLangMenu();
+        changeLanguage(lang);
+      }
+
+      document.addEventListener("click", (event) => {
+        const dropdown = document.getElementById("langDropdown");
+        if (dropdown && !dropdown.contains(event.target)) closeLangMenu();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeLangMenu();
+      });
+
+      function syncLangMenuActive() {
+        const menu = document.getElementById("langMenu");
+        if (!menu) return;
+        menu.querySelectorAll("button[data-lang]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.lang === currentLanguage);
+        });
+      }
+      syncLangMenuActive();
     </script>
     <div id="google_translate_element" hidden></div>
     <script
@@ -5968,14 +8351,14 @@
         width: 370px;
         max-width: 90vw;
         height: 500px;
-        background: rgba(18, 24, 38, 0.95);
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-        border: 1px solid rgba(212, 175, 55, 0.4);
+        background: #fff;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border: 1px solid #d9dde3;
         border-radius: 20px;
         display: flex;
         flex-direction: column;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
         z-index: 9999;
         overflow: hidden;
         transition: all 0.3s ease;
@@ -5986,19 +8369,19 @@
       }
 
       .ai-chat-header {
-        background: rgba(255, 255, 255, 0.05);
+        background: #fff;
         padding: 15px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid #d9dde3;
       }
 
       .ai-title {
         display: flex;
         align-items: center;
         gap: 8px;
-        color: #ffffff;
+        color: #111;
       }
 
       .ai-title h3 {
@@ -6017,14 +8400,14 @@
       .close-btn {
         background: none;
         border: none;
-        color: #aaaaaa;
+        color: #111;
         font-size: 24px;
         cursor: pointer;
         line-height: 1;
       }
 
       .close-btn:hover {
-        color: #ffffff;
+        color: #ce1126;
       }
 
       .ai-chat-body {
@@ -6069,8 +8452,8 @@
       }
 
       .bot-msg {
-        background: rgba(255, 255, 255, 0.1);
-        color: #e0e0e0;
+        background: #f1f3f5;
+        color: #111;
         align-self: flex-start;
         border-bottom-right-radius: 2px;
       }
@@ -6086,22 +8469,23 @@
         padding: 12px;
         display: flex;
         gap: 8px;
-        background: rgba(0, 0, 0, 0.2);
+        background: #fff;
+        border-top: 1px solid #d9dde3;
       }
 
       .ai-chat-footer input {
         flex: 1;
         padding: 10px 12px;
         border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        background: rgba(255, 255, 255, 0.05);
-        color: #ffffff;
+        border: 1px solid #b8bec8;
+        background: #fff;
+        color: #111;
         outline: none;
         font-family: inherit;
       }
 
       .ai-chat-footer input::placeholder {
-        color: #888888;
+        color: #666;
       }
 
       .ai-chat-footer button {
@@ -6531,6 +8915,27 @@
         if (!id) return;
         const elem = document.getElementById(id);
         if (elem) elem.remove();
+      }
+    </script>
+
+    <script>
+      // ===== Dark Mode Toggle =====
+      (function () {
+        const saved = localStorage.getItem("theme");
+        if (saved === "dark") {
+          document.body.classList.add("dark-mode");
+        }
+      })();
+
+      function toggleTheme() {
+        document.body.classList.toggle("dark-mode");
+        const isDark = document.body.classList.contains("dark-mode");
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+        const icon = document.getElementById("themeIcon");
+        if (icon) {
+          icon.setAttribute("data-lucide", isDark ? "sun" : "moon");
+          if (window.lucide && lucide.createIcons) lucide.createIcons();
+        }
       }
     </script>
   </body>
