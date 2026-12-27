@@ -1,4 +1,4 @@
-import { rateLimit, clientIp } from "../lib/rate-limit.js";
+const { rateLimit, clientIp } = require("../lib/rate-limit.js");
 
 function sendError(res, status, message) {
   return res.status(status).json({ error: { message } });

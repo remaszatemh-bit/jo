@@ -1,4 +1,4 @@
-import { rateLimit, clientIp } from "../lib/rate-limit.js";
+const { rateLimit, clientIp } = require("../lib/rate-limit.js");
 
 const ALLOWED_MODELS = new Set([
   "llama-3.3-70b-versatile",

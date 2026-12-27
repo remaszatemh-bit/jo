@@ -1,4 +1,4 @@
-import { rateLimit, clientIp } from "../lib/rate-limit.js";
+const { rateLimit, clientIp } = require("../lib/rate-limit.js");
 
 const VISITOR_ID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -153,7 +153,9 @@ module.exports = async function handler(req, res) {
         method: "POST",
         headers: {
           apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
+          ...(!supabaseKey.startsWith("sb_publishable_") && {
+            Authorization: `Bearer ${supabaseKey}`,
+          }),
           "Content-Type": "application/json",
         },
         body: JSON.stringify(rpcPayload),
