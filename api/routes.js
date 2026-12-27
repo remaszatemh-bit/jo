@@ -54,6 +54,15 @@ module.exports = async function handler(req, res) {
     return sendError(res, 405, "الطريقة غير مدعومة.");
   }
 
+  const apiKey = process.env.GOOGLE_MAPS_API_KEY;
+  if (!apiKey) {
+    return sendError(
+      res,
+      503,
+      "خدمة المسارات غير مهيأة: أضف GOOGLE_MAPS_API_KEY إلى إعدادات الاستضافة.",
+    );
+  }
+
   // Rate Limit موزّع (Upstash Redis) — يُرفض الطلب عند التجاوز أو عند فشل Redis
   const rl = await rateLimit(clientIp(req));
   if (!rl.allowed) {
@@ -61,17 +70,8 @@ module.exports = async function handler(req, res) {
       res,
       429,
       rl.failClosed
-        ? "الخدمة مزدحمة حاليًا. حاول لاحقًا."
+        ? "الخدمة مزدحمة حاليًا. تحقق من إعدادات الخدمة وحاول لاحقًا."
         : "محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مجددًا.",
-    );
-  }
-
-  const apiKey = process.env.GOOGLE_MAPS_API_KEY;
-  if (!apiKey) {
-    return sendError(
-      res,
-      503,
-      "خدمة المسارات غير متاحة حاليًا. حاول مرة أخرى لاحقًا.",
     );
   }
 
@@ -126,11 +126,31 @@ module.exports = async function handler(req, res) {
     const responseBody = await googleResponse.json().catch(() => null);
 
     if (!googleResponse.ok) {
-      console.error("Google Routes returned HTTP", googleResponse.status);
+      const googleError = responseBody?.error;
+      console.error(
+        "Google Routes returned HTTP",
+        googleResponse.status,
+        googleError?.status || "",
+        googleError?.message || "",
+      );
+      if (googleResponse.status === 401 || googleResponse.status === 403) {
+        return sendError(
+          res,
+          502,
+          "مفتاح Google Routes غير صالح أو مقيّد، أو أن Routes API/الفوترة غير مفعّلة.",
+        );
+      }
+      if (googleResponse.status === 429) {
+        return sendError(
+          res,
+          502,
+          "تم تجاوز حصة Google Routes API. تحقق من الحصة والفوترة في Google Cloud.",
+        );
+      }
       return sendError(
         res,
         502,
-        "تعذر حساب المسار. تحقق من إعداد المفتاح وتفعيل Routes API والفوترة.",
+        "تعذر حساب المسار. تحقق من إعداد Google Routes API ونقطة الانطلاق والوجهة.",
       );
     }
 

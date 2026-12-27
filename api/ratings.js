@@ -80,10 +80,14 @@ module.exports = async function handler(req, res) {
   const supabaseUrl = process.env.SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_ANON_KEY;
   if (!supabaseUrl || !supabaseKey) {
+    const missingSettings = [
+      !supabaseUrl && "SUPABASE_URL",
+      !supabaseKey && "SUPABASE_ANON_KEY",
+    ].filter(Boolean);
     return sendError(
       res,
       503,
-      "خدمة التقييمات غير متاحة حاليًا. حاول مرة أخرى لاحقًا.",
+      `إعدادات خدمة التقييمات ناقصة: أضف ${missingSettings.join(" و ")} إلى إعدادات الاستضافة.`,
     );
   }
 
