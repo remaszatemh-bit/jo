@@ -2686,12 +2686,31 @@
       .route-location-btn {
         flex: none;
         padding: 8px 11px;
-        border: 1px solid #ffffff44;
+        border: 1px solid #006331;
         border-radius: 10px;
-        background: #ffffff12;
+        background: #007a3d;
         color: #fff;
         font: inherit;
+        font-weight: 700;
         cursor: pointer;
+        transition:
+          background 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .route-location-btn:hover:not(:disabled) {
+        background: #005c2e;
+        transform: translateY(-1px);
+      }
+
+      body.dark-mode .route-location-btn {
+        border-color: #b89424;
+        background: #d4af37;
+        color: #172033;
+      }
+
+      body.dark-mode .route-location-btn:hover:not(:disabled) {
+        background: #e4c34f;
       }
 
       .route-location-btn:disabled,

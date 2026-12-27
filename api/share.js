@@ -44,6 +44,15 @@ function getImageUrl(value, origin) {
   }
 }
 
+function getImageType(image) {
+  const pathname = new URL(image).pathname.toLowerCase();
+  if (pathname.endsWith(".png")) return "image/png";
+  if (pathname.endsWith(".webp")) return "image/webp";
+  if (pathname.endsWith(".gif")) return "image/gif";
+  if (pathname.endsWith(".avif")) return "image/avif";
+  return "image/jpeg";
+}
+
 module.exports = function handler(req, res) {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
@@ -81,6 +90,7 @@ module.exports = function handler(req, res) {
   const escapedPreviewUrl = htmlEscape(previewUrl.href);
   const escapedDestination = htmlEscape(destination.href);
   const redirectTarget = JSON.stringify(destination.href).replace(/</g, "\\u003c");
+  const imageType = image ? getImageType(image) : "";
 
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   return res.status(200).send(`<!doctype html>
@@ -90,16 +100,19 @@ module.exports = function handler(req, res) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escapedTitle} | من هون أنا</title>
     <meta name="description" content="${escapedDescription}">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="${escapedPreviewUrl}">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_JO">
     <meta property="og:site_name" content="من هون أنا">
     <meta property="og:title" content="${escapedTitle}">
     <meta property="og:description" content="${escapedDescription}">
     <meta property="og:url" content="${escapedPreviewUrl}">
-    ${image ? `<meta property="og:image" content="${escapedImage}"><meta property="og:image:alt" content="${escapedTitle}">` : ""}
+    ${image ? `<meta property="og:image" content="${escapedImage}"><meta property="og:image:secure_url" content="${escapedImage}"><meta property="og:image:type" content="${imageType}"><meta property="og:image:alt" content="${escapedTitle}">` : ""}
     <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">
     <meta name="twitter:title" content="${escapedTitle}">
     <meta name="twitter:description" content="${escapedDescription}">
-    ${image ? `<meta name="twitter:image" content="${escapedImage}">` : ""}
+    ${image ? `<meta name="twitter:image" content="${escapedImage}"><meta name="twitter:image:alt" content="${escapedTitle}">` : ""}
     <script>window.location.replace(${redirectTarget});</script>
   </head>
   <body>
