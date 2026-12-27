@@ -448,33 +448,6 @@
         color: #fff !important;
       }
 
-      .ambient-stars {
-        position: fixed;
-        inset: 0;
-        z-index: 5000;
-        pointer-events: none;
-        overflow: hidden;
-      }
-
-      .ambient-star {
-        position: absolute;
-        width: var(--star-size);
-        height: var(--star-size);
-        opacity: 0.16;
-        animation: ambientDrift var(--duration) ease-in-out infinite alternate;
-      }
-
-      .ambient-star svg {
-        width: 100%;
-        height: 100%;
-        fill: #ce1126;
-      }
-
-      @keyframes ambientDrift {
-        0% { transform: translate3d(0, 8px, 0) rotate(-8deg); }
-        100% { transform: translate3d(18px, -24px, 0) rotate(18deg); }
-      }
-
       .navbar,
       .wrap {
         position: relative;
@@ -504,36 +477,9 @@
         font-weight: 800;
       }
 
-      .cursor-star {
-        position: fixed;
-        z-index: 10001;
-        pointer-events: none;
-        transform: translate(-50%, -50%);
-        opacity: 0.9;
-        will-change: transform, left, top;
-      }
-
-      .cursor-star svg {
-        width: 100%;
-        height: 100%;
-        fill: #ce1126;
-        filter: drop-shadow(0 2px 4px #0003);
-      }
-
-      .cursor-star-large {
-        width: 34px;
-        height: 34px;
-      }
-
-      .cursor-star-small {
-        width: 18px;
-        height: 18px;
-        opacity: 0.75;
-      }
     </style>
   </head>
   <body>
-    <div class="ambient-stars" aria-hidden="true"></div>
     <header class="policy-topbar">
       <a class="policy-home-btn" href="../index.html" aria-label="العودة إلى الصفحة الرئيسية">
         <span aria-hidden="true">←</span>
@@ -726,65 +672,11 @@
         if (select) select.value = lang;
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-        const starPoints = "50,0 58,30 85,15 65,39 100,50 65,61 85,85 58,70 50,100 42,70 15,85 35,61 0,50 35,39 15,15 42,30";
-        const createCursorStar = (className) => {
-          const star = document.createElement("span");
-          star.className = `cursor-star ${className}`;
-          star.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${starPoints}"/></svg>`;
-          document.body.appendChild(star);
-          return star;
-        };
-        const largeCursorStar = createCursorStar("cursor-star-large");
-        const smallCursorStar = createCursorStar("cursor-star-small");
-        let pointerX = window.innerWidth / 2;
-        let pointerY = window.innerHeight / 2;
-        let largeX = pointerX;
-        let largeY = pointerY;
-        let smallX = pointerX;
-        let smallY = pointerY;
-        const moveStars = (event) => {
-          pointerX = event.touches?.[0]?.clientX ?? event.clientX;
-          pointerY = event.touches?.[0]?.clientY ?? event.clientY;
-        };
-        window.addEventListener("mousemove", moveStars, { passive: true });
-        window.addEventListener("touchmove", moveStars, { passive: true });
-        const animateCursorStars = () => {
-          largeX += (pointerX - largeX) * 0.18;
-          largeY += (pointerY - largeY) * 0.18;
-          smallX += (largeX - smallX) * 0.12;
-          smallY += (largeY - smallY) * 0.12;
-          largeCursorStar.style.left = `${largeX}px`;
-          largeCursorStar.style.top = `${largeY}px`;
-          smallCursorStar.style.left = `${smallX + 26}px`;
-          smallCursorStar.style.top = `${smallY + 26}px`;
-          requestAnimationFrame(animateCursorStars);
-        };
-        animateCursorStars();
-        const stars = document.querySelector(".ambient-stars");
-        if (stars) {
-          const points = [];
-          for (let i = 0; i < 14; i++) {
-            const angle = (i * Math.PI * 2) / 14 - Math.PI / 2;
-            const radius = i % 2 === 0 ? 50 : 21;
-            points.push(`${50 + Math.cos(angle) * radius},${50 + Math.sin(angle) * radius}`);
-          }
-          for (let i = 0; i < 14; i++) {
-            const star = document.createElement("span");
-            star.className = "ambient-star";
-            star.style.left = `${8 + ((i * 23) % 84)}%`;
-            star.style.top = `${7 + ((i * 31) % 82)}%`;
-            star.style.setProperty("--star-size", `${18 + (i % 5) * 8}px`);
-            star.style.setProperty("--duration", `${7 + (i % 6)}s`);
-            star.style.animationDelay = `${-(i % 7)}s`;
-            star.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${points.join(" ")}"/></svg>`;
-            stars.appendChild(star);
-          }
-        }
         if (window.lucide) lucide.createIcons();
       });
     </script>
     <script
-      src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+      src="../assets/vendor/lucide.min.js"
       defer
     ></script>
     <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
