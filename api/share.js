@@ -76,7 +76,7 @@ module.exports = function handler(req, res) {
   const image = getImageUrl(getText(query.image, 2000), origin);
 
   const destination = new URL("/", origin);
-  destination.hash = new URLSearchParams({ place }).toString();
+  destination.searchParams.set("place", place);
 
   const previewUrl = new URL("/api/share", origin);
   previewUrl.searchParams.set("place", place);
@@ -114,9 +114,10 @@ module.exports = function handler(req, res) {
     <meta name="twitter:description" content="${escapedDescription}">
     ${image ? `<meta name="twitter:image" content="${escapedImage}"><meta name="twitter:image:alt" content="${escapedTitle}">` : ""}
     <script>window.location.replace(${redirectTarget});</script>
+    <meta http-equiv="refresh" content="0;url=${escapedDestination}">
   </head>
   <body>
-    <p>جارٍ فتح البطاقة… <a href="${escapedDestination}">اضغط هنا للمتابعة</a></p>
+    <p>جارٍ فتح البطاقة… <a href="${escapedDestination}">اضغط هنا لفتح المكان</a></p>
   </body>
 </html>`);
 };
