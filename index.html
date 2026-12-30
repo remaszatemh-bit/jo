@@ -9485,16 +9485,18 @@
         text.split(/\r?\n/).forEach((rawLine) => {
           const line = rawLine.trim();
           if (!line) return;
-          const bullet = line.match(/^(?:[•*-])\s*(.+)$/);
+          const cleanLine = line.replace(/\*\*/g, "").trim();
+          const bullet = cleanLine.match(/^(?:[•*-])\s*(.+)$/);
           const isHeading =
             !bullet &&
-            (line.endsWith(":") ||
-              headingPattern.test(line) ||
-              (line.length <= 70 && !/[.!?؟!]$/.test(line)));
+            (cleanLine.endsWith(":") ||
+              headingPattern.test(cleanLine) ||
+              (cleanLine.length <= 70 &&
+                !/[.!?؟!]$/.test(cleanLine)));
           if (isHeading) {
             const heading = document.createElement("h4");
             heading.className = "assistant-answer-heading";
-            heading.textContent = line.replace(/[:：]\s*$/, "");
+            heading.textContent = cleanLine.replace(/[:：]\s*$/, "");
             container.appendChild(heading);
             return;
           }
@@ -9502,7 +9504,7 @@
           paragraph.className = bullet
             ? "assistant-answer-bullet"
             : "assistant-answer-paragraph";
-          paragraph.textContent = bullet ? `• ${bullet[1]}` : line;
+          paragraph.textContent = bullet ? `• ${bullet[1]}` : cleanLine;
           container.appendChild(paragraph);
         });
       }
