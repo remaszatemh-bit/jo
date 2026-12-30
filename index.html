@@ -832,6 +832,18 @@
         background: #dce3e6;
       }
 
+      .initiative-photo {
+        display: block;
+        width: 100%;
+        height: 150px;
+        object-fit: contain;
+        object-position: center;
+        margin: 12px 0;
+        padding: 10px;
+        border-radius: 12px;
+        background: #f7f8fa;
+      }
+
       .item-card h4 {
         margin-bottom: 8px;
         color: #111;
@@ -1489,6 +1501,14 @@
         min-width: 0;
       }
 
+      .site-logo-image {
+        display: block;
+        width: 156px;
+        height: 58px;
+        object-fit: cover;
+        object-position: center;
+      }
+
       .brand-logo > div {
         min-width: 0;
       }
@@ -1509,6 +1529,11 @@
         .brand-logo .logo-title {
           font-size: 1.15rem;
         }
+
+        .site-logo-image {
+          width: 112px;
+          height: 42px;
+        }
       }
 
       @media (max-width: 360px) {
@@ -1519,6 +1544,11 @@
         .brand-wordmark-en {
           font-size: clamp(0.38rem, 2.4vw, 0.48rem);
           letter-spacing: 0.4px;
+        }
+
+        .site-logo-image {
+          width: 98px;
+          height: 37px;
         }
       }
     </style>
@@ -2333,7 +2363,6 @@
       .spinner-pointer {
         font-size: 2rem;
         line-height: 1;
-        transform: rotate(180deg);
         margin-bottom: -15px;
       }
 
@@ -2342,6 +2371,17 @@
         font-weight: 900;
         color: #e8c85d;
         min-height: 35px;
+      }
+
+      .destination-governorate-image {
+        display: block;
+        width: min(100%, 320px);
+        height: 180px;
+        object-fit: cover;
+        margin: 14px auto 0;
+        border-radius: 14px;
+        border: 2px solid rgba(212, 175, 55, 0.7);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
       }
 
       .media-gallery {
@@ -2761,6 +2801,28 @@
         background: #ffffff0b;
         line-height: 1.8;
         white-space: pre-wrap;
+      }
+
+      .assistant-answer-heading {
+        margin: 14px 0 7px;
+        font-size: 1.18rem;
+        font-weight: 900;
+        line-height: 1.45;
+        color: #b68500;
+      }
+
+      .assistant-answer-paragraph,
+      .assistant-answer-bullet {
+        margin: 6px 0;
+        line-height: 1.75;
+      }
+
+      .assistant-answer-bullet {
+        padding-inline-start: 14px;
+      }
+
+      body.dark-mode .assistant-answer-heading {
+        color: #f3d66b;
       }
 
       @media (max-width: 650px) {
@@ -4453,10 +4515,12 @@
         onclick="goHome()"
         aria-label="من هون أنا — الرئيسية"
       >
-        <div class="brand-wordmark" aria-hidden="true" translate="no">
-          <span class="brand-wordmark-ar" translate="no">من هون أنا</span>
-          <span class="brand-wordmark-en" translate="no">FROM HERE I AM</span>
-        </div>
+        <img
+          class="site-logo-image"
+          src="الشعار الانسب.png"
+          alt="من هون أنا — موسوعة وسياحة الأردن"
+          draggable="false"
+        />
       </a>
 
       <div class="nav-links" id="primaryNav">
@@ -5570,24 +5634,18 @@
               مظلة المبادرات الشبابية الوطنية لتمكين وتأهيل الشباب والابتكار
               والتكنولوجيا.
             </p>
+            <img
+              class="initiative-photo"
+              src="شعار مؤسسة ولي العهد.webp"
+              alt="شعار مؤسسة ولي العهد"
+              loading="lazy"
+              decoding="async"
+            />
             <a
-              href="https://www.cpf.jo/ar"
+              href="https://cpf.jo/"
               target="_blank"
               class="info-link-btn"
               >الموقع الرسمي ↗</a
-            >
-          </div>
-          <div class="item-card">
-            <h4>مبادرة "نوَى"</h4>
-            <p>
-              إحدى مبادرات مؤسسة ولي العهد لتشجيع العمل التطوعي والمسؤولية
-              المجتمعية.
-            </p>
-            <a
-              href="https://www.nawa.org.jo"
-              target="_blank"
-              class="info-link-btn"
-              >زيارة المنصة ↗</a
             >
           </div>
           <div class="item-card">
@@ -5596,6 +5654,13 @@
               مؤسسة أردنية غير حكومية تهدف إلى تمكين المجتمعات المحلية وحماية
               الأطفال.
             </p>
+            <img
+              class="initiative-photo"
+              src="مؤسسة نهر الاردن.webp"
+              alt="شعار مؤسسة نهر الأردن"
+              loading="lazy"
+              decoding="async"
+            />
             <a
               href="https://www.jordanriver.jo/ar"
               target="_blank"
@@ -5608,8 +5673,15 @@
             <p>
               مؤسسة تعليمية غير ربحية تقدم تجارب تفاعلية تعليمية فريدة للأطفال.
             </p>
+            <img
+              class="initiative-photo"
+              src="متحف الأطفال الأردن.jpeg"
+              alt="شعار متحف الأطفال الأردن"
+              loading="lazy"
+              decoding="async"
+            />
             <a
-              href="https://www.cmj.org.jo"
+              href="https://cmj.jo/"
               target="_blank"
               class="info-link-btn"
               >الموقع الرسمي ↗</a
@@ -5621,6 +5693,13 @@
               برنامج السياحة الداخلية المدعوم من وزارة السياحة والآثار وهيئة
               تنشيط السياحة.
             </p>
+            <img
+              class="initiative-photo"
+              src="برنامج اردنا جنة.webp"
+              alt="شعار برنامج أردننا جنة"
+              loading="lazy"
+              decoding="async"
+            />
             <a href="https://mota.gov.jo" target="_blank" class="info-link-btn"
               >وزارة السياحة ↗</a
             >
@@ -5631,6 +5710,13 @@
               تأسست لحماية الحياة البرية والتنوع الحيوي وإدارة المحميات الطبيعية
               في الأردن.
             </p>
+            <img
+              class="initiative-photo"
+              src="الجمعية الملكية لحماية الطبيعة.png"
+              alt="شعار الجمعية الملكية لحماية الطبيعة"
+              loading="lazy"
+              decoding="async"
+            />
             <a
               href="https://www.rscn.org.jo"
               target="_blank"
@@ -5779,6 +5865,11 @@
           </div>
 
           <div class="item-card">
+            <h4>الكعاكيل الأردنية</h4>
+            <p>
+              كعك أردني تقليدي بحجم قبضة اليد، يُخبز غالباً بالسمسم أو بالحبة
+              السوداء ويُقدّم في المناسبات والزيارات، وليس حلوى.
+            </p>
             <img
               class="food-photo"
               src="صور المعالم والاكلات/الاكلات/الكعاكيل.webp"
@@ -5786,13 +5877,8 @@
               loading="lazy"
               decoding="async"
             />
-            <h4>الكعاكيل الأردنية</h4>
-            <p>
-              كعك أردني تقليدي بحجم قبضة اليد، يُخبز غالباً بالسمسم أو بالحبة
-              السوداء ويُقدّم في المناسبات والزيارات، وليس حلوى.
-            </p>
             <button
-              class="mini-btn"
+              class="mini-btn ask-joe-btn"
               type="button"
               onclick="
                 openAskJoe(
@@ -7629,7 +7715,7 @@
         submitButton.disabled = true;
         submitButton.textContent = "جاري الإجابة...";
         try {
-          box.textContent = await askJoeAnswer(full);
+          renderStructuredAnswer(box, await askJoeAnswer(full));
         } catch (error) {
           console.error("تعذر الحصول على إجابة من اسأل جو:", error);
           box.textContent = "تعذر الحصول على إجابة الآن. حاول مرة أخرى.";
@@ -7825,6 +7911,20 @@
         "معان",
         "العقبة",
       ];
+      const spinnerGovernorateIds = [
+        "amman",
+        "irbid",
+        "jerash",
+        "ajloun",
+        "mafraq",
+        "zarqa",
+        "balqa",
+        "madaba",
+        "karak",
+        "tafilah",
+        "maan",
+        "aqaba",
+      ];
       function openSpinner() {
         document.getElementById("spinnerDialog").classList.add("open");
         document.getElementById("destinationResult").textContent =
@@ -7834,14 +7934,28 @@
         const wheel = document.getElementById("spinnerWheel"),
           idx = Math.floor(Math.random() * spinnerDestinations.length),
           turns = 5 + Math.floor(Math.random() * 3),
-          angle = turns * 360 + (360 / spinnerDestinations.length) * idx + 15;
+          segmentAngle = 360 / spinnerDestinations.length,
+          angle =
+            turns * 360 +
+            (360 - (segmentAngle * idx + segmentAngle / 2));
         wheel.style.transform = `rotate(${angle}deg)`;
-        setTimeout(
-          () =>
-            (document.getElementById("destinationResult").textContent =
-              "وجهتك المقترحة: " + spinnerDestinations[idx]),
-          3050,
-        );
+        setTimeout(() => {
+          const result = document.getElementById("destinationResult");
+          const governorateId = spinnerGovernorateIds[idx];
+          const image = governorateImages[governorateId];
+          result.replaceChildren();
+          const text = document.createElement("span");
+          text.textContent = "وجهتك المقترحة: " + spinnerDestinations[idx];
+          result.appendChild(text);
+          if (image) {
+            const img = document.createElement("img");
+            img.className = "destination-governorate-image";
+            img.src = image;
+            img.alt = "صورة محافظة " + spinnerDestinations[idx];
+            img.loading = "eager";
+            result.appendChild(img);
+          }
+        }, 3050);
       }
       const governorateVideos = {
         amman: "https://www.youtube.com/watch?v=_EkO2ofPOXg",
@@ -9300,7 +9414,7 @@
             systemPrompt: routeSystemPrompt,
             persistHistory: false,
           });
-          answerBox.textContent = answer;
+          renderStructuredAnswer(answerBox, answer);
           answerBox.hidden = false;
           status.textContent =
             "تم جلب المسارات ومقارنتها بناءً على بيانات Google Routes.";
@@ -9358,6 +9472,38 @@
         return reply;
       }
 
+      function renderStructuredAnswer(container, answer) {
+        container.replaceChildren();
+        const text = String(answer || "").trim();
+        if (!text) return;
+
+        const headingPattern =
+          /^(الخلاصة|المقارنة|النتيجة|التوصية|الاختيار|المسار|الطريق|الوقت|الأولوية|الوجهة|البداية|الخطوة|ملاحظة)/;
+        text.split(/\r?\n/).forEach((rawLine) => {
+          const line = rawLine.trim();
+          if (!line) return;
+          const bullet = line.match(/^(?:[•*-])\s*(.+)$/);
+          const isHeading =
+            !bullet &&
+            (line.endsWith(":") ||
+              headingPattern.test(line) ||
+              (line.length <= 70 && !/[.!?؟!]$/.test(line)));
+          if (isHeading) {
+            const heading = document.createElement("h4");
+            heading.className = "assistant-answer-heading";
+            heading.textContent = line.replace(/[:：]\s*$/, "");
+            container.appendChild(heading);
+            return;
+          }
+          const paragraph = document.createElement("p");
+          paragraph.className = bullet
+            ? "assistant-answer-bullet"
+            : "assistant-answer-paragraph";
+          paragraph.textContent = bullet ? `• ${bullet[1]}` : line;
+          container.appendChild(paragraph);
+        });
+      }
+
       function showApiKeyPrompt() {} // (مُلغاة — المفتاح على الخادم فقط)
 
       function sendAIMessage() {
@@ -9395,7 +9541,11 @@
 
         const msgDiv = document.createElement("div");
         msgDiv.className = `message ${className}`;
-        msgDiv.innerText = text;
+        if (className === "bot-msg") {
+          renderStructuredAnswer(msgDiv, text);
+        } else {
+          msgDiv.innerText = text;
+        }
         chatBody.appendChild(msgDiv);
         chatBody.scrollTop = chatBody.scrollHeight;
       }
