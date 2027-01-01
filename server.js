@@ -24,6 +24,7 @@ const PORT = process.env.PORT || 3000;
 let GROQ_API_KEY = process.env.GROQ_API_KEY || "";
 let GROQ_MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-20b";
 let GOOGLE_MAPS_API_KEY = (process.env.GOOGLE_MAPS_API_KEY || "").trim();
+let CESIUM_ION_TOKEN = (process.env.CESIUM_ION_TOKEN || "").trim();
 
 // تحميل ملف .env إن وجد (بدون مكتبات خارجية) — المفاتيح تُكتب في .env ولا تُرفع لـ Git
 (function loadEnv() {
@@ -39,6 +40,8 @@ let GOOGLE_MAPS_API_KEY = (process.env.GOOGLE_MAPS_API_KEY || "").trim();
     if (process.env.GROQ_MODEL) GROQ_MODEL = process.env.GROQ_MODEL;
     if (process.env.GOOGLE_MAPS_API_KEY)
       GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY.trim();
+    if (process.env.CESIUM_ION_TOKEN)
+      CESIUM_ION_TOKEN = process.env.CESIUM_ION_TOKEN.trim();
   } catch (_) {}
 })();
 
@@ -574,6 +577,11 @@ const server = http.createServer((req, res) => {
   securityHeaders(res);
 
   const pathname = (req.url || "/").split("?")[0] || "/";
+
+  if (pathname === "/api/cesium-config" && req.method === "GET") {
+    sendJson(res, 200, { token: CESIUM_ION_TOKEN });
+    return;
+  }
 
   // ===== Rate Limit =====
   if (
