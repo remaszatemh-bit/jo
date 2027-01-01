@@ -31,7 +31,6 @@
       type="image/png"
       href="https://framerusercontent.com/images/Tg5vCuoofyAHBmyhE8UX0QgVyA.png?width=45&height=48&kb=3"
     />
-    <link rel="stylesheet" href="assets/carpet-tour.css" />
     <style>
       :root {
         --primary-red: #ce1126;
@@ -4544,13 +4543,6 @@
         </button>
         <button
           class="nav-btn"
-          id="btn-nav-carpet-tour"
-          onclick="showSection('carpet-tour', this)"
-        >
-          <i data-lucide="sparkles" class="icon-inline"></i> رحلة البساط الأردني
-        </button>
-        <button
-          class="nav-btn"
           id="btn-nav-about"
           onclick="showSection('about', this)"
         >
@@ -5063,93 +5055,6 @@
         </div>
 
         <div id="governoratesGrid" class="grid"></div>
-      </section>
-
-      <!-- رحلة البساط الأردني -->
-      <section id="sec-carpet-tour" class="page-section carpet-tour-page">
-        <div id="carpetTourApp" aria-label="رحلة البساط الأردني ثلاثية الأبعاد">
-          <div id="carpetTourLoading" class="carpet-tour-loading" role="status">
-            <div class="carpet-tour-loader"></div>
-            <strong>جاري تجهيز رحلة البساط الأردني…</strong>
-            <span>تحميل المشهد ثلاثي الأبعاد</span>
-          </div>
-          <div id="carpetTourWelcome" class="carpet-tour-welcome">
-            <div class="carpet-tour-kicker">من هون أنا × الأردن</div>
-            <h1>رحلة البساط الأردني</h1>
-            <p>انطلق فوق معالم الأردن على بساط مستوحى من الشماغ الأردني الأصيل، واكتشف كل محطة بمنظور سياحي ثلاثي الأبعاد.</p>
-            <button id="carpetTourStart" type="button" class="carpet-tour-primary">ابدأ الرحلة</button>
-          </div>
-          <div id="carpetTourMap" class="carpet-tour-map" hidden>
-            <h2>اختر المحافظة التي تريد زيارتها</h2>
-            <p>النموذج المتكامل متاح حالياً لمحافظة معان — البتراء.</p>
-            <div class="jordan-map-shell">
-              <div class="jordan-map-silhouette" aria-hidden="true"></div>
-              <button type="button" class="governorate-pin pin-maan active" data-governorate="maan">معان — البتراء</button>
-              <button type="button" class="governorate-pin pin-amman" data-governorate="amman">عمان</button>
-              <button type="button" class="governorate-pin pin-irbid" data-governorate="irbid">إربد</button>
-              <button type="button" class="governorate-pin pin-ajloun" data-governorate="ajloun">عجلون</button>
-              <button type="button" class="governorate-pin pin-jerash" data-governorate="jerash">جرش</button>
-              <button type="button" class="governorate-pin pin-balqa" data-governorate="balqa">البلقاء</button>
-              <button type="button" class="governorate-pin pin-zarqa" data-governorate="zarqa">الزرقاء</button>
-              <button type="button" class="governorate-pin pin-madaba" data-governorate="madaba">مادبا</button>
-              <button type="button" class="governorate-pin pin-karak" data-governorate="karak">الكرك</button>
-              <button type="button" class="governorate-pin pin-tafilah" data-governorate="tafilah">الطفيلة</button>
-              <button type="button" class="governorate-pin pin-aqaba" data-governorate="aqaba">العقبة</button>
-              <button type="button" class="governorate-pin pin-mafraq" data-governorate="mafraq">المفرق</button>
-            </div>
-          </div>
-          <div id="carpetTourPhoto" class="carpet-tour-photo" aria-label="خريطة جغرافية أو مشهد فوتوغرافي حقيقي">
-            <div id="carpetTourCesium" class="carpet-tour-cesium"></div>
-            <img id="carpetTourPhotoImage" alt="" draggable="false" />
-            <div id="carpetTourPhotoCredit" class="carpet-tour-photo-credit"></div>
-          </div>
-          <canvas id="carpetTourCanvas" aria-label="البساط والشخصية ثلاثية الأبعاد فوق المشهد الحقيقي"></canvas>
-          <div id="carpetTourHud" class="carpet-tour-hud" hidden>
-            <header class="carpet-tour-topbar">
-              <a class="carpet-tour-brand" onclick="goHome()" aria-label="العودة إلى من هون أنا">
-                <img src="الشعار الانسب.png" alt="من هون أنا" />
-              </a>
-              <div class="carpet-tour-top-actions">
-                <button id="carpetTourMapButton" type="button" class="glass-icon" aria-label="العودة إلى الخريطة الجغرافية" title="الخريطة الجغرافية"><i data-lucide="map"></i></button>
-                <button id="carpetTourSound" type="button" class="glass-icon" aria-label="تشغيل الصوت" title="تشغيل/إيقاف الصوت"><i data-lucide="volume-x"></i></button>
-                <button id="carpetTourQuality" type="button" class="glass-icon" aria-label="تبديل جودة العرض" title="جودة منخفضة/عالية"><i data-lucide="gauge"></i></button>
-                <button id="carpetTourFullscreen" type="button" class="glass-icon" aria-label="ملء الشاشة" title="ملء الشاشة"><i data-lucide="maximize"></i></button>
-              </div>
-            </header>
-            <aside class="carpet-tour-landmarks">
-              <h3>معالم المحافظة</h3>
-              <div id="carpetTourLandmarkList"></div>
-            </aside>
-            <article id="carpetTourInfo" class="carpet-tour-info">
-              <img id="carpetTourInfoImage" alt="" />
-              <div>
-                <span class="carpet-tour-info-label">محطة الجولة</span>
-                <h2 id="carpetTourInfoTitle"></h2>
-                <p id="carpetTourInfoText"></p>
-                <button id="carpetTourMore" type="button" class="carpet-tour-more">معلومات أكثر</button>
-              </div>
-            </article>
-            <div class="carpet-tour-bottom">
-              <button id="carpetTourPrev" type="button" class="glass-icon" aria-label="المعلم السابق" title="المعلم السابق"><i data-lucide="chevron-right"></i></button>
-              <div class="carpet-tour-counter"><strong id="carpetTourCurrent">1</strong><span>/</span><span id="carpetTourTotal">3</span></div>
-              <button id="carpetTourNext" type="button" class="glass-icon" aria-label="المعلم التالي" title="المعلم التالي"><i data-lucide="chevron-left"></i></button>
-              <div class="carpet-tour-compass" aria-label="بوصلة"><span>N</span><i data-lucide="navigation"></i></div>
-              <button id="carpetTourCapture" type="button" class="glass-icon" aria-label="التقاط صورة" title="التقاط صورة"><i data-lucide="camera"></i></button>
-            </div>
-            <div id="carpetTourHint" class="carpet-tour-hint">اسحب لتدوير المشهد · عجلة الفأرة للتكبير</div>
-            <div id="carpetTourPersonNotice" class="carpet-tour-person-notice">النموذج الواقعي متاح — Mike Alger / CC BY 4.0. الثوب الأردني الحقيقي وملف الشماغ والعقال المنفصل غير متوفرين؛ الشماغ والعقال الحاليان إجرائيان.</div>
-          </div>
-          <div id="carpetTourDetails" class="carpet-tour-details" hidden>
-            <button id="carpetTourCloseDetails" type="button" aria-label="إغلاق">×</button>
-            <h2 id="carpetTourDetailsTitle"></h2>
-            <p id="carpetTourDetailsText"></p>
-          </div>
-          <div id="carpetTourComplete" class="carpet-tour-complete" hidden>
-            <h2>شكرًا لاستكشاف المحافظة!</h2>
-            <p>أكملت رحلة البساط الأردني عبر معالم معان — البتراء.</p>
-            <button id="carpetTourChooseOther" type="button" class="carpet-tour-primary">اختر محافظة أخرى</button>
-          </div>
-        </div>
       </section>
 
       <!-- صفحة مستقلة لتفاصيل المحافظة المختارة -->
@@ -6913,9 +6818,6 @@
         if (targetSection) {
           targetSection.classList.add("active-section");
         }
-        if (sectionId === "carpet-tour" && typeof window.initCarpetTour === "function") {
-          window.initCarpetTour();
-        }
 
         if (btnElem) {
           btnElem.classList.add("active");
@@ -6973,9 +6875,7 @@
                         ? "btn-nav-food"
                         : section === "about"
                           ? "btn-nav-about"
-                          : section === "carpet-tour"
-                            ? "btn-nav-carpet-tour"
-                            : "btn-nav-tourism",
+                          : "btn-nav-tourism",
           );
           showSection(section, button);
         }
@@ -9695,7 +9595,5 @@
         }
       }
     </script>
-    <script src="assets/vendor/Cesium/Cesium.js"></script>
-    <script type="module" src="assets/carpet-tour.js"></script>
   </body>
 </html>
